@@ -794,6 +794,17 @@ export class Mesas extends DurableObject {
       }
       case "barraca_cancelar": r.status = "cancelada"; break;
       case "barraca_obs": r.obs = limpa(d.valor, 300); break;
+      case "barraca_editar": {
+        const nome = limpa(d.nome, 80);
+        if (nome.length < 5 || !/\s/.test(nome)) return erro("Informe o nome completo do titular.");
+        const whatsapp = String(d.whatsapp || "").replace(/\D/g, "");
+        if (whatsapp && (whatsapp.length < 10 || whatsapp.length > 13)) return erro("WhatsApp inválido. Use DDD + número, ou deixe em branco.");
+        const email = limpa(d.email, 120);
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erro("E-mail inválido.");
+        r.nome = nome; r.whatsapp = whatsapp; r.email = email;
+        if (PAGAMENTOS[d.pagamento]) r.pagamento = d.pagamento;
+        break;
+      }
       case "barraca_apagar": e.barracas = e.barracas.filter((x) => x.codigo !== d.codigo); reg("barraca_apagar", { codigo: d.codigo }); await this.salvar(e); return json({ ok: true });
       default: return erro("Ação desconhecida.");
     }

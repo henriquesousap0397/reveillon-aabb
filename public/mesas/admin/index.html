@@ -97,6 +97,8 @@ body.operador .adm-only { display: none !important; }
 .bt.vendida img, .bt.indisponivel img { filter: grayscale(.8) opacity(.55); }
 .bt.indisponivel { border-color: var(--off); background: var(--off-bg); }
 .bt.hl { box-shadow: 0 0 0 3px var(--ink); }
+dialog#de { border: 0; border-radius: 14px; padding: 0; width: min(500px, calc(100% - 20px)); }
+dialog#de::backdrop { background: rgba(15,19,34,.6); }
 dialog#dp { border: 0; border-radius: 14px; padding: 0; width: min(460px, calc(100% - 20px)); }
 dialog#dp::backdrop { background: rgba(15,19,34,.6); }
 .selo { display: inline-block; margin-top: 3px; font-size: .7rem; font-weight: 700; color: #5A3E8A; background: #ECE5F7; border-radius: 999px; padding: 1px 8px; }
@@ -257,6 +259,20 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       <span class="sub">A cada nova reserva, um e-mail é enviado para aabbbalsas@gmail.com e aabbdiretoria@gmail.com.</span></div>
   </section>
 </div>
+<dialog id="de" aria-labelledby="de-t">
+  <form id="f-edit" class="dvf" novalidate>
+    <div class="dvh"><h2 id="de-t">Editar dados da reserva</h2><button type="button" class="sm" id="de-x" aria-label="Fechar">✕</button></div>
+    <p class="sub" id="de-info"></p>
+    <label>Nome completo do titular<input type="text" id="de-nome" maxlength="80" required autocomplete="off"></label>
+    <div class="g2">
+      <label>WhatsApp <span class="sub">(opcional)</span><input type="tel" id="de-whats" maxlength="20" inputmode="tel" autocomplete="off"></label>
+      <label>E-mail <span class="sub">(opcional)</span><input type="email" id="de-email" maxlength="120" autocomplete="off"></label>
+    </div>
+    <label>Forma de pagamento<select id="de-pg"><option value="pix">Pix</option><option value="cartao">Cartão (até 3x)</option><option value="secretaria">Outra condição</option></select></label>
+    <p class="err" id="de-err" role="alert"></p>
+    <button class="pri" type="submit">Salvar dados</button>
+  </form>
+</dialog>
 <dialog id="dp" aria-labelledby="dp-t">
   <form id="f-prazo" class="dvf" novalidate>
     <div class="dvh"><h2 id="dp-t">Definir prazo especial</h2><button type="button" class="sm" id="dp-x" aria-label="Fechar">✕</button></div>
@@ -335,7 +351,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     vender: "Reservou mesa no painel", vender_pago: "Vendeu mesa no painel (pago)",
     reserva_barraca: "Reserva de barraca (site)", barraca_vender: "Reservou barraca no painel", barraca_vender_pago: "Vendeu barraca no painel (pago)", barraca_confirmar: "Confirmou pagamento de barraca",
     barraca_voltar: "Barraca voltou para aguardando", barraca_prorrogar: "Prorrogou barraca +24h", barraca_cancelar: "Cancelou barraca", barraca_obs: "Observação de barraca", barraca_apagar: "Apagou reserva de barraca",
-    barraca_bloquear: "Bloqueou barraca", termo_kit: "Gerou termo do kit", prazo: "Deu prazo especial (mesa)", barraca_prazo: "Deu prazo especial (barraca)", barraca_desbloquear: "Desbloqueou barraca",
+    barraca_bloquear: "Bloqueou barraca", barraca_editar: "Editou dados da barraca", termo_kit: "Gerou termo do kit", prazo: "Deu prazo especial (mesa)", barraca_prazo: "Deu prazo especial (barraca)", barraca_desbloquear: "Desbloqueou barraca",
     usuario_papel: "Mudou perfil de", primeiro_acesso: "Criou a senha no 1º acesso", usuario_desativar: "Desativou", usuario_reativar: "Reativou", usuario_remover: "Removeu", minha_senha: "Trocou a própria senha" };
 
   function toast(t) { var el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2600); }
@@ -614,6 +630,24 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     api("/api/admin/mesas", { acao: "termo_kit", codigo: r.codigo, alvo: tipo === "mesa" ? "Mesa " + r.mesa : r.nome_barraca }).catch(function () {});
   }
 
+  var EDT = null;
+  function editarBarraca(r) {
+    EDT = r.codigo; $("de-err").textContent = "";
+    $("de-info").textContent = r.nome_barraca + " · " + r.codigo + (r.vendido_por === "Registro inicial" ? " · vendida antes do sistema" : "");
+    $("de-nome").value = r.nome === "Venda registrada antes do sistema" ? "" : r.nome;
+    $("de-whats").value = r.whatsapp || ""; $("de-email").value = r.email || ""; $("de-pg").value = r.pagamento || "secretaria";
+    $("de").showModal(); $("de-nome").focus();
+  }
+  $("de-x").addEventListener("click", function () { $("de").close(); });
+  $("f-edit").addEventListener("input", function () { $("de-err").textContent = ""; });
+  $("f-edit").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if ($("de-nome").value.trim().split(/\s+/).length < 2) { $("de-err").textContent = "Informe o nome completo do titular."; return; }
+    api("/api/admin/mesas", { acao: "barraca_editar", codigo: EDT, nome: $("de-nome").value, whatsapp: $("de-whats").value, email: $("de-email").value, pagamento: $("de-pg").value })
+      .then(function () { $("de").close(); toast("Dados da reserva atualizados."); return carregar(); })
+      .catch(function (e) { $("de-err").textContent = e.message; });
+  });
+
   var PRZ = null;
   function localISO(ms) { return new Date(ms - 3 * 3600000).toISOString().slice(0, 16); }
   function abrirPrazo(r, acaoNome, rotulo) {
@@ -685,6 +719,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       if (st === "aguardando" && r.prazo_especial) { var se = document.createElement("span"); se.className = "selo"; se.textContent = "Prazo especial"; se.title = "Concedido por " + r.prazo_especial.quem + (r.prazo_especial.motivo ? ": " + r.prazo_especial.motivo : ""); tr.querySelector(".pz").after(se); }
       if (st === "vendida") btn("Voltar p/ aguardando", "", function () { if (confirm("Voltar a reserva " + r.codigo + " para aguardando?")) acao({ acao: "barraca_voltar", codigo: r.codigo }, "Reserva voltou para aguardando."); });
       if (st === "vendida") btn("Termo do kit", "", function () { termoKit("barraca", r); });
+      if (st !== "cancelada") btn(r.vendido_por === "Registro inicial" ? "Editar dados (venda anterior)" : "Editar dados", r.vendido_por === "Registro inicial" && r.nome === "Venda registrada antes do sistema" ? "pri" : "", function () { editarBarraca(r); });
       btn("Obs.", "", function () { var v = prompt("Observação interna:", r.obs || ""); if (v !== null) acao({ acao: "barraca_obs", codigo: r.codigo, valor: v }, "Observação salva."); });
       if (st !== "cancelada") btn("Cancelar", "danger", function () { if (confirm("Cancelar a reserva " + r.codigo + " (" + r.nome_barraca + ")? A barraca volta a ficar livre.")) acao({ acao: "barraca_cancelar", codigo: r.codigo }, "Reserva cancelada."); });
       else if (D.eu.papel === "admin") btn("Apagar", "danger", function () { if (confirm("Apagar os dados da reserva " + r.codigo + "?")) acao({ acao: "barraca_apagar", codigo: r.codigo }, "Reserva apagada."); });
