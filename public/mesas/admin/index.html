@@ -335,7 +335,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     vender: "Reservou mesa no painel", vender_pago: "Vendeu mesa no painel (pago)",
     reserva_barraca: "Reserva de barraca (site)", barraca_vender: "Reservou barraca no painel", barraca_vender_pago: "Vendeu barraca no painel (pago)", barraca_confirmar: "Confirmou pagamento de barraca",
     barraca_voltar: "Barraca voltou para aguardando", barraca_prorrogar: "Prorrogou barraca +24h", barraca_cancelar: "Cancelou barraca", barraca_obs: "Observação de barraca", barraca_apagar: "Apagou reserva de barraca",
-    barraca_bloquear: "Bloqueou barraca", prazo: "Deu prazo especial (mesa)", barraca_prazo: "Deu prazo especial (barraca)", barraca_desbloquear: "Desbloqueou barraca",
+    barraca_bloquear: "Bloqueou barraca", termo_kit: "Gerou termo do kit", prazo: "Deu prazo especial (mesa)", barraca_prazo: "Deu prazo especial (barraca)", barraca_desbloquear: "Desbloqueou barraca",
     usuario_papel: "Mudou perfil de", primeiro_acesso: "Criou a senha no 1º acesso", usuario_desativar: "Desativou", usuario_reativar: "Reativou", usuario_remover: "Removeu", minha_senha: "Trocou a própria senha" };
 
   function toast(t) { var el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2600); }
@@ -448,6 +448,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       if ((st === "aguardando" || st === "expirada") && D.eu.papel === "admin") btn("Definir prazo", "", function () { abrirPrazo(r, "prazo", "Mesa " + r.mesa); });
       if (st === "aguardando" && r.prazo_especial) { var se = document.createElement("span"); se.className = "selo"; se.textContent = "Prazo especial"; se.title = "Concedido por " + r.prazo_especial.quem + (r.prazo_especial.motivo ? ": " + r.prazo_especial.motivo : ""); tr.querySelector(".pz").after(se); }
       if (st === "vendida") btn("Voltar p/ aguardando", "", function () { if (confirm("Voltar a reserva " + r.codigo + " para aguardando pagamento?")) acao({ acao: "voltar_aguardando", codigo: r.codigo }, "Reserva voltou para aguardando."); });
+      if (st === "vendida") btn("Termo do kit", "", function () { termoKit("mesa", r); });
       if (r.tipo === "associado") btn(r.associado_validado ? "Desfazer validação" : "Validar associado", "", function () { acao({ acao: "validar_associado", codigo: r.codigo, valor: !r.associado_validado }, "Associação atualizada."); });
       btn(r.tipo === "associado" ? "Mudar p/ não associado" : "Mudar p/ associado", "", function () {
         if (confirm("Mudar o tipo desta reserva? O valor será recalculado.")) acao({ acao: "mudar_tipo", codigo: r.codigo, valor: r.tipo === "associado" ? "nao_associado" : "associado" }, "Tipo alterado, valor recalculado.");
@@ -567,6 +568,52 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       .catch(function (e) { bt.disabled = false; err.textContent = e.message; if (e.status === 409) carregar().then(function () { novaVenda(); err.textContent = e.message; }); });
   });
 
+  // ===== Termo de recebimento do kit (mesa: 6 + cadeiras extras pulseiras claras; barraca: 20 escuras; sempre 4 rolhas) =====
+  var EXTENSO = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove", "vinte"];
+  function ext(n) { return EXTENSO[n] || String(n); }
+  function escT(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function termoKit(tipo, r) {
+    var item, pulseiras, modelo;
+    if (tipo === "mesa") {
+      pulseiras = D.lugares_por_mesa + r.extras;
+      item = "Mesa " + String(r.mesa).padStart(2, "0") + " · Setor " + r.setor_nome + " · " + D.lugares_por_mesa + " lugares" +
+        (r.extras ? " + " + r.extras + (r.extras === 1 ? " cadeira adicional" : " cadeiras adicionais") : "");
+      modelo = "Pulseiras de acesso – modelo claro (área de shows)";
+    } else {
+      pulseiras = D.barracas.passes || 20;
+      item = r.nome_barraca + " · " + pulseiras + " passes";
+      modelo = "Pulseiras de acesso – modelo escuro (área das barracas + área de shows)";
+    }
+    var nome = escT(r.nome), logo = location.origin + "/assets/logo-aabb-azul.png";
+    var html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Termo do kit ' + escT(r.codigo) + '</title>' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;600;700&display=swap">' +
+      '<style>@page{size:A4;margin:18mm}*{box-sizing:border-box}body{margin:0;background:#EDE8DE;font:15px/1.6 Figtree,Arial,sans-serif;color:#2B2418}' +
+      '.folha{background:#fff;max-width:180mm;margin:16px auto;padding:16mm 16mm 20mm;box-shadow:0 6px 24px rgba(0,0,0,.12)}' +
+      '.cab{display:flex;align-items:center;gap:16px;border-bottom:2px solid #A8822F;padding-bottom:12px;margin-bottom:18px}.cab img{height:38px}' +
+      '.cab p{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6F624E;line-height:1.4}.cab b{color:#2B2418}' +
+      'h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;text-align:center;letter-spacing:.04em;margin:8px 0 20px}' +
+      'dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 20px}dt{color:#6F624E}dd{margin:0;font-weight:600}' +
+      'table{width:100%;border-collapse:collapse;margin:6px 0 22px}th,td{border:1px solid #CDBF9F;padding:9px 12px;text-align:left}th{background:#F6F1E7;font-size:13px}td.q{text-align:center;white-space:nowrap;width:30%}' +
+      '.decl{text-align:justify}.data{margin:26px 0 56px}.ass{text-align:center}.ass .linha{border-top:1px solid #2B2418;width:75%;margin:0 auto 6px}.ass b{display:block}.ass span{font-size:13px;color:#6F624E}' +
+      '.barra{max-width:180mm;margin:12px auto 0;display:flex;gap:10px;justify-content:flex-end}.barra button{font:600 14px Figtree,Arial;padding:10px 18px;border-radius:8px;border:1px solid #A8822F;background:#A8822F;color:#fff;cursor:pointer}' +
+      '.barra button.sec{background:#fff;color:#7C5C1B}@media print{body{background:#fff}.folha{box-shadow:none;margin:0;max-width:none;padding:0}.barra{display:none}}</style></head><body>' +
+      '<div class="barra"><button class="sec" onclick="window.close()">Fechar</button><button onclick="window.print()">Imprimir / salvar PDF</button></div>' +
+      '<div class="folha"><div class="cab"><img src="' + logo + '" alt="AABB Balsas"><p><b>Associação Atlética Banco do Brasil – Balsas/MA</b><br>Réveillon AABB 2027 · 50 anos da nossa história</p></div>' +
+      '<h1>TERMO DE RECEBIMENTO DE KIT</h1>' +
+      '<dl><dt>Reserva</dt><dd>' + escT(r.codigo) + '</dd><dt>Item</dt><dd>' + escT(item) + '</dd><dt>Titular da reserva</dt><dd>' + nome + '</dd>' +
+      '<dt>Pagamento</dt><dd>confirmado · ' + escT(brl(r.valor)) + '</dd></dl>' +
+      '<p><b>Itens entregues:</b></p><table><thead><tr><th>Item</th><th>Quantidade</th></tr></thead><tbody>' +
+      '<tr><td>' + modelo + '</td><td class="q">' + pulseiras + ' (' + ext(pulseiras) + ')</td></tr>' +
+      '<tr><td>Rolhas</td><td class="q">4 (quatro)</td></tr></tbody></table>' +
+      '<p class="decl">Eu, <b>' + nome + '</b>, titular da reserva acima, declaro ter recebido os itens relacionados, conferidos no ato da entrega, bem como as <b>orientações do evento</b>.</p>' +
+      '<p class="data">Balsas/MA, ____ de dezembro de 2026.</p>' +
+      '<div class="ass"><div class="linha"></div><b>' + nome + '</b><span>Titular da reserva</span></div></div></body></html>';
+    var w = window.open("", "_blank");
+    if (!w) { toast("O navegador bloqueou a janela do termo. Permita pop-ups para este site."); return; }
+    w.document.open(); w.document.write(html); w.document.close();
+    api("/api/admin/mesas", { acao: "termo_kit", codigo: r.codigo, alvo: tipo === "mesa" ? "Mesa " + r.mesa : r.nome_barraca }).catch(function () {});
+  }
+
   var PRZ = null;
   function localISO(ms) { return new Date(ms - 3 * 3600000).toISOString().slice(0, 16); }
   function abrirPrazo(r, acaoNome, rotulo) {
@@ -637,6 +684,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       if ((st === "aguardando" || st === "expirada") && D.eu.papel === "admin") btn("Definir prazo", "", function () { abrirPrazo(r, "barraca_prazo", r.nome_barraca); });
       if (st === "aguardando" && r.prazo_especial) { var se = document.createElement("span"); se.className = "selo"; se.textContent = "Prazo especial"; se.title = "Concedido por " + r.prazo_especial.quem + (r.prazo_especial.motivo ? ": " + r.prazo_especial.motivo : ""); tr.querySelector(".pz").after(se); }
       if (st === "vendida") btn("Voltar p/ aguardando", "", function () { if (confirm("Voltar a reserva " + r.codigo + " para aguardando?")) acao({ acao: "barraca_voltar", codigo: r.codigo }, "Reserva voltou para aguardando."); });
+      if (st === "vendida") btn("Termo do kit", "", function () { termoKit("barraca", r); });
       btn("Obs.", "", function () { var v = prompt("Observação interna:", r.obs || ""); if (v !== null) acao({ acao: "barraca_obs", codigo: r.codigo, valor: v }, "Observação salva."); });
       if (st !== "cancelada") btn("Cancelar", "danger", function () { if (confirm("Cancelar a reserva " + r.codigo + " (" + r.nome_barraca + ")? A barraca volta a ficar livre.")) acao({ acao: "barraca_cancelar", codigo: r.codigo }, "Reserva cancelada."); });
       else if (D.eu.papel === "admin") btn("Apagar", "danger", function () { if (confirm("Apagar os dados da reserva " + r.codigo + "?")) acao({ acao: "barraca_apagar", codigo: r.codigo }, "Reserva apagada."); });

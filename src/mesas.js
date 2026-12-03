@@ -431,6 +431,7 @@ export class Mesas extends DurableObject {
 
     if (d.acao && d.acao.startsWith("usuario_") || d.acao === "minha_senha") return this.usuarios(e, d, agora, eu, reg);
     if (d.acao === "vender") return this.vender(e, d, agora, eu, reg);
+    if (d.acao === "termo_kit") { reg("termo_kit", { codigo: limpa(d.codigo, 20), alvo: limpa(d.alvo, 40) }); await this.salvar(e); return json({ ok: true }); }
     if (d.acao === "testar_email") {
       if (!this.env.BREVO_API_KEY) return erro("Falta o Secret BREVO_API_KEY no Cloudflare.", 503);
       const res = await enviarEmail(this.env, "Teste de aviso de reservas", [["Enviado por", eu.nome], ["Quando", horaLocal(agora)], ["Destinos", (this.env.EMAIL_DESTINOS || EMAIL_DESTINOS.join(", "))]]);
