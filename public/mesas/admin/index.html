@@ -101,6 +101,7 @@ dialog#de { border: 0; border-radius: 14px; padding: 0; width: min(500px, calc(1
 dialog#de::backdrop { background: rgba(15,19,34,.6); }
 dialog#dp { border: 0; border-radius: 14px; padding: 0; width: min(460px, calc(100% - 20px)); }
 dialog#dp::backdrop { background: rgba(15,19,34,.6); }
+.selo-kit { color: var(--ok) !important; background: var(--ok-bg) !important; }
 .selo { display: inline-block; margin-top: 3px; font-size: .7rem; font-weight: 700; color: #5A3E8A; background: #ECE5F7; border-radius: 999px; padding: 1px 8px; }
 dialog#db { border: 0; border-radius: 14px; padding: 0; width: min(520px, calc(100% - 20px)); max-height: calc(100% - 20px); }
 dialog#db::backdrop { background: rgba(15,19,34,.6); }
@@ -351,7 +352,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     vender: "Reservou mesa no painel", vender_pago: "Vendeu mesa no painel (pago)",
     reserva_barraca: "Reserva de barraca (site)", barraca_vender: "Reservou barraca no painel", barraca_vender_pago: "Vendeu barraca no painel (pago)", barraca_confirmar: "Confirmou pagamento de barraca",
     barraca_voltar: "Barraca voltou para aguardando", barraca_prorrogar: "Prorrogou barraca +24h", barraca_cancelar: "Cancelou barraca", barraca_obs: "Observação de barraca", barraca_apagar: "Apagou reserva de barraca",
-    barraca_bloquear: "Bloqueou barraca", barraca_editar: "Editou dados da barraca", termo_kit: "Gerou termo do kit", prazo: "Deu prazo especial (mesa)", barraca_prazo: "Deu prazo especial (barraca)", barraca_desbloquear: "Desbloqueou barraca",
+    barraca_bloquear: "Bloqueou barraca", kit_assinado: "Registrou termo assinado (kit entregue)", kit_desfeito: "Desfez termo assinado", barraca_editar: "Editou dados da barraca", termo_kit: "Gerou termo do kit", prazo: "Deu prazo especial (mesa)", barraca_prazo: "Deu prazo especial (barraca)", barraca_desbloquear: "Desbloqueou barraca",
     usuario_papel: "Mudou perfil de", primeiro_acesso: "Criou a senha no 1º acesso", usuario_desativar: "Desativou", usuario_reativar: "Reativou", usuario_remover: "Removeu", minha_senha: "Trocou a própria senha" };
 
   function toast(t) { var el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2600); }
@@ -465,6 +466,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       if (st === "aguardando" && r.prazo_especial) { var se = document.createElement("span"); se.className = "selo"; se.textContent = "Prazo especial"; se.title = "Concedido por " + r.prazo_especial.quem + (r.prazo_especial.motivo ? ": " + r.prazo_especial.motivo : ""); tr.querySelector(".pz").after(se); }
       if (st === "vendida") btn("Voltar p/ aguardando", "", function () { if (confirm("Voltar a reserva " + r.codigo + " para aguardando pagamento?")) acao({ acao: "voltar_aguardando", codigo: r.codigo }, "Reserva voltou para aguardando."); });
       if (st === "vendida") btn("Termo do kit", "", function () { termoKit("mesa", r); });
+      kitBtns("mesa", r, st, tr, btn);
       if (r.tipo === "associado") btn(r.associado_validado ? "Desfazer validação" : "Validar associado", "", function () { acao({ acao: "validar_associado", codigo: r.codigo, valor: !r.associado_validado }, "Associação atualizada."); });
       btn(r.tipo === "associado" ? "Mudar p/ não associado" : "Mudar p/ associado", "", function () {
         if (confirm("Mudar o tipo desta reserva? O valor será recalculado.")) acao({ acao: "mudar_tipo", codigo: r.codigo, valor: r.tipo === "associado" ? "nao_associado" : "associado" }, "Tipo alterado, valor recalculado.");
@@ -630,6 +632,20 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     api("/api/admin/mesas", { acao: "termo_kit", codigo: r.codigo, alvo: tipo === "mesa" ? "Mesa " + r.mesa : r.nome_barraca }).catch(function () {});
   }
 
+  // Termo do kit assinado: marca na reserva paga; desfazer só administrador.
+  function kitBtns(tipo, r, st, tr, btn) {
+    if (st !== "vendida") return;
+    var pz = tr.querySelector(".pz");
+    if (r.kit) {
+      var se = document.createElement("span"); se.className = "selo selo-kit"; se.textContent = "✓ Kit entregue";
+      se.title = "Termo assinado · registrado por " + r.kit.quem + " em " + r.kit.quando; pz.after(se);
+      var q = document.createElement("div"); q.className = "sub"; q.textContent = "Termo assinado " + r.kit.quando.slice(8, 10) + "/" + r.kit.quando.slice(5, 7) + " " + r.kit.quando.slice(11); se.after(q);
+      if (D.eu.papel === "admin") btn("Desfazer termo assinado", "", function () { if (confirm("Desfazer o registro de termo assinado da reserva " + r.codigo + "?")) acao({ acao: "kit_assinado", tipo: tipo, codigo: r.codigo, valor: false }, "Registro desfeito."); });
+    } else {
+      btn("Termo assinado", "pri", function () { if (confirm("Confirmar que " + r.nome + " assinou o termo e recebeu o kit?")) acao({ acao: "kit_assinado", tipo: tipo, codigo: r.codigo, valor: true }, "Termo assinado registrado. Kit entregue."); });
+    }
+  }
+
   var EDT = null;
   function editarBarraca(r) {
     EDT = r.codigo; $("de-err").textContent = "";
@@ -719,6 +735,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       if (st === "aguardando" && r.prazo_especial) { var se = document.createElement("span"); se.className = "selo"; se.textContent = "Prazo especial"; se.title = "Concedido por " + r.prazo_especial.quem + (r.prazo_especial.motivo ? ": " + r.prazo_especial.motivo : ""); tr.querySelector(".pz").after(se); }
       if (st === "vendida") btn("Voltar p/ aguardando", "", function () { if (confirm("Voltar a reserva " + r.codigo + " para aguardando?")) acao({ acao: "barraca_voltar", codigo: r.codigo }, "Reserva voltou para aguardando."); });
       if (st === "vendida") btn("Termo do kit", "", function () { termoKit("barraca", r); });
+      kitBtns("barraca", r, st, tr, btn);
       if (st !== "cancelada") btn(r.vendido_por === "Registro inicial" ? "Editar dados (venda anterior)" : "Editar dados", r.vendido_por === "Registro inicial" && r.nome === "Venda registrada antes do sistema" ? "pri" : "", function () { editarBarraca(r); });
       btn("Obs.", "", function () { var v = prompt("Observação interna:", r.obs || ""); if (v !== null) acao({ acao: "barraca_obs", codigo: r.codigo, valor: v }, "Observação salva."); });
       if (st !== "cancelada") btn("Cancelar", "danger", function () { if (confirm("Cancelar a reserva " + r.codigo + " (" + r.nome_barraca + ")? A barraca volta a ficar livre.")) acao({ acao: "barraca_cancelar", codigo: r.codigo }, "Reserva cancelada."); });

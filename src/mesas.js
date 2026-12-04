@@ -431,6 +431,22 @@ export class Mesas extends DurableObject {
 
     if (d.acao && d.acao.startsWith("usuario_") || d.acao === "minha_senha") return this.usuarios(e, d, agora, eu, reg);
     if (d.acao === "vender") return this.vender(e, d, agora, eu, reg);
+    if (d.acao === "kit_assinado") {
+      const lista = d.tipo === "barraca" ? e.barracas : e.reservas;
+      const r = lista.find((x) => x.codigo === d.codigo);
+      if (!r) return erro("Reserva não encontrada.", 404);
+      if (r.status !== "vendida") return erro("Só reservas com pagamento confirmado podem ter o termo assinado.");
+      if (d.valor === false) {
+        if (eu.papel !== "admin") return erro("Só administradores podem desfazer a assinatura do termo.", 403);
+        delete r.kit;
+      } else {
+        r.kit = { assinado: true, quem: eu.nome, quando: horaLocal(agora) };
+      }
+      r.atualizado = agora;
+      reg(d.valor === false ? "kit_desfeito" : "kit_assinado", { codigo: r.codigo, alvo: d.tipo === "barraca" ? ((BARRACA[r.barraca] || {}).nome || r.barraca) : "Mesa " + r.mesa });
+      await this.salvar(e);
+      return json({ ok: true });
+    }
     if (d.acao === "termo_kit") { reg("termo_kit", { codigo: limpa(d.codigo, 20), alvo: limpa(d.alvo, 40) }); await this.salvar(e); return json({ ok: true }); }
     if (d.acao === "testar_email") {
       if (!this.env.BREVO_API_KEY) return erro("Falta o Secret BREVO_API_KEY no Cloudflare.", 503);
@@ -815,12 +831,12 @@ export class Mesas extends DurableObject {
     return json({ ok: true });
   }
   csvBarracas(e, agora) {
-    const cab = ["codigo", "barraca", "nome", "whatsapp", "email", "valor", "pagamento", "status", "criado", "prazo_pagamento", "observacao", "origem", "ultima_acao_por"];
+    const cab = ["codigo", "barraca", "nome", "whatsapp", "email", "valor", "pagamento", "status", "criado", "prazo_pagamento", "observacao", "origem", "ultima_acao_por", "termo_kit_assinado"];
     const esc = (v) => { const s = String(v == null ? "" : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const linhas = e.barracas.slice().sort((a, b) => a.barraca.localeCompare(b.barraca)).map((r) => [
       r.codigo, (BARRACA[r.barraca] || {}).nome || r.barraca, r.nome, r.whatsapp, r.email, String(r.valor).replace(".", ","), PAGAMENTOS[r.pagamento],
       this.statusEfetivo(r, agora), horaLocal(r.criado), horaLocal(r.expira), r.obs, r.origem === "painel" ? "Painel (" + r.vendido_por + ")" : "Site",
-      r.ultimo ? r.ultimo.quem + " (" + r.ultimo.quando + ")" : "",
+      r.ultimo ? r.ultimo.quem + " (" + r.ultimo.quando + ")" : "", r.kit ? "sim (" + r.kit.quem + ", " + r.kit.quando + ")" : "não",
     ].map(esc).join(";"));
     return new Response("\ufeff" + [cab.join(";"), ...linhas].join("\r\n"), {
       headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="reservas-barracas-reveillon-aabb.csv"', "cache-control": "no-store" },
@@ -828,12 +844,13 @@ export class Mesas extends DurableObject {
   }
 
   csv(e, agora) {
-    const cab = ["codigo", "mesa", "setor", "tipo", "associado_validado", "cpf", "nome", "whatsapp", "email", "cadeiras_adicionais", "lugares", "valor", "pagamento", "status", "criado", "prazo_pagamento", "observacao", "origem", "ultima_acao_por"];
+    const cab = ["codigo", "mesa", "setor", "tipo", "associado_validado", "cpf", "nome", "whatsapp", "email", "cadeiras_adicionais", "lugares", "valor", "pagamento", "status", "criado", "prazo_pagamento", "observacao", "origem", "ultima_acao_por", "termo_kit_assinado"];
     const esc = (v) => { const s = String(v == null ? "" : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const linhas = e.reservas.slice().sort((a, b) => a.mesa - b.mesa).map((r) => [
       r.codigo, r.mesa, SETORES[r.setor].nome, TIPOS[r.tipo], r.associado_validado ? "sim" : "não", cpfFmt(r.cpf), r.nome, r.whatsapp, r.email,
       r.extras, e.config.lugares_por_mesa + r.extras, String(r.valor).replace(".", ","), PAGAMENTOS[r.pagamento], this.statusEfetivo(r, agora),
       horaLocal(r.criado), horaLocal(r.expira), r.obs, r.origem === "painel" ? "Painel (" + r.vendido_por + ")" : "Site", r.ultimo ? r.ultimo.quem + " (" + r.ultimo.quando + ")" : "",
+      r.kit ? "sim (" + r.kit.quem + ", " + r.kit.quando + ")" : "não",
     ].map(esc).join(";"));
     return new Response("﻿" + [cab.join(";"), ...linhas].join("\r\n"), {
       headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="reservas-mesas-reveillon-aabb.csv"', "cache-control": "no-store" },
