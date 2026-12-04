@@ -642,7 +642,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       var q = document.createElement("div"); q.className = "sub"; q.textContent = "Termo assinado " + r.kit.quando.slice(8, 10) + "/" + r.kit.quando.slice(5, 7) + " " + r.kit.quando.slice(11); se.after(q);
       if (D.eu.papel === "admin") btn("Desfazer termo assinado", "", function () { if (confirm("Desfazer o registro de termo assinado da reserva " + r.codigo + "?")) acao({ acao: "kit_assinado", tipo: tipo, codigo: r.codigo, valor: false }, "Registro desfeito."); });
     } else {
-      btn("Termo assinado", "pri", function () { if (confirm("Confirmar que " + r.nome + " assinou o termo e recebeu o kit?")) acao({ acao: "kit_assinado", tipo: tipo, codigo: r.codigo, valor: true }, "Termo assinado registrado. Kit entregue."); });
+      btn("Confirmar assinatura do termo", "pri", function () { if (confirm("Confirmar que " + r.nome + " assinou o termo e recebeu o kit?")) acao({ acao: "kit_assinado", tipo: tipo, codigo: r.codigo, valor: true }, "Termo assinado registrado. Kit entregue."); });
     }
   }
 
