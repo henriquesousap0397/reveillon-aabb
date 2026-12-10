@@ -269,6 +269,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       <label>WhatsApp <span class="sub">(opcional)</span><input type="tel" id="de-whats" maxlength="20" inputmode="tel" autocomplete="off"></label>
       <label>E-mail <span class="sub">(opcional)</span><input type="email" id="de-email" maxlength="120" autocomplete="off"></label>
     </div>
+    <label id="de-cpf-w" hidden>CPF do associado <span class="sub">(opcional)</span><input type="text" id="de-cpf" maxlength="14" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"></label>
     <label>Forma de pagamento<select id="de-pg"><option value="pix">Pix</option><option value="cartao">Cartão (até 3x)</option><option value="secretaria">Outra condição</option></select></label>
     <p class="err" id="de-err" role="alert"></p>
     <button class="pri" type="submit">Salvar dados</button>
@@ -399,16 +400,21 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     mini(); lista(); barracas(); hist(); if (adm) { cfg(); users(); }
   }
 
+  function rotM(n) { var m = D && D.mesas.filter(function (x) { return x.n === n; })[0]; return m && m.rotulo ? m.rotulo : n; }
   function mini() {
     var el = $("mini"); el.innerHTML = '<div class="stage">Palco</div>';
-    var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green · área externa" }, atual = null, row = null;
-    D.mesas.forEach(function (m, i) {
-      if (m.setor !== atual) { atual = m.setor; var zl = document.createElement("p"); zl.className = "zl"; zl.textContent = nomes[m.setor]; el.appendChild(zl); }
-      if (i % 5 === 0) { row = document.createElement("div"); row.className = "r"; el.appendChild(row); }
-      var b = document.createElement("button"); b.type = "button"; b.className = "m " + m.setor + " " + m.status + (hl === m.n ? " hl" : "");
-      b.textContent = m.n; b.title = "Mesa " + m.n + " · " + m.status;
-      b.addEventListener("click", function () { clicar(m); });
-      row.appendChild(b);
+    var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green · área externa" };
+    Object.keys(nomes).forEach(function (k) {
+      var ms = D.mesas.filter(function (m) { return m.setor === k; }), row = null;
+      if (!ms.length) return;
+      var zl = document.createElement("p"); zl.className = "zl"; zl.textContent = nomes[k]; el.appendChild(zl);
+      ms.forEach(function (m, i) {
+        if (i % 5 === 0) { row = document.createElement("div"); row.className = "r"; el.appendChild(row); }
+        var b = document.createElement("button"); b.type = "button"; b.className = "m " + m.setor + " " + m.status + (hl === m.n ? " hl" : "");
+        b.textContent = m.rotulo || m.n; b.title = "Mesa " + (m.rotulo || m.n) + " · " + m.status;
+        b.addEventListener("click", function () { clicar(m); });
+        row.appendChild(b);
+      });
     });
   }
 
@@ -417,10 +423,10 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     if (m.status === "disponivel") { mini(); novaVenda(m.n); return; }
     if (D.eu.papel !== "admin" && m.status === "indisponivel") { mini(); return; }
     if (m.status === "indisponivel") {
-      if (confirm("Desbloquear a mesa " + m.n + "?")) acao({ acao: "desbloquear", mesa: m.n }, "Mesa " + m.n + " liberada.");
+      if (confirm("Desbloquear a mesa " + m.rotulo + "?")) acao({ acao: "desbloquear", mesa: m.n }, "Mesa " + m.rotulo + " liberada.");
       return;
     }
-    $("busca").value = String(m.n); $("f-status").value = "ativas"; mini(); lista();
+    $("busca").value = m.rotulo; $("f-status").value = "ativas"; mini(); lista();
     var tr = document.querySelector("tr.hl"); if (tr) tr.scrollIntoView({ block: "center" });
   }
 
@@ -431,7 +437,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       if (fs === "ativas" && !(st === "aguardando" || st === "vendida")) return false;
       if (fs !== "ativas" && fs !== "todas" && st !== fs) return false;
       if (!q) return true;
-      return String(r.mesa) === q || ((r.nome + " " + r.codigo + " " + r.whatsapp + " " + r.email + " " + r.cpf + " " + r.cpf_fmt).toLowerCase().indexOf(q) >= 0);
+      return String(r.mesa) === q || String(r.mesa_rotulo).toLowerCase() === q || ((r.nome + " " + r.codigo + " " + r.whatsapp + " " + r.email + " " + r.cpf + " " + r.cpf_fmt).toLowerCase().indexOf(q) >= 0);
     }).sort(function (a, b) { return a.mesa - b.mesa || b.criado - a.criado; });
     var tb = $("rows"); tb.textContent = "";
     $("nores").hidden = rows.length > 0;
@@ -443,7 +449,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
         '<td><b class="nm"></b><div class="sub wa"></div><div class="sub em"></div><div class="sub ob"></div></td>' +
         '<td class="tp"></td><td class="ex"></td><td class="vl"></td><td class="pg"></td>' +
         '<td><span class="pill p-' + st + '"></span><div class="sub pz"></div></td><td><div class="acts"></div></td>';
-      tr.querySelector("td b").textContent = String(r.mesa).padStart(2, "0") + " · " + r.setor_nome;
+      tr.querySelector("td b").textContent = (r.mesa_rotulo || r.mesa) + " · " + r.setor_nome;
       tr.querySelector("td .sub").textContent = r.codigo + (r.origem === "painel" ? " · vendida no painel por " + r.vendido_por : " · pelo site");
       tr.querySelector(".nm").textContent = r.nome;
       var wa = tr.querySelector(".wa"); var a = document.createElement("a"); a.href = "https://wa.me/55" + r.whatsapp.replace(/^55/, ""); a.target = "_blank"; a.rel = "noopener"; a.textContent = r.whatsapp; wa.appendChild(a);
@@ -460,9 +466,9 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       tr.querySelector(".pz").textContent = st === "aguardando" ? "Prazo: " + r.expira_local.slice(8, 10) + "/" + r.expira_local.slice(5, 7) + " " + r.expira_local.slice(11) : "Criada " + r.criado_local.slice(8, 10) + "/" + r.criado_local.slice(5, 7);
       var ac = tr.querySelector(".acts");
       function btn(t, cls, fn) { var b = document.createElement("button"); b.type = "button"; b.className = "sm " + (cls || ""); b.textContent = t; b.addEventListener("click", fn); ac.appendChild(b); }
-      if (st === "aguardando" || st === "expirada") btn("Confirmar pagamento", "pri", function () { acao({ acao: "confirmar", codigo: r.codigo }, "Mesa " + r.mesa + " vendida."); });
+      if (st === "aguardando" || st === "expirada") btn("Confirmar pagamento", "pri", function () { acao({ acao: "confirmar", codigo: r.codigo }, "Mesa " + r.mesa_rotulo + " vendida."); });
       if (st === "aguardando" || st === "expirada") btn("+24h", "", function () { acao({ acao: "prorrogar", codigo: r.codigo }, "Prazo prorrogado."); });
-      if ((st === "aguardando" || st === "expirada") && D.eu.papel === "admin") btn("Definir prazo", "", function () { abrirPrazo(r, "prazo", "Mesa " + r.mesa); });
+      if ((st === "aguardando" || st === "expirada") && D.eu.papel === "admin") btn("Definir prazo", "", function () { abrirPrazo(r, "prazo", "Mesa " + r.mesa_rotulo); });
       if (st === "aguardando" && r.prazo_especial) { var se = document.createElement("span"); se.className = "selo"; se.textContent = "Prazo especial"; se.title = "Concedido por " + r.prazo_especial.quem + (r.prazo_especial.motivo ? ": " + r.prazo_especial.motivo : ""); tr.querySelector(".pz").after(se); }
       if (st === "vendida") btn("Voltar p/ aguardando", "", function () { if (confirm("Voltar a reserva " + r.codigo + " para aguardando pagamento?")) acao({ acao: "voltar_aguardando", codigo: r.codigo }, "Reserva voltou para aguardando."); });
       if (st === "vendida") btn("Termo do kit", "", function () { termoKit("mesa", r); });
@@ -473,7 +479,8 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       });
       btn("Cadeiras", "", function () { var v = prompt("Cadeiras adicionais (0 a " + D.max_cadeiras_por_mesa + "):", r.extras); if (v !== null) acao({ acao: "cadeiras", codigo: r.codigo, valor: Number(v) }, "Cadeiras atualizadas."); });
       btn("Obs.", "", function () { var v = prompt("Observação interna:", r.obs || ""); if (v !== null) acao({ acao: "obs", codigo: r.codigo, valor: v }, "Observação salva."); });
-      if (st !== "cancelada") btn("Cancelar", "danger", function () { if (confirm("Cancelar a reserva " + r.codigo + " (mesa " + r.mesa + ")? A mesa volta a ficar livre.")) acao({ acao: "cancelar", codigo: r.codigo }, "Reserva cancelada."); });
+      if (st !== "cancelada") btn(r.nome === "Titular a preencher" ? "Preencher titular" : "Editar dados", r.nome === "Titular a preencher" ? "pri" : "", function () { editarMesa(r); });
+      if (st !== "cancelada") btn("Cancelar", "danger", function () { if (confirm("Cancelar a reserva " + r.codigo + " (mesa " + r.mesa_rotulo + ")? A mesa volta a ficar livre.")) acao({ acao: "cancelar", codigo: r.codigo }, "Reserva cancelada."); });
       else if (D.eu.papel === "admin") btn("Apagar", "danger", function () { if (confirm("Apagar definitivamente os dados da reserva " + r.codigo + "?")) acao({ acao: "apagar", codigo: r.codigo }, "Reserva apagada."); });
       tb.appendChild(tr);
     });
@@ -483,7 +490,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     var tb = $("hist"); tb.textContent = "";
     D.historico.forEach(function (h) {
       var tr = document.createElement("tr");
-      var det = h.alvo ? h.alvo : h.mesa ? "Mesa " + h.mesa + (h.codigo ? " · " + h.codigo : "") : h.codigo || "";
+      var det = h.alvo ? h.alvo : h.mesa ? "Mesa " + rotM(h.mesa) + (h.codigo ? " · " + h.codigo : "") : h.codigo || "";
       if (h.detalhe) det += " · " + h.detalhe;
       [h.quando.slice(8, 10) + "/" + h.quando.slice(5, 7) + " " + h.quando.slice(11), h.quem || "Site", ACOES[h.acao] || h.acao, det].forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
       tb.appendChild(tr);
@@ -541,7 +548,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     var sel = $("dv-mesa"); sel.textContent = "";
     var livres = D.mesas.filter(function (m) { return m.status === "disponivel"; });
     if (!livres.length) { toast("Não há mesas livres."); return; }
-    livres.forEach(function (m) { var o = document.createElement("option"); o.value = m.n; o.textContent = "Mesa " + String(m.n).padStart(2, "0") + " · " + NOMES_S[m.setor]; sel.appendChild(o); });
+    livres.forEach(function (m) { var o = document.createElement("option"); o.value = m.n; o.textContent = "Mesa " + (m.rotulo || m.n) + " · " + NOMES_S[m.setor]; sel.appendChild(o); });
     if (n) sel.value = String(n);
     var bl = document.getElementById("dv-block"); if (bl) bl.remove();
     if (D.eu.papel === "admin") {
@@ -594,7 +601,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     var item, pulseiras, modelo;
     if (tipo === "mesa") {
       pulseiras = D.lugares_por_mesa + r.extras;
-      item = "Mesa " + String(r.mesa).padStart(2, "0") + " · Setor " + r.setor_nome + " · " + D.lugares_por_mesa + " lugares" +
+      item = "Mesa " + (r.mesa_rotulo || r.mesa) + " · Setor " + r.setor_nome + " · " + D.lugares_por_mesa + " lugares" +
         (r.extras ? " + " + r.extras + (r.extras === 1 ? " cadeira adicional" : " cadeiras adicionais") : "");
       modelo = "Pulseiras de acesso – modelo claro (área de shows)";
     } else {
@@ -629,7 +636,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     var w = window.open("", "_blank");
     if (!w) { toast("O navegador bloqueou a janela do termo. Permita pop-ups para este site."); return; }
     w.document.open(); w.document.write(html); w.document.close();
-    api("/api/admin/mesas", { acao: "termo_kit", codigo: r.codigo, alvo: tipo === "mesa" ? "Mesa " + r.mesa : r.nome_barraca }).catch(function () {});
+    api("/api/admin/mesas", { acao: "termo_kit", codigo: r.codigo, alvo: tipo === "mesa" ? "Mesa " + (r.mesa_rotulo || r.mesa) : r.nome_barraca }).catch(function () {});
   }
 
   // Termo do kit assinado: marca na reserva paga; desfazer só administrador.
@@ -647,8 +654,17 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
   }
 
   var EDT = null;
+  var EDT_TIPO = "barraca";
+  function editarMesa(r) {
+    EDT = r.codigo; EDT_TIPO = "mesa"; $("de-err").textContent = "";
+    $("de-info").textContent = "Mesa " + r.mesa_rotulo + " · Setor " + r.setor_nome + " · " + r.codigo + (r.vendido_por === "Registro inicial" ? " · registrada antes do sistema" : "");
+    $("de-nome").value = r.nome === "Titular a preencher" ? "" : r.nome;
+    $("de-whats").value = r.whatsapp || ""; $("de-email").value = r.email || ""; $("de-pg").value = r.pagamento || "secretaria";
+    $("de-cpf-w").hidden = r.tipo !== "associado"; $("de-cpf").value = r.cpf_fmt || "";
+    $("de").showModal(); $("de-nome").focus();
+  }
   function editarBarraca(r) {
-    EDT = r.codigo; $("de-err").textContent = "";
+    EDT = r.codigo; EDT_TIPO = "barraca"; $("de-cpf-w").hidden = true; $("de-err").textContent = "";
     $("de-info").textContent = r.nome_barraca + " · " + r.codigo + (r.vendido_por === "Registro inicial" ? " · vendida antes do sistema" : "");
     $("de-nome").value = r.nome === "Venda registrada antes do sistema" ? "" : r.nome;
     $("de-whats").value = r.whatsapp || ""; $("de-email").value = r.email || ""; $("de-pg").value = r.pagamento || "secretaria";
@@ -659,7 +675,8 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
   $("f-edit").addEventListener("submit", function (ev) {
     ev.preventDefault();
     if ($("de-nome").value.trim().split(/\s+/).length < 2) { $("de-err").textContent = "Informe o nome completo do titular."; return; }
-    api("/api/admin/mesas", { acao: "barraca_editar", codigo: EDT, nome: $("de-nome").value, whatsapp: $("de-whats").value, email: $("de-email").value, pagamento: $("de-pg").value })
+    if (EDT_TIPO === "mesa" && !$("de-cpf-w").hidden && $("de-cpf").value.trim() && !cpfOk($("de-cpf").value)) { $("de-err").textContent = "CPF inválido."; return; }
+    api("/api/admin/mesas", { acao: EDT_TIPO === "mesa" ? "editar" : "barraca_editar", codigo: EDT, nome: $("de-nome").value, whatsapp: $("de-whats").value, email: $("de-email").value, pagamento: $("de-pg").value, cpf: EDT_TIPO === "mesa" ? $("de-cpf").value : "" })
       .then(function () { $("de").close(); toast("Dados da reserva atualizados."); return carregar(); })
       .catch(function (e) { $("de-err").textContent = e.message; });
   });

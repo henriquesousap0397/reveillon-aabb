@@ -23,6 +23,10 @@ export const SETORES = {
   green:  { nome: "Green",  mesas: [41, 70], cadeira: "Mesas sob tendas",          local: "área externa, às margens do Rio Balsas", so_associados: true },
 };
 const TOTAL_MESAS = Math.max(...Object.values(SETORES).map((s) => s.mesas[1]));
+// Mesas extras fora da numeração contínua: id interno numérico, rótulo exibido.
+const EXTRAS = { 71: { rotulo: "20B", setor: "marrom" } };
+const MESAS_IDS = [...Array.from({ length: TOTAL_MESAS }, (_, i) => i + 1), ...Object.keys(EXTRAS).map(Number)];
+export function rotuloMesa(n) { return EXTRAS[n] ? EXTRAS[n].rotulo : String(n).padStart(2, "0"); }
 
 const CONFIG_PADRAO = {
   precos: {
@@ -43,12 +47,14 @@ const PAGAMENTOS = { pix: "Pix", cartao: "Cartão de crédito (até 3x)", secret
 const TIPOS = { associado: "Associado", nao_associado: "Não associado" };
 
 export function setorDaMesa(n) {
+  if (EXTRAS[n]) return EXTRAS[n].setor;
   for (const [k, s] of Object.entries(SETORES)) if (n >= s.mesas[0] && n <= s.mesas[1]) return k;
   return null;
 }
 function fileira(n) { return Math.ceil(n / 5); }
 function fileiraNoSetor(n) {
   const s = SETORES[setorDaMesa(n)];
+  if (EXTRAS[n]) return Math.ceil((s.mesas[1] - s.mesas[0] + 2) / 5);
   return Math.ceil((n - s.mesas[0] + 1) / 5);
 }
 function horaLocal(ms) {
@@ -64,7 +70,7 @@ function codigo(mesa) {
   let c = "";
   const r = crypto.getRandomValues(new Uint8Array(4));
   for (const b of r) c += abc[b % abc.length];
-  return "M" + String(mesa).padStart(2, "0") + "-" + c;
+  return "M" + rotuloMesa(mesa) + "-" + c;
 }
 function senhaConfere(a, b) {
   if (typeof a !== "string" || typeof b !== "string" || !b) return false;
@@ -212,6 +218,17 @@ export class Mesas extends DurableObject {
       e.barracas_semeadas = true;
       this.precisaSalvar = true;
     }
+    if (!e.mesa20b_semeada) {
+      const t = Date.now();
+      if (!e.reservas.some((r) => r.mesa === 71 && (r.status === "vendida" || r.status === "aguardando"))) {
+        e.reservas.push({ codigo: "M20B-ANTA", mesa: 71, setor: "marrom", tipo: "associado", extras: 0,
+          valor: e.config.precos.marrom.associado, nome: "Titular a preencher", whatsapp: "", email: "", cpf: "", associado_validado: false,
+          pagamento: "secretaria", status: "vendida", criado: t, atualizado: t, expira: t, obs: "", origem: "painel", vendido_por: "Registro inicial",
+          ultimo: { acao: "vender_pago", quem: "Registro inicial", quando: horaLocal(t) } });
+      }
+      e.mesa20b_semeada = true;
+      this.precisaSalvar = true;
+    }
     return e;
   }
   async salvar(e) { await this.ctx.storage.put("estado", e); }
@@ -235,11 +252,11 @@ export class Mesas extends DurableObject {
   // interno=true só no painel; no site, "aguardando pagamento" aparece como reservada.
   publico(e, agora, interno) {
     const mesas = [];
-    for (let n = 1; n <= TOTAL_MESAS; n++) {
+    for (const n of MESAS_IDS) {
       const r = this.reservaDaMesa(e, n, agora);
       const setor = setorDaMesa(n);
       mesas.push({
-        n, setor, fileira: fileira(n), fileira_setor: fileiraNoSetor(n),
+        n, rotulo: rotuloMesa(n), setor, fileira: fileira(n), fileira_setor: fileiraNoSetor(n),
         status: e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || !interno ? "vendida" : "aguardando") : "disponivel",
       });
     }
@@ -406,12 +423,12 @@ export class Mesas extends DurableObject {
   admin(e, agora, eu) {
     const reservas = e.reservas.map((r) => Object.assign({}, r, {
       status_efetivo: this.statusEfetivo(r, agora),
-      setor_nome: SETORES[r.setor].nome, tipo_nome: TIPOS[r.tipo], pagamento_nome: PAGAMENTOS[r.pagamento],
+      mesa_rotulo: rotuloMesa(r.mesa), setor_nome: SETORES[r.setor].nome, tipo_nome: TIPOS[r.tipo], pagamento_nome: PAGAMENTOS[r.pagamento],
       criado_local: horaLocal(r.criado), expira_local: horaLocal(r.expira), cpf_fmt: cpfFmt(r.cpf),
     })).sort((a, b) => b.criado - a.criado);
     const rel = { setores: {}, confirmado: 0, a_receber: 0, vendidas: 0, aguardando: 0, livres: 0, indisponiveis: e.bloqueadas.length, pessoas: 0 };
     for (const k of Object.keys(SETORES)) rel.setores[k] = { nome: SETORES[k].nome, vendidas: 0, aguardando: 0, livres: 0, confirmado: 0, a_receber: 0, cadeiras_usadas: 0, cadeiras_total: e.config.estoque_cadeiras[k] };
-    for (let n = 1; n <= TOTAL_MESAS; n++) {
+    for (const n of MESAS_IDS) {
       const s = setorDaMesa(n), r = this.reservaDaMesa(e, n, agora), rs = rel.setores[s];
       if (e.bloqueadas.includes(n)) continue;
       if (!r) { rs.livres++; rel.livres++; continue; }
@@ -447,7 +464,7 @@ export class Mesas extends DurableObject {
         r.kit = { assinado: true, quem: eu.nome, quando: horaLocal(agora) };
       }
       r.atualizado = agora;
-      reg(d.valor === false ? "kit_desfeito" : "kit_assinado", { codigo: r.codigo, alvo: d.tipo === "barraca" ? ((BARRACA[r.barraca] || {}).nome || r.barraca) : "Mesa " + r.mesa });
+      reg(d.valor === false ? "kit_desfeito" : "kit_assinado", { codigo: r.codigo, alvo: d.tipo === "barraca" ? ((BARRACA[r.barraca] || {}).nome || r.barraca) : "Mesa " + rotuloMesa(r.mesa) });
       await this.salvar(e);
       return json({ ok: true });
     }
@@ -493,6 +510,20 @@ export class Mesas extends DurableObject {
         r.extras = extras; r.valor = this.valor(e, r.setor, r.tipo, extras); break;
       }
       case "obs": r.obs = limpa(d.valor, 300); break;
+      case "editar": {
+        const nome = limpa(d.nome, 80);
+        if (nome.length < 5 || !/\s/.test(nome)) return erro("Informe o nome completo do titular.");
+        const whatsapp = String(d.whatsapp || "").replace(/\D/g, "");
+        if (whatsapp && (whatsapp.length < 10 || whatsapp.length > 13)) return erro("WhatsApp inválido. Use DDD + número, ou deixe em branco.");
+        const email = limpa(d.email, 120);
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return erro("E-mail inválido.");
+        const cpf = String(d.cpf || "").replace(/\D/g, "");
+        if (r.tipo === "associado" && cpf && !cpfValido(cpf)) return erro("CPF inválido.");
+        r.nome = nome; r.whatsapp = whatsapp; r.email = email;
+        if (r.tipo === "associado" && cpf) r.cpf = cpf;
+        if (PAGAMENTOS[d.pagamento]) r.pagamento = d.pagamento;
+        break;
+      }
       case "apagar": e.reservas = e.reservas.filter((x) => x.codigo !== d.codigo); reg("apagar", { codigo: d.codigo }); await this.salvar(e); return json({ ok: true });
       case "bloquear": {
         const n = Number(d.mesa);
@@ -642,13 +673,13 @@ export class Mesas extends DurableObject {
   avisarMesa(e, r) {
     const s = SETORES[r.setor];
     const linhas = [
-      ["Código", r.codigo], ["Mesa", String(r.mesa).padStart(2, "0") + " · Setor " + s.nome], ["Tipo", TIPOS[r.tipo] + (r.tipo === "associado" ? " (CPF a validar no painel)" : "")],
+      ["Código", r.codigo], ["Mesa", rotuloMesa(r.mesa) + " · Setor " + s.nome], ["Tipo", TIPOS[r.tipo] + (r.tipo === "associado" ? " (CPF a validar no painel)" : "")],
       ["Cliente", r.nome], ["WhatsApp", whatsFmt(r.whatsapp) || "não informado"], ["Cadeiras adicionais", String(r.extras)], ["Lugares", String(e.config.lugares_por_mesa + r.extras)],
       ["Valor", brl(r.valor)], ["Pagamento", PAGAMENTOS[r.pagamento]],
       ["Situação", r.status === "vendida" ? "Vendida (já paga)" : "Aguardando pagamento até " + horaLocal(r.expira).slice(8, 10) + "/" + horaLocal(r.expira).slice(5, 7) + " às " + horaLocal(r.expira).slice(11)],
       ["Origem", r.origem === "painel" ? "Painel (" + r.vendido_por + ")" : "Site"],
     ];
-    return this.avisar(enviarEmail(this.env, "Nova reserva: Mesa " + String(r.mesa).padStart(2, "0") + " (" + s.nome + ") · " + brl(r.valor), linhas));
+    return this.avisar(enviarEmail(this.env, "Nova reserva: Mesa " + rotuloMesa(r.mesa) + " (" + s.nome + ") · " + brl(r.valor), linhas));
   }
   avisarBarraca(e, r) {
     const nome = (BARRACA[r.barraca] || {}).nome || r.barraca;
@@ -853,7 +884,7 @@ export class Mesas extends DurableObject {
     const cab = ["codigo", "mesa", "setor", "tipo", "associado_validado", "cpf", "nome", "whatsapp", "email", "cadeiras_adicionais", "lugares", "valor", "pagamento", "status", "criado", "prazo_pagamento", "observacao", "origem", "ultima_acao_por", "termo_kit_assinado"];
     const esc = (v) => { const s = String(v == null ? "" : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const linhas = e.reservas.slice().sort((a, b) => a.mesa - b.mesa).map((r) => [
-      r.codigo, r.mesa, SETORES[r.setor].nome, TIPOS[r.tipo], r.associado_validado ? "sim" : "não", cpfFmt(r.cpf), r.nome, r.whatsapp, r.email,
+      r.codigo, rotuloMesa(r.mesa), SETORES[r.setor].nome, TIPOS[r.tipo], r.associado_validado ? "sim" : "não", cpfFmt(r.cpf), r.nome, r.whatsapp, r.email,
       r.extras, e.config.lugares_por_mesa + r.extras, String(r.valor).replace(".", ","), PAGAMENTOS[r.pagamento], this.statusEfetivo(r, agora),
       horaLocal(r.criado), horaLocal(r.expira), r.obs, r.origem === "painel" ? "Painel (" + r.vendido_por + ")" : "Site", r.ultimo ? r.ultimo.quem + " (" + r.ultimo.quando + ")" : "",
       r.kit ? "sim (" + r.kit.quem + ", " + r.kit.quando + ")" : "não",

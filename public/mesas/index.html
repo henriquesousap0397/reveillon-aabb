@@ -569,6 +569,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     else if (d.length > 3) f = d.slice(0, 3) + "." + d.slice(3);
     this.value = f;
   });
+  function rot(n) { var m = D && D.mesas[n - 1]; return m && m.rotulo ? m.rotulo : String(n).padStart(2, "0"); }
   function tipo() { var r = document.querySelector("input[name=tipo]:checked"); return r ? r.value : null; }
   function pag() { var r = document.querySelector("input[name=pagamento]:checked"); return r ? r.value : null; }
 
@@ -584,7 +585,8 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       d.querySelector(".where").textContent = s.local.charAt(0).toUpperCase() + s.local.slice(1);
       d.querySelector("[data-a]").textContent = brl(s.precos.associado);
       d.querySelector("[data-n]").textContent = s.so_associados ? "Exclusivo associados" : brl(s.precos.nao_associado);
-      d.querySelector("[data-m]").textContent = String(s.mesas[0]).padStart(2, "0") + " a " + s.mesas[1];
+      var extra = D.mesas.filter(function (m) { return m.setor === k && m.n > s.mesas[1]; }).map(function (m) { return m.rotulo; });
+      d.querySelector("[data-m]").textContent = String(s.mesas[0]).padStart(2, "0") + " a " + s.mesas[1] + (extra.length ? " + " + extra.join(", ") : "");
       d.querySelector("[data-l]").textContent = livres;
       d.querySelector("small").textContent = s.cadeira + " · 6 lugares";
       el.appendChild(d);
@@ -615,7 +617,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         ms.slice(i, i + 5).forEach(function (m) {
           var b = document.createElement("button"); b.type = "button";
           b.className = "tb " + k + " " + m.status + (mesa === m.n ? " sel" : "");
-          b.textContent = String(m.n).padStart(2, "0");
+          b.textContent = m.rotulo || String(m.n).padStart(2, "0");
           var st = { disponivel: "disponível", aguardando: "reservada", vendida: "reservada", indisponivel: "indisponível" }[m.status];
           b.setAttribute("aria-label", "Mesa " + m.n + ", setor " + s.nome + ", " + st);
           b.disabled = m.status !== "disponivel" || !D.vendas_abertas || bloqTipo;
@@ -639,9 +641,9 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     extras = Math.min(extras, s.cadeiras_restantes, D.max_cadeiras_por_mesa);
     $("chosen").innerHTML = '<div class="chosen"><span class="n"></span><p><b></b><span></span></p><button type="button">Trocar</button></div>';
     var ch = $("chosen").querySelector(".chosen");
-    ch.querySelector(".n").textContent = String(n).padStart(2, "0");
+    ch.querySelector(".n").textContent = rot(n);
     ch.querySelector(".n").style.background = COR[m.setor];
-    ch.querySelector("b").textContent = "Mesa " + String(n).padStart(2, "0") + " · Setor " + s.nome;
+    ch.querySelector("b").textContent = "Mesa " + rot(n) + " · Setor " + s.nome;
     ch.querySelector("p span").textContent = m.fileira_setor + "ª fileira do setor, " + s.local + ". " + s.cadeira + ".";
     ch.querySelector("button").addEventListener("click", function () { $("mapa").scrollIntoView(); });
     mapa(); resumo();
@@ -659,7 +661,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       : s.cadeiras_restantes === 0 ? "As cadeiras adicionais do setor " + s.nome + " esgotaram."
       : "Restam " + s.cadeiras_restantes + " cadeiras adicionais no setor " + s.nome + ". " + brl(D.preco_cadeira) + " cada.";
     $("mat-wrap").hidden = t !== "associado";
-    $("s-mesa").textContent = m ? String(mesa).padStart(2, "0") : "—";
+    $("s-mesa").textContent = m ? rot(mesa) : "—";
     $("s-setor").textContent = s ? s.nome : "—";
     $("s-tipo").textContent = t ? TIPO[t] : "—";
     var base = s && t ? s.precos[t] : null;
@@ -715,7 +717,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
   function concluir(r) {
     $("book").hidden = true;
     var d = $("done"); d.classList.add("show");
-    $("d-mesa").textContent = String(r.mesa).padStart(2, "0");
+    $("d-mesa").textContent = rot(r.mesa);
     $("d-code").textContent = r.codigo;
     var dl = $("d-dl"); dl.textContent = "";
     [["Setor", r.setor], ["Tipo", r.tipo], ["Lugares", r.lugares + " pessoas"], ["Cadeiras adicionais", r.extras], ["Pagamento", r.pagamento], ["Total", brl(r.valor)]].forEach(function (p) {
@@ -735,7 +737,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       $("d-cielo-n").textContent = "O link cobra " + brl(r.valor) + ": mesa " + r.setor + " (" + r.tipo.toLowerCase() + ")" +
         (r.extras > 0 ? " + " + r.extras + (r.extras === 1 ? " cadeira adicional" : " cadeiras adicionais") : "") + ". Depois de pagar, envie o comprovante no botão abaixo.";
     }
-    var msg = "Olá! Fiz a reserva " + r.codigo + " no site do Réveillon AABB 50 anos.\nMesa " + String(r.mesa).padStart(2, "0") + " · Setor " + r.setor + "\nTipo: " + r.tipo +
+    var msg = "Olá! Fiz a reserva " + r.codigo + " no site do Réveillon AABB 50 anos.\nMesa " + rot(r.mesa) + " · Setor " + r.setor + "\nTipo: " + r.tipo +
       "\nCadeiras adicionais: " + r.extras + "\nTotal: " + brl(r.valor) + "\nPagamento: " + r.pagamento + "\n" + (r.pagamento === "Pix" ? "Segue o comprovante do Pix." : cartao ? (link ? "Segue o comprovante do cartão." : "Quero pagar no cartão em até 3x. Pode me enviar o link?") : "Quero combinar o pagamento.");
     $("d-whats").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
     d.focus(); d.scrollIntoView();
