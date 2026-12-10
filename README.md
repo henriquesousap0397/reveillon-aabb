@@ -79,7 +79,8 @@ Visitas medidas pelo **Cloudflare Web Analytics** (gratuito, sem cookies e sem d
 
 ## Setor Green (área externa)
 
-- Mesas 41 a 70, sob tendas às margens do Rio Balsas. Associado R$ 380, não associado R$ 550, cadeira extra R$ 50 (máx. 2 por mesa, estoque 60).
+- Mesas 41 a 70, sob tendas às margens do Rio Balsas. Associado R$ 380, cadeira extra R$ 50 (máx. 2 por mesa, estoque 60).
 - Entra no mesmo mapa, painel, relatório e planilha das mesas do salão.
-- Cartão: aguardando os 6 links da Stone (associado e não associado, com 0, 1 e 2 cadeiras). Enquanto `LINKS.green` estiver vazio em `public/mesas/index.html`, quem escolhe cartão é orientado a combinar com a secretaria.
+- **Exclusivo para associados**: o sistema recusa reserva, venda no painel e troca de tipo para não associado nas mesas do Green.
+- Cartão: 3 links da Stone (Mesa Green 6, 7 e 8 lugares: R$ 380, 430 e 480) em `LINKS.green.associado`.
 

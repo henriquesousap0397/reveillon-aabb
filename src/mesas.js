@@ -20,7 +20,7 @@ export const SETORES = {
   gold:   { nome: "Gold",   mesas: [1, 15],  cadeira: "Cadeiras Tiffany douradas", local: "mais próximo do palco" },
   marrom: { nome: "Marrom", mesas: [16, 30], cadeira: "Cadeiras Tiffany marrons",  local: "área intermediária" },
   royal:  { nome: "Royal",  mesas: [31, 40], cadeira: "Cadeiras Royal douradas",   local: "área posterior do salão" },
-  green:  { nome: "Green",  mesas: [41, 70], cadeira: "Mesas sob tendas",          local: "área externa, às margens do Rio Balsas" },
+  green:  { nome: "Green",  mesas: [41, 70], cadeira: "Mesas sob tendas",          local: "área externa, às margens do Rio Balsas", so_associados: true },
 };
 const TOTAL_MESAS = Math.max(...Object.values(SETORES).map((s) => s.mesas[1]));
 
@@ -247,7 +247,7 @@ export class Mesas extends DurableObject {
     for (const [k, s] of Object.entries(SETORES)) {
       const usadas = this.cadeirasUsadas(e, k, agora);
       setores[k] = {
-        nome: s.nome, mesas: s.mesas, cadeira: s.cadeira, local: s.local,
+        nome: s.nome, mesas: s.mesas, cadeira: s.cadeira, local: s.local, so_associados: !!s.so_associados,
         precos: e.config.precos[k],
         cadeiras_total: e.config.estoque_cadeiras[k],
         cadeiras_restantes: Math.max(0, e.config.estoque_cadeiras[k] - usadas),
@@ -361,6 +361,7 @@ export class Mesas extends DurableObject {
     if (!Number.isInteger(mesa) || !setor) return erro("Mesa inválida.");
     const tipo = d.tipo === "associado" ? "associado" : d.tipo === "nao_associado" ? "nao_associado" : null;
     if (!tipo) return erro("Informe se você é associado ou não associado.");
+    if (SETORES[setor].so_associados && tipo !== "associado") return erro("O Setor " + SETORES[setor].nome + " é exclusivo para associados. Escolha uma mesa do salão.");
     const extras = Number(d.extras || 0);
     if (!Number.isInteger(extras) || extras < 0 || extras > e.config.max_cadeiras_por_mesa) return erro("Quantidade de cadeiras adicionais inválida.");
     const nome = limpa(d.nome, 80);
@@ -481,6 +482,7 @@ export class Mesas extends DurableObject {
       case "validar_associado": r.associado_validado = !!d.valor; break;
       case "mudar_tipo": {
         const tipo = d.valor === "associado" ? "associado" : "nao_associado";
+        if (SETORES[r.setor].so_associados && tipo !== "associado") return erro("O Setor " + SETORES[r.setor].nome + " é exclusivo para associados.");
         r.tipo = tipo; r.valor = this.valor(e, r.setor, tipo, r.extras); if (tipo !== "associado") r.associado_validado = false; break;
       }
       case "cadeiras": {
@@ -528,6 +530,7 @@ export class Mesas extends DurableObject {
     if (!Number.isInteger(mesa) || !setor) return erro("Escolha uma mesa válida.");
     const tipo = d.tipo === "associado" ? "associado" : d.tipo === "nao_associado" ? "nao_associado" : null;
     if (!tipo) return erro("Informe se o cliente é associado ou não.");
+    if (SETORES[setor].so_associados && tipo !== "associado") return erro("O Setor " + SETORES[setor].nome + " é exclusivo para associados.");
     const extras = Number(d.extras || 0);
     if (!Number.isInteger(extras) || extras < 0 || extras > e.config.max_cadeiras_por_mesa) return erro("Quantidade de cadeiras adicionais inválida.");
     const nome = limpa(d.nome, 80);

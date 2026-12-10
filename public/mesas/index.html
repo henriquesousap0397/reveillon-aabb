@@ -148,6 +148,7 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .tb.marrom { background: #B07A55; }
 .tb.royal { background: #7E93CC; }
 .tb.green { background: #7FB38A; }
+.tb.socio { opacity: .35; cursor: not-allowed; }
 .tb::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(238,230,212,.35); pointer-events: none; }
 .tb.aguardando { background: transparent; color: var(--wait); border: 2px dashed var(--wait); }
 .tb.vendida, .tb.indisponivel { background: rgba(238,230,212,.08); color: rgba(238,230,212,.35); border: 2px solid rgba(238,230,212,.15); cursor: not-allowed; }
@@ -335,19 +336,20 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <figcaption>Imagem meramente ilustrativa, sujeita a ajustes na montagem definitiva.</figcaption>
       </figure>
       <div>
-        <p class="eyebrow">Setor Green · mesas 41 a 70</p>
+        <p class="eyebrow">Setor Green · exclusivo para associados</p>
         <h2 id="t-green">Uma experiência especial <em>às margens do Rio Balsas</em></h2>
         <p class="lead">Celebre a chegada de 2027 em um ambiente integrado à natureza, com cobertura por tendas, iluminação decorativa, sonorização, telão de LED com transmissão simultânea dos shows e vista para a queima de fogos.</p>
         <ul>
-          <li>30 mesas com seis lugares cada</li>
+          <li>Exclusivo para associados da AABB</li>
+          <li>30 mesas com seis lugares cada, numeradas de 41 a 70</li>
           <li>Ambiente totalmente coberto por tendas</li>
           <li>Entrada permitida com alimentos</li>
           <li>Quatro rolhas para bebidas quentes</li>
           <li>Até duas cadeiras adicionais por mesa, R$ 50 cada, conforme disponibilidade</li>
         </ul>
         <div class="prices">
-          <div><b id="g-assoc">R$ 380</b><span>Associado</span></div>
-          <div><b id="g-nao">R$ 550</b><span>Não associado</span></div>
+          <div><b id="g-assoc">R$ 380</b><span>Por mesa · associado</span></div>
+          <div><b>6 a 8</b><span>Lugares por mesa</span></div>
         </div>
         <p class="lead" style="font-size:.95rem">Pagamento por Pix ou cartão de crédito em até 3x.</p>
         <a class="btn solid" href="#mapa">Escolher minha mesa no Green</a>
@@ -543,8 +545,9 @@ footer small { font-size: .78rem; color: var(--night-muted); }
               nao_associado: ["https://payment-link-v3.stone.com.br/pl_aYzGJbVrL6q9r7KfGzI5PZB8oy72nveX", "https://payment-link-v3.stone.com.br/pl_qD6ro0pkMBWEPxrDCpI5JQY3wNnbjdlg", "https://payment-link-v3.stone.com.br/pl_veqBVG3gmj8dRAHmouAe94bWMoNyQAYR"] },
     royal:  { associado:     ["https://payment-link-v3.stone.com.br/pl_K1Y5ZOb3B0Nq78ac8fJ3P7dk6QMLgj9z", "https://payment-link-v3.stone.com.br/pl_YqK47oBAvjbZa9QswIoaJQ2VNXwEO1Wx", "https://payment-link-v3.stone.com.br/pl_xV74WQqd6GwbOphXJFdd0RmekNyAP8Lj"],
               nao_associado: ["https://payment-link-v3.stone.com.br/pl_PnzAEylLoZOQ3AnC6qfxMrNpxbW18kvX", "https://payment-link-v3.stone.com.br/pl_3A51V2dlZ4qPz1qH3eTzAK09EaQXbnGY", "https://payment-link-v3.stone.com.br/pl_x4Y3lvOJoq0kvyQImHNeManWbNrj5691"] },
-    // Setor Green: aguardando os links da Stone (0, 1 e 2 cadeiras). Enquanto vazio, o cartão é combinado com a secretaria.
-    green:  { associado: [], nao_associado: [] },
+    // Setor Green: exclusivo para associados (6, 7 e 8 lugares).
+    green:  { associado:     ["https://payment-link-v3.stone.com.br/pl_W38jBmEZkgNrVKLhdIBjJRVLOxe7KDoQ", "https://payment-link-v3.stone.com.br/pl_2ZmaJGb943VrvKVcAbc00EwnQRW8z0O5", "https://payment-link-v3.stone.com.br/pl_3ng95XxVrAD8VXlhxCmozky2R4vBjMeP"],
+              nao_associado: [] },
   };
   var $ = function (id) { return document.getElementById(id); };
   var brl = function (v) { return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
@@ -580,17 +583,18 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       d.querySelector("h3").textContent = s.nome;
       d.querySelector(".where").textContent = s.local.charAt(0).toUpperCase() + s.local.slice(1);
       d.querySelector("[data-a]").textContent = brl(s.precos.associado);
-      d.querySelector("[data-n]").textContent = brl(s.precos.nao_associado);
+      d.querySelector("[data-n]").textContent = s.so_associados ? "Exclusivo associados" : brl(s.precos.nao_associado);
       d.querySelector("[data-m]").textContent = String(s.mesas[0]).padStart(2, "0") + " a " + s.mesas[1];
       d.querySelector("[data-l]").textContent = livres;
       d.querySelector("small").textContent = s.cadeira + " · 6 lugares";
       el.appendChild(d);
     });
     var pa = Math.min.apply(null, ORDEM.map(function (k) { return D.setores[k].precos.associado; }));
-    var pn = Math.min.apply(null, ORDEM.map(function (k) { return D.setores[k].precos.nao_associado; }));
-    var eco = Math.max.apply(null, ORDEM.map(function (k) { return D.setores[k].precos.nao_associado - D.setores[k].precos.associado; }));
+    var ABERTOS = ORDEM.filter(function (k) { return !D.setores[k].so_associados; });
+    var pn = Math.min.apply(null, ABERTOS.map(function (k) { return D.setores[k].precos.nao_associado; }));
+    var eco = Math.max.apply(null, ABERTOS.map(function (k) { return D.setores[k].precos.nao_associado - D.setores[k].precos.associado; }));
     $("h-assoc").textContent = brl(pa); $("h-nao").textContent = brl(pn);
-    $("g-assoc").textContent = brl(D.setores.green.precos.associado); $("g-nao").textContent = brl(D.setores.green.precos.nao_associado);
+    $("g-assoc").textContent = brl(D.setores.green.precos.associado);
     $("h-save").textContent = "Associados economizam até " + brl(eco) + " por mesa.";
     $("f-cad").textContent = D.preco_cadeira;
     $("s-prazo").textContent = D.prazo_pagamento_horas;
@@ -604,7 +608,8 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       if (k === "green") { var o = document.createElement("p"); o.className = "out"; o.textContent = "Área externa"; z.appendChild(o); }
       var zone = document.createElement("div"); zone.className = "zone " + k;
       zone.innerHTML = '<h3>Setor ' + s.nome + ' <span></span></h3>';
-      zone.querySelector("h3 span").textContent = s.local + " · " + s.cadeiras_restantes + " cadeiras extras livres";
+      zone.querySelector("h3 span").textContent = (s.so_associados ? "exclusivo para associados · " : "") + s.local + " · " + s.cadeiras_restantes + " cadeiras extras livres";
+      var bloqTipo = s.so_associados && tipo() === "nao_associado";
       for (var i = 0; i < ms.length; i += 5) {
         var row = document.createElement("div"); row.className = "row5";
         ms.slice(i, i + 5).forEach(function (m) {
@@ -613,7 +618,8 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           b.textContent = String(m.n).padStart(2, "0");
           var st = { disponivel: "disponível", aguardando: "reservada", vendida: "reservada", indisponivel: "indisponível" }[m.status];
           b.setAttribute("aria-label", "Mesa " + m.n + ", setor " + s.nome + ", " + st);
-          b.disabled = m.status !== "disponivel" || !D.vendas_abertas;
+          b.disabled = m.status !== "disponivel" || !D.vendas_abertas || bloqTipo;
+          if (bloqTipo && m.status === "disponivel") { b.classList.add("socio"); b.title = "Exclusivo para associados"; }
           b.addEventListener("click", function () { escolher(m.n); });
           row.appendChild(b);
         });
@@ -675,7 +681,12 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     }).catch(function () { $("zones").innerHTML = '<p class="counts">Não foi possível carregar o mapa agora. Tente de novo em instantes ou fale com a secretaria.</p>'; });
   }
 
-  document.querySelectorAll("input[name=tipo]").forEach(function (r) { r.addEventListener("change", resumo); });
+  document.querySelectorAll("input[name=tipo]").forEach(function (r) { r.addEventListener("change", function () {
+    if (mesa && D && D.setores[D.mesas[mesa - 1].setor].so_associados && tipo() === "nao_associado") {
+      mesa = null; $("chosen").innerHTML = '<p class="pick">O Setor Green é exclusivo para associados. Escolha uma mesa do salão (Gold, Marrom ou Royal).</p>';
+    }
+    if (D) mapa(); resumo();
+  }); });
   $("ex-menos").addEventListener("click", function () { if (extras > 0) { extras--; resumo(); } });
   $("ex-mais").addEventListener("click", function () { extras++; resumo(); });
 
