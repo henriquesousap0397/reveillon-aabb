@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réveillon AABB 50 Anos</title>
-<meta name="description" content="O Réveillon da Nossa História: a virada de 2026 para 2027 na sede da AABB Balsas, celebrando os 50 anos do clube. Shows, teatro infantil, queima de fogos e barracas.">
+<meta name="description" content="O Réveillon da Nossa História: a virada de 2026 para 2027 na sede da AABB Balsas, celebrando os 50 anos do clube. Shows, teatro infantil, queima de fogos, mesas e barracas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reveillon.aabbbalsas.workers.dev/">
 <meta property="og:title" content="O Réveillon da Nossa História · AABB Balsas 50 anos">
@@ -19,68 +19,71 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-/* Direção: convite de gala. Dia champanhe (seções claras) e noite de gala (seções escuras),
-   títulos em serifada fina, dourado com acabamento metálico usado com moderação, poucos contornos e muito respiro. */
+/* Direção: convite de gala dos 50 anos. Marfim e azul-noite, títulos em serifada fina.
+   O dourado claro e o metálico ficam para ornamentos e títulos grandes; horários, preços e textos pequenos usam tons de contraste forte. */
 :root {
-  --paper: #F6F1E7;          /* champanhe da arte oficial */
+  --paper: #F6F1E7;          /* marfim da arte oficial */
   --paper-2: #EFE7D7;        /* faixas alternadas */
+  --card: #FFFDF8;
   --ink: #2B2418;            /* texto principal */
-  --muted: #6F624E;          /* texto secundário */
-  --gold: #A8822F;           /* dourado base */
-  --gold-hi: #D9B661;        /* brilho do dourado */
-  --gold-lo: #7C5C1B;        /* sombra do dourado */
-  --night: #0F1322;          /* noite de gala */
+  --muted: #5F5340;          /* texto secundário (contraste reforçado) */
+  --gold: #A8822F;           /* dourado decorativo */
+  --gold-hi: #D9B661;        /* brilho do dourado (só decoração e fundo noturno) */
+  --gold-lo: #7C5C1B;
+  --gold-ink: #6A4D14;       /* dourado de leitura: horários, preços, rótulos */
+  --night: #0F1322;          /* azul-noite */
   --night-2: #171C30;
   --night-ink: #EEE6D4;
-  --night-muted: #B7AD97;
+  --night-muted: #C4BAA4;
   --line: rgba(168, 130, 47, .35);
   --gold-metal: linear-gradient(100deg, var(--gold-lo) 0%, var(--gold) 22%, var(--gold-hi) 48%, var(--gold) 70%, var(--gold-lo) 100%);
   --font-display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
   --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --wrap: 1120px;
+  --wrap: 1140px;
+  --sec: clamp(56px, 8vw, 96px);
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.65; font-variant-numeric: lining-nums; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; font-variant-numeric: lining-nums; overflow-x: hidden; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--gold-lo); outline-offset: 4px; border-radius: 4px; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -.005em; }
 p { margin: 0; }
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: 20px; }
 
 /* Detalhes tipográficos */
-.eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+.eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
 .metal { background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
-h2 { font-size: clamp(2.3rem, 5.4vw, 3.6rem); }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
 h2 em { font-style: italic; }
-.lead { font-size: 1.08rem; color: var(--muted); max-width: 58ch; }
-.head { display: grid; gap: 14px; justify-items: center; text-align: center; margin-bottom: clamp(36px, 6vw, 64px); }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 60ch; }
+.head { display: grid; gap: 10px; justify-items: center; text-align: center; margin-bottom: clamp(24px, 4vw, 40px); }
 .head .lead { text-align: center; }
 
-/* Fio dourado com ornamento */
-.rule { display: flex; align-items: center; gap: 14px; color: var(--gold); width: min(240px, 60%); }
+/* Fio dourado com ornamento (decorativo) */
+.rule { display: flex; align-items: center; gap: 14px; color: var(--gold); width: min(200px, 60%); }
 .rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .rule::after { background: linear-gradient(270deg, transparent, var(--gold)); }
 .rule span { font-size: .8rem; line-height: 1; }
 
-section { padding-block: clamp(72px, 11vw, 128px); }
+section { padding-block: var(--sec); }
 
 /* Botões */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  font: 600 .82rem var(--font-body); letter-spacing: .18em; text-transform: uppercase; text-decoration: none;
-  padding: 16px 28px; border-radius: 2px; border: 1px solid var(--gold); color: var(--ink); background: transparent;
-  transition: background .3s, color .3s, border-color .3s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px;
+  font: 700 .8rem var(--font-body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; text-align: center;
+  padding: 14px 24px; border-radius: 2px; border: 1px solid var(--gold-lo); color: var(--ink); background: transparent;
+  transition: background .25s, color .25s, border-color .25s;
 }
 .btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.btn.solid { background: var(--gold-metal); background-size: 200% 100%; border-color: transparent; color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.2); }
-.btn.solid:hover { background-position: 100% 0; color: #fff; }
-.night .btn { color: var(--night-ink); }
+.btn.solid { background: linear-gradient(100deg, #6A4D14 0%, #8A6820 55%, #6A4D14 100%); background-size: 200% 100%; border-color: #5E4410; color: #fff; box-shadow: 0 10px 24px -14px rgba(106, 77, 20, .9); }
+.btn.solid:hover { background-position: 100% 0; color: #fff; border-color: #4A360D; }
+.night .btn { color: var(--night-ink); border-color: var(--gold-hi); }
 .night .btn:hover { background: var(--night-ink); color: var(--night); border-color: var(--night-ink); }
 
 /* Seções noturnas */
@@ -89,227 +92,292 @@ section { padding-block: clamp(72px, 11vw, 128px); }
 .night .eyebrow { color: var(--gold-hi); }
 
 /* Cabeçalho */
-.top { position: sticky; top: 0; z-index: 20; background: rgba(246, 241, 231, .9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; }
+.top { position: sticky; top: 0; z-index: 20; background: rgba(246, 241, 231, .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .brand img { height: 30px; width: auto; }
-.brand span { font-family: var(--font-display); font-size: 1.05rem; font-style: italic; color: var(--muted); border-left: 1px solid var(--line); padding-left: 12px; line-height: 1.1; }
-.menu { margin-left: auto; display: flex; gap: 26px; align-items: center; }
-.menu a { font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
-.menu a:hover { color: var(--gold-lo); }
-.menu .btn { padding: 11px 18px; color: var(--ink); }
+.brand span { font-family: var(--font-display); font-size: 1.05rem; color: var(--muted); border-left: 1px solid var(--line); padding-left: 12px; line-height: 1.1; }
+.menu { margin-left: auto; display: flex; gap: 24px; align-items: center; }
+.menu a { font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+.menu a:hover { color: var(--gold-ink); }
+.menu .btn { min-height: 40px; padding: 10px 18px; color: var(--ink); }
 .burger { display: none; margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 2px; width: 44px; height: 44px; cursor: pointer; color: var(--ink); }
 .burger svg { width: 20px; height: 20px; }
-@media (max-width: 900px) {
+@media (max-width: 920px) {
   .burger { display: grid; place-items: center; }
   .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line);
     flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; }
   .menu.open { display: flex; }
   .menu a { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .menu .btn { margin-top: 14px; border-bottom: 1px solid var(--gold); }
+  .menu .btn { margin-top: 14px; }
   .brand span { display: none; }
 }
 
-/* Abertura */
-.hero { position: relative; overflow: hidden; padding-block: clamp(48px, 8vw, 96px); text-align: center;
-  background: radial-gradient(ellipse at 50% 38%, #FFFDF8 0%, var(--paper) 62%); }
+/* Abertura: duas colunas no computador, selo à direita */
+.hero { position: relative; overflow: hidden; padding-block: clamp(28px, 5vw, 56px);
+  background: radial-gradient(ellipse at 74% 48%, #FFFDF8 0%, var(--paper) 58%); }
 .hero::before { content: ""; position: absolute; inset: 0;
-  background: repeating-conic-gradient(from 0deg at 50% 36%, rgba(168,130,47,.07) 0deg .6deg, transparent .6deg 9deg);
-  -webkit-mask-image: radial-gradient(circle at 50% 36%, #000 0%, transparent 70%); mask-image: radial-gradient(circle at 50% 36%, #000 0%, transparent 70%); }
-.hero .wrap { position: relative; display: grid; justify-items: center; gap: 22px; }
-.seal { position: relative; width: min(64vw, 300px); aspect-ratio: 1; }
+  background: repeating-conic-gradient(from 0deg at 74% 48%, rgba(168,130,47,.07) 0deg .6deg, transparent .6deg 9deg);
+  -webkit-mask-image: radial-gradient(circle at 74% 48%, #000 0%, transparent 62%); mask-image: radial-gradient(circle at 74% 48%, #000 0%, transparent 62%); }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.3fr .7fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.hero-txt { display: grid; gap: 16px; justify-items: start; }
+.hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); font-weight: 500; line-height: 1; }
+.hero h1 .pre { display: block; font-size: .52em; color: var(--muted); margin-bottom: 4px; }
+.hero h1 em { font-style: italic; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; color: var(--ink); font-size: 1rem; }
+.facts span { display: inline-flex; align-items: center; gap: 8px; }
+.facts svg { width: 18px; height: 18px; stroke: var(--gold-lo); fill: none; stroke-width: 1.6; flex: none; }
+.hero .lead { font-size: 1.02rem; max-width: 52ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.actions .btn { padding-inline: 20px; letter-spacing: .07em; }
+.actions .btn.solid { padding-inline: 26px; }
+.seal { position: relative; width: min(100%, 400px); aspect-ratio: 1; justify-self: center; }
 .seal img { width: 100%; filter: drop-shadow(0 24px 30px rgba(124, 92, 27, .32)); animation: float 7s ease-in-out infinite; }
 .seal canvas { position: absolute; inset: -30%; width: 160%; height: 160%; pointer-events: none; }
 @keyframes float { 50% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .seal img { animation: none; } }
-.hero h1 { font-size: clamp(2.8rem, 7.4vw, 5.2rem); font-weight: 500; }
-.hero h1 em { display: block; font-size: .5em; font-style: italic; color: var(--muted); letter-spacing: .02em; margin-bottom: 6px; }
-.hero .when { font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 1.7rem); font-style: italic; color: var(--muted); }
-.hero .lead { margin-inline: auto; text-align: center; }
 
-/* Contagem regressiva */
-.count { display: flex; gap: clamp(14px, 4vw, 36px); align-items: flex-start; justify-content: center; margin-top: 6px; }
-.count div { display: grid; justify-items: center; min-width: 64px; }
-.count b { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.6rem, 7vw, 3.8rem); line-height: 1; font-variant-numeric: tabular-nums lining-nums; display: inline-block; }
+/* Contagem regressiva compacta */
+.count { display: flex; align-items: baseline; gap: 14px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.count > span:first-child { margin-right: 4px; }
+.count div { display: inline-flex; align-items: baseline; gap: 5px; }
+.count b { font-family: var(--font-display); font-weight: 600; font-size: 1.9rem; line-height: 1; color: var(--ink); letter-spacing: 0; font-variant-numeric: tabular-nums lining-nums; display: inline-block; }
 .count b.tick { animation: tick .45s ease; }
-@keyframes tick { 0% { opacity: .2; transform: translateY(-8px); } 100% { opacity: 1; transform: none; } }
+@keyframes tick { 0% { opacity: .2; transform: translateY(-6px); } 100% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .count b.tick { animation: none; } }
-.count span { font-size: .66rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
-.count i { font-family: var(--font-display); font-size: 2.4rem; color: var(--gold); font-style: normal; line-height: 1.1; }
-.count-done { font-family: var(--font-display); font-size: 2rem; font-style: italic; }
-.hero .actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 10px; }
-@media (max-width: 560px) { .hero .actions { flex-direction: column; align-items: center; } .hero .actions .btn { width: min(100%, 320px); } }
+.count-done { font-family: var(--font-display); font-size: 1.6rem; font-style: italic; }
 
-/* Informações rápidas com ícones */
-.info { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.info div { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 26px 14px; }
+@media (max-width: 820px) {
+  .hero { padding-block: 18px 36px; background: radial-gradient(ellipse at 50% 14%, #FFFDF8 0%, var(--paper) 60%); }
+  .hero::before { background: repeating-conic-gradient(from 0deg at 50% 12%, rgba(168,130,47,.07) 0deg .6deg, transparent .6deg 9deg);
+    -webkit-mask-image: radial-gradient(circle at 50% 12%, #000 0%, transparent 45%); mask-image: radial-gradient(circle at 50% 12%, #000 0%, transparent 45%); }
+  .hero .wrap { grid-template-columns: 1fr; gap: 10px; text-align: center; }
+  .seal { order: -1; width: min(36vw, 150px); }
+  .hero-txt { justify-items: center; gap: 12px; }
+  .hero h1 { font-size: clamp(2.3rem, 10.6vw, 3.2rem); }
+  .facts { justify-content: center; font-size: .95rem; }
+  .actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 380px; }
+  .count { justify-content: center; flex-wrap: wrap; }
+}
+
+/* Opções: ingresso, mesa e barraca */
+.choose { padding-block: 0 var(--sec); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.opt { position: relative; background: var(--card); border: 1px solid var(--line); padding: 26px 24px 24px; display: grid; gap: 10px; align-content: start; }
+.opt::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(168,130,47,.16); pointer-events: none; }
+.opt h3 { font-size: 1.75rem; }
+.opt .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; color: var(--gold-ink); }
+.opt .price b { font-family: var(--font-display); font-weight: 600; font-size: 2.6rem; line-height: 1; }
+.opt .price small { font-size: .86rem; font-weight: 600; color: var(--muted); }
+.opt .cond { font-weight: 600; color: var(--ink); font-size: .95rem; }
+.opt ul { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 4px; font-size: .92rem; color: var(--muted); }
+.opt li::before { content: "✦"; color: var(--gold); font-size: .7rem; margin-right: 8px; }
+.opt .btn { position: relative; z-index: 1; margin-top: auto; }
+.opt.main { border-color: var(--gold-lo); }
+@media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+
+/* Faixa de informações rápidas */
+.info { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 28px; }
+.info div { display: grid; grid-template-columns: 30px 1fr; gap: 2px 12px; align-items: center; padding: 18px 16px; }
 .info div + div { border-left: 1px solid var(--line); }
-.info svg { width: 30px; height: 30px; stroke: var(--gold); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.info b { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; }
-.info span { font-size: .88rem; color: var(--muted); }
-@media (max-width: 760px) { .info { grid-template-columns: 1fr 1fr; } .info div:nth-child(3) { border-left: 0; } .info div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+.info svg { grid-row: 1 / 3; width: 28px; height: 28px; stroke: var(--gold-lo); fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.info b { font-weight: 700; font-size: .98rem; }
+.info span { font-size: .86rem; color: var(--muted); line-height: 1.35; }
+@media (max-width: 860px) { .info { grid-template-columns: 1fr 1fr; } .info div:nth-child(3) { border-left: 0; } .info div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 420px) { .info { grid-template-columns: 1fr; } .info div + div { border-left: 0; border-top: 1px solid var(--line); } }
 
-/* Programação da noite */
-.agenda { list-style: none; margin: 0 auto; padding: 0; max-width: 820px; display: grid; }
-.agenda li { display: grid; grid-template-columns: 140px 1fr; gap: 28px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid rgba(217, 182, 97, .22); }
-.agenda li:first-child { border-top: 1px solid rgba(217, 182, 97, .22); }
-.agenda .t { font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; text-align: right; }
-.agenda h3 { font-size: clamp(1.6rem, 3.6vw, 2.1rem); color: var(--night-ink); }
-.agenda p { font-size: .95rem; margin-top: 4px; }
-.agenda .where { font-size: .7rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-hi); }
-@media (max-width: 600px) { .agenda li { grid-template-columns: 1fr; gap: 6px; } .agenda .t { text-align: left; } }
-
-/* Atrações em formato editorial */
-.acts { display: grid; gap: clamp(64px, 10vw, 110px); }
-.act { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 72px); align-items: center; }
-.act:nth-child(even) .pic { order: 2; }
-.pic { position: relative; }
-.pic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: sepia(.14) saturate(1.04) contrast(1.03) brightness(1.01); }
-.pic::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(255, 253, 248, .75); pointer-events: none; }
-.pic figcaption { position: absolute; right: 22px; bottom: 20px; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
-.pic .artist-logo { position: absolute; left: 30px; bottom: 28px; width: min(42%, 190px); height: auto; aspect-ratio: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); z-index: 1; }
-.act .txt { display: grid; gap: 16px; align-content: center; }
-.act .time { font-family: var(--font-display); font-size: 1.15rem; font-style: italic; color: var(--gold-lo); display: flex; align-items: center; gap: 12px; }
-.act .time::after { content: ""; width: 48px; height: 1px; background: var(--gold); }
-.act h3 { font-size: clamp(2.6rem, 6vw, 4rem); }
-.act .sub { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--muted); line-height: 1.3; }
-.act p { color: var(--muted); }
-.act details summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-size: .74rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-lo); }
+/* Atrações: grade 2 × 2 */
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.act { position: relative; display: grid; grid-template-columns: 42% 1fr; background: var(--card); border: 1px solid var(--line); min-height: 100%; }
+.act .pic { margin: 0; position: relative; overflow: hidden; }
+.act .pic img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: sepia(.1) saturate(1.04) contrast(1.03); }
+.act .pic .artist-logo { position: absolute; left: 10px; bottom: 10px; width: min(62%, 170px); height: auto; aspect-ratio: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+.act .txt { display: grid; gap: 8px; align-content: start; padding: 22px 22px 20px; }
+.act .time { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-ink); }
+.act h3 { font-size: clamp(1.8rem, 2.8vw, 2.3rem); }
+.act .sub { font-family: var(--font-display); font-size: 1.2rem; color: var(--muted); line-height: 1.25; }
+.act p { color: var(--muted); font-size: .95rem; }
+.act details summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
 .act details summary::-webkit-details-marker { display: none; }
-.act details summary::after { content: "+"; font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0; line-height: 1; }
+.act details summary::after { content: "+"; font-family: var(--font-display); font-size: 1.4rem; line-height: 1; }
 .act details[open] summary::after { content: "–"; }
-.act details p { margin-top: 12px; }
-@media (max-width: 800px) { .act { grid-template-columns: 1fr; } .act:nth-child(even) .pic { order: 0; } .pic img { aspect-ratio: 4 / 4.4; } }
+.act details p { margin-top: 4px; }
+/* Destaque da virada: mesmo grid, cartão noturno */
+.act.star { background: radial-gradient(ellipse at 80% 0%, var(--night-2), var(--night) 75%); border-color: var(--gold-hi); color: var(--night-ink); box-shadow: 0 22px 40px -28px rgba(15,19,34,.9); }
+.act.star .time { color: var(--gold-hi); }
+.act.star .sub, .act.star p { color: var(--night-muted); }
+.act.star details summary { color: var(--gold-hi); }
+.badge { position: absolute; top: 12px; left: 12px; z-index: 1; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--night); background: var(--gold-hi); padding: 6px 10px; }
+@media (max-width: 980px) { .act .pic .artist-logo { width: 120px; } .act { grid-template-columns: 1fr; } .act .pic img { aspect-ratio: 16 / 11; object-position: var(--pos-m, center 20%) !important; } }
+@media (max-width: 700px) { .acts { grid-template-columns: 1fr; } }
+
+/* Teatro infantil em faixa própria */
+.kids { margin-top: 18px; display: grid; grid-template-columns: .9fr 1.1fr; background: var(--paper-2); border: 1px solid var(--line); }
+.kids figure { margin: 0; position: relative; }
+.kids img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 30% center; }
+.kids figcaption { position: absolute; left: 12px; bottom: 10px; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+.kids .txt { display: grid; gap: 10px; align-content: center; padding: clamp(20px, 4vw, 40px); }
+.kids h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: 6px 12px; }
+.kids p { color: var(--muted); }
+@media (max-width: 760px) { .kids { grid-template-columns: 1fr; } }
+
+/* Programação: linha do tempo */
+.timeline { list-style: none; margin: 0 auto; padding: 0; max-width: 820px; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 104px; top: 8px; bottom: 8px; width: 1px; background: rgba(217,182,97,.35); }
+.timeline > li { display: grid; grid-template-columns: 88px 1fr; gap: 32px; padding: 14px 0; position: relative; }
+.timeline > li::before { content: ""; position: absolute; left: 100px; top: 26px; width: 9px; height: 9px; border-radius: 50%; background: var(--night); border: 1px solid var(--gold-hi); }
+.timeline .t { font-family: var(--font-display); font-weight: 600; font-size: 1.9rem; line-height: 1; text-align: right; color: var(--gold-hi); padding-top: 4px; }
+.timeline .ev { display: grid; gap: 10px; }
+.timeline .it { display: grid; gap: 2px; }
+.timeline h3 { font-size: 1.55rem; color: var(--night-ink); }
+.timeline .where { display: inline-block; justify-self: start; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--night); background: rgba(217,182,97,.9); padding: 3px 8px; margin-bottom: 4px; }
+.timeline .where.alt { background: transparent; color: var(--gold-hi); border: 1px solid rgba(217,182,97,.6); }
+.timeline p { font-size: .93rem; color: var(--night-muted); }
+.timeline .two-ev { grid-template-columns: 1fr 1fr; gap: 14px; }
+.timeline .two-ev .it { border-left: 1px solid rgba(217,182,97,.25); padding-left: 14px; }
+.timeline .two-ev .it:first-child { border-left: 0; padding-left: 0; }
+.timeline li.peak { margin: 10px 0; padding: 22px 0; }
+.timeline li.peak::after { content: ""; position: absolute; inset: 0 -18px; z-index: -1; border: 1px solid rgba(217,182,97,.55); background: radial-gradient(ellipse at 20% 50%, rgba(217,182,97,.22), rgba(217,182,97,.04) 70%); }
+.timeline li.peak .t { font-size: 3rem; }
+.timeline li.peak::before { width: 15px; height: 15px; left: 97px; top: 36px; background: var(--gold-hi); box-shadow: 0 0 18px 4px rgba(217,182,97,.55); }
+.timeline li.peak h3 { font-size: 2.1rem; }
+.timeline { z-index: 0; }
+@media (max-width: 600px) {
+  .timeline::before { left: 64px; }
+  .timeline > li { grid-template-columns: 54px 1fr; gap: 22px; }
+  .timeline > li::before { left: 60px; }
+  .timeline li.peak::before { left: 57px; }
+  .timeline .t { font-size: 1.35rem; }
+  .timeline li.peak .t { font-size: 2rem; }
+  .timeline h3 { font-size: 1.35rem; }
+  .timeline li.peak h3 { font-size: 1.7rem; }
+  .timeline li.peak::after { inset: 0 -10px; }
+  .timeline .two-ev { grid-template-columns: 1fr; }
+  .timeline .two-ev .it { border-left: 0; padding-left: 0; }
+}
+
+/* Fogos em faixa de largura total */
+.fireworks { position: relative; overflow: hidden; padding: 0; min-height: clamp(420px, 52vw, 600px); display: grid; align-items: end; color: var(--night-ink); background: var(--night); }
+.fireworks > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.fireworks::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,19,34,.15) 0%, rgba(15,19,34,.15) 35%, rgba(15,19,34,.85) 88%), linear-gradient(90deg, rgba(15,19,34,.55) 0%, rgba(15,19,34,0) 60%); }
+.fireworks .wrap { position: relative; z-index: 1; width: 100%; padding-block: 56px; display: grid; gap: 10px; justify-items: start; }
+.fireworks .eyebrow { color: var(--gold-hi); }
+.fireworks .hour { font-family: var(--font-display); font-weight: 600; font-size: clamp(4.4rem, 12vw, 8rem); line-height: .85; color: #F4DFA4; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+.fireworks h2 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+.fireworks p { color: #E8E0CF; max-width: 56ch; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.fireworks .cap { position: absolute; right: 16px; top: 14px; z-index: 1; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.85); text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+@media (max-width: 700px) { .fireworks { min-height: 520px; } .fireworks > img { object-position: 30% 30%; } .fireworks .wrap { padding-block: 36px; } }
 
 /* Estrutura de palco */
 .stage-sec { background: var(--paper-2); }
-.stage-wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 6vw, 72px); align-items: center; }
+.split { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 60px); align-items: center; }
+.split.rev { grid-template-columns: .8fr 1.2fr; }
 .stage-pic { margin: 0; position: relative; }
 .stage-pic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .stage-pic::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(255,253,248,.6); pointer-events: none; }
-.stage-pic figcaption { position: absolute; left: 22px; bottom: 18px; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.8); }
-.stage-txt { display: grid; gap: 18px; }
-.stage-txt .by { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: var(--gold-lo); }
+.stage-pic figcaption { position: absolute; left: 22px; bottom: 18px; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.split .txt { display: grid; gap: 14px; }
+.split .by { font-family: var(--font-display); font-size: 1.2rem; color: var(--gold-ink); }
 .stage-items { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.stage-items li { font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--line); padding: 7px 12px; background: var(--paper); }
-@media (max-width: 860px) { .stage-wrap { grid-template-columns: 1fr; } }
-
-/* Fogos */
-.fireworks { position: relative; overflow: hidden; padding: 0; min-height: 560px; display: grid; align-items: center; }
-.fireworks > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% center; }
-.fireworks::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,19,34,.05) 0%, rgba(15,19,34,.5) 38%, rgba(15,19,34,.92) 62%); }
-.fireworks .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr minmax(0, 480px); padding-block: 96px; width: 100%; }
-.fireworks .txt { grid-column: 2; display: grid; gap: 18px; }
-.fireworks h2 { color: var(--night-ink); }
-.fireworks .hour { font-family: var(--font-display); font-size: clamp(4rem, 10vw, 6.4rem); line-height: .9; }
-.fireworks .cap { position: absolute; left: 18px; bottom: 14px; z-index: 1; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); }
-@media (max-width: 760px) {
-  .fireworks { min-height: 0; display: block; }
-  .fireworks > img { position: relative; height: auto; aspect-ratio: 16 / 10; }
-  .fireworks::after { display: none; }
-  .fireworks .wrap { grid-template-columns: 1fr; padding-block: 40px 72px; }
-  .fireworks .txt { grid-column: 1; }
-  .fireworks .cap { position: static; display: block; padding: 8px 20px 0; }
-}
-
-/* Barracas */
-.tents { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 72px); align-items: center; }
-.tents .txt { display: grid; gap: 18px; }
-.tents .price { display: flex; gap: 32px; }
-.tents .price div { display: grid; }
-.tents .price b { font-family: var(--font-display); font-weight: 500; font-size: 3rem; line-height: 1; }
-.tents .price span { font-size: .7rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
-.tents .gal { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; aspect-ratio: 1 / 1; }
-.tents .gal img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.12) saturate(1.04); }
-.tents .gal img:first-child { grid-row: 1 / 3; }
-@media (max-width: 800px) { .tents { grid-template-columns: 1fr; } }
-
-/* Ingressos */
-.tickets { text-align: center; display: grid; gap: 18px; justify-items: center; }
-.tickets .box { border: 1px solid var(--line); padding: clamp(28px, 5vw, 48px) clamp(20px, 6vw, 64px); display: grid; gap: 16px; justify-items: center; max-width: 640px; position: relative; }
-.tickets .box::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(168,130,47,.18); pointer-events: none; }
-
-.passes { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 24px; justify-content: center; }
-.pass { position: relative; background: var(--paper); border: 1px solid var(--line); padding: 36px 28px 30px; display: grid; gap: 10px; justify-items: center; text-align: center; }
-.pass::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(168,130,47,.18); pointer-events: none; }
-.pass .val { font-family: var(--font-display); line-height: 1; display: flex; align-items: flex-start; gap: 6px; }
-.pass .val small { font-size: 1.4rem; color: var(--muted); margin-top: 10px; }
-.pass .val span { font-size: clamp(4.4rem, 11vw, 5.6rem); font-weight: 500; }
-.pass .note { font-size: .82rem; color: var(--muted); letter-spacing: .06em; margin-bottom: 8px; }
-.pass .btn { position: relative; z-index: 1; width: 100%; }
-.kidsfree { max-width: 640px; margin: 36px auto 0; text-align: center; display: grid; gap: 8px; justify-items: center; padding: 22px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.kidsfree .kf-t { font-family: var(--font-display); font-size: clamp(1.8rem, 4.4vw, 2.4rem); line-height: 1.1; color: var(--ink); }
-.kidsfree p { color: var(--muted); max-width: 54ch; }
-.pass-foot { text-align: center; color: var(--muted); font-size: .92rem; margin-top: 26px; }
-.pass-foot a { color: var(--gold-lo); }
-@media (max-width: 640px) { .passes { grid-template-columns: 1fr; } }
-
-/* Pulseiras */
-.bands { display: grid; gap: 22px; max-width: 760px; margin: 0 auto; }
-.band { display: grid; gap: 10px; }
-.band .strip { aspect-ratio: 8.5 / 1; overflow: hidden; border-radius: 6px; box-shadow: 0 10px 22px -14px rgba(43,36,24,.55), inset 0 0 0 1px rgba(255,255,255,.25); }
-.band .strip img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.band .cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
-.band .cap b { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; }
-.band .cap span { font-size: .9rem; color: var(--muted); }
-
-.food { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 6vw, 72px); align-items: center; }
+.stage-items li { font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); border: 1px solid var(--line); padding: 6px 12px; background: var(--paper); }
 .food-logo { margin: 0; background: #4E170E; padding: clamp(14px, 3vw, 28px); box-shadow: 0 24px 50px -30px rgba(0,0,0,.5); }
 .food-logo img { width: 100%; }
-.food .txt { display: grid; gap: 18px; }
 .food-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.food-list li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.food-list b { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; }
-.food-list span { color: var(--muted); }
-@media (max-width: 800px) { .food { grid-template-columns: 1fr; } .food-logo { max-width: 420px; justify-self: center; width: 100%; } }
+.food-list li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.food-list b { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; }
+.food-list span { color: var(--muted); font-size: .95rem; }
+.food-sec { padding-top: 0; background: var(--paper-2); }
+.food-sec .split { border-top: 1px solid var(--line); padding-top: var(--sec); }
+@media (max-width: 860px) { .split, .split.rev { grid-template-columns: 1fr; } .food-logo { max-width: 380px; justify-self: center; width: 100%; } }
 
 /* 50 anos */
 .years { display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(20px, 5vw, 56px); align-items: center; text-align: center; }
-.years .y { font-family: var(--font-display); font-size: clamp(4.4rem, 13vw, 9rem); line-height: .9; font-weight: 400; }
-.years .y small { display: block; font-family: var(--font-body); font-size: .7rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+.years .y { font-family: var(--font-display); font-size: clamp(4rem, 11vw, 7.6rem); line-height: .9; font-weight: 400; }
+.years .y small { display: block; font-family: var(--font-body); font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
 .years .mid { display: grid; gap: 10px; justify-items: center; max-width: 300px; }
-.years .mid p { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; color: var(--muted); line-height: 1.35; }
+.years .mid p { font-family: var(--font-display); font-size: 1.3rem; color: var(--muted); line-height: 1.35; }
 @media (max-width: 700px) { .years { grid-template-columns: 1fr; } }
 
 /* Patrocinadores */
-.sponsors { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: center; }
+.sponsors { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; align-items: center; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+.sponsors .lbl { width: 100%; text-align: center; }
 .sponsors a.logo { display: block; width: 220px; aspect-ratio: 3 / 2; background: #000; transition: transform .3s, box-shadow .3s; }
 .sponsors a.logo:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgba(0,0,0,.5); }
 .sponsors a.logo img { width: 100%; height: 100%; object-fit: contain; }
-.sponsors .ask { max-width: 260px; text-align: left; display: grid; gap: 8px; padding-left: 28px; border-left: 1px solid var(--line); }
+.sponsors .ask { max-width: 260px; text-align: left; display: grid; gap: 6px; padding-left: 28px; border-left: 1px solid var(--line); }
 .sponsors .ask b { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; }
-.sponsors .ask a { font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-lo); }
+.sponsors .ask a { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
 @media (max-width: 560px) { .sponsors .ask { border-left: 0; padding-left: 0; text-align: center; } }
 
+/* Detalhes: ingressos, mesas e barracas */
+.detail { background: var(--paper-2); }
+.passes { display: grid; grid-template-columns: repeat(2, minmax(0, 330px)); gap: 20px; justify-content: center; }
+.pass { position: relative; background: var(--paper); border: 1px solid var(--line); padding: 28px 24px 24px; display: grid; gap: 8px; justify-items: center; text-align: center; }
+.pass::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(168,130,47,.18); pointer-events: none; }
+.pass .val { font-family: var(--font-display); line-height: 1; display: flex; align-items: flex-start; gap: 6px; color: var(--gold-ink); }
+.pass .val small { font-size: 1.4rem; margin-top: 10px; }
+.pass .val span { font-size: clamp(4rem, 10vw, 5rem); font-weight: 600; }
+.pass .note { font-size: .88rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.pass .btn { position: relative; z-index: 1; width: 100%; }
+.kidsfree { max-width: 640px; margin: 28px auto 0; text-align: center; display: grid; gap: 6px; justify-items: center; padding: 18px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.kidsfree .kf-t { font-family: var(--font-display); font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.1; color: var(--ink); }
+.kidsfree .kf-t b { color: var(--gold-ink); font-weight: 600; }
+.kidsfree p { color: var(--muted); max-width: 54ch; }
+.pass-foot { text-align: center; color: var(--muted); font-size: .92rem; margin-top: 20px; }
+.pass-foot a { color: var(--gold-ink); font-weight: 600; }
+@media (max-width: 640px) { .passes { grid-template-columns: 1fr; } }
+.bands { display: grid; gap: 18px; max-width: 760px; margin: 0 auto; }
+.band { display: grid; gap: 8px; }
+.band .strip { aspect-ratio: 8.5 / 1; overflow: hidden; border-radius: 6px; box-shadow: 0 10px 22px -14px rgba(43,36,24,.55), inset 0 0 0 1px rgba(255,255,255,.25); }
+.band .strip img { width: 100%; height: 100%; object-fit: cover; }
+.band .cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+.band .cap b { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; }
+.band .cap span { font-size: .9rem; color: var(--muted); }
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 48px; }
+.more article { display: grid; grid-template-columns: 40% 1fr; background: var(--paper); border: 1px solid var(--line); }
+.more figure { margin: 0; position: relative; }
+.more figure img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: sepia(.1); }
+.more figcaption { position: absolute; left: 8px; bottom: 6px; font-size: .64rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+.more .txt { display: grid; gap: 8px; padding: 20px; align-content: start; }
+.more h3 { font-size: 1.8rem; }
+.more p { color: var(--muted); font-size: .93rem; }
+.more .nums { display: flex; gap: 22px; color: var(--gold-ink); }
+.more .nums b { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1; display: block; }
+.more .nums span { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.more .btn { justify-self: start; margin-top: 4px; }
+@media (max-width: 900px) { .more { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .more article { grid-template-columns: 1fr; } .more figure img { aspect-ratio: 16 / 10; } }
+
 /* Local e dúvidas */
-.two { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(36px, 7vw, 96px); }
+.two { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 80px); }
 @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
-.place { display: grid; gap: 22px; align-content: start; }
-.place h2 { font-size: clamp(2.2rem, 4.6vw, 3rem); }
-.place dl { margin: 0; display: grid; gap: 18px; }
-.place dt { font-size: .7rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
-.place dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.3; }
+.place { display: grid; gap: 18px; align-content: start; }
+.place dl { margin: 0; display: grid; gap: 14px; }
+.place dt { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+.place dd { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.3; color: var(--ink); }
 .map { position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--line); background: var(--paper); }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: sepia(.15) saturate(.9); }
-.faq { display: grid; }
-.faq h2 { font-size: clamp(2.2rem, 4.6vw, 3rem); margin-bottom: 18px; }
+.faq { display: grid; align-content: start; }
+.faq h2 { margin-bottom: 12px; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq details:first-of-type { border-top: 1px solid var(--line); }
-.faq summary { cursor: pointer; list-style: none; padding: 20px 0; display: flex; justify-content: space-between; gap: 18px; font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 0; min-height: 48px; display: flex; justify-content: space-between; gap: 18px; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--gold); font-size: 1.6rem; line-height: 1; }
+.faq summary::after { content: "+"; color: var(--gold-lo); font-size: 1.6rem; line-height: 1; }
 .faq details[open] summary::after { content: "–"; }
-.faq details p { padding-bottom: 20px; color: var(--muted); max-width: 60ch; }
+.faq details p { padding-bottom: 16px; color: var(--muted); max-width: 60ch; }
+.faq a { color: var(--gold-ink); font-weight: 600; }
 
 /* Rodapé */
-footer { padding-block: 64px 40px; }
-footer .wrap { display: grid; gap: 34px; justify-items: center; text-align: center; }
+footer { padding-block: 56px 36px; }
+footer .wrap { display: grid; gap: 28px; justify-items: center; text-align: center; }
 footer img { height: 40px; width: auto; opacity: .95; }
-footer .links { display: flex; flex-wrap: wrap; gap: 14px 32px; justify-content: center; }
-footer .links a { font-size: .74rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: var(--night-ink); }
+footer .links { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: center; }
+footer .links a { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--night-ink); padding: 8px 0; }
 footer .links a:hover { color: var(--gold-hi); }
-footer small { font-size: .78rem; color: var(--night-muted); }
-.preview-note { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi); border: 1px solid rgba(217,182,97,.4); padding: 6px 12px; }
+footer small { font-size: .8rem; color: var(--night-muted); }
 </style>
 </head>
 <body>
@@ -324,8 +392,8 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
     </button>
     <nav class="menu" id="menu" aria-label="Seções">
-      <a href="#programacao">Programação</a>
       <a href="#atracoes">Atrações</a>
+      <a href="#programacao">Programação</a>
       <a href="mesas/">Mesas</a>
       <a href="barracas/">Barracas</a>
       <a href="#local">Local</a>
@@ -335,70 +403,90 @@ footer small { font-size: .78rem; color: var(--night-muted); }
 </header>
 
 <main>
+  <!-- 1. Abertura -->
   <section class="hero" id="inicio" aria-labelledby="t-hero">
     <div class="wrap">
+      <div class="hero-txt">
+        <p class="eyebrow">AABB Balsas · 50 anos · 1977 — 2027</p>
+        <h1 id="t-hero"><span class="pre">O Réveillon</span><span class="metal">da Nossa <em>História</em></span></h1>
+        <p class="facts">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>31 de dezembro de 2026</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11.7a7 7 0 0 0-14 0C5 14.6 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Sede da AABB Balsas</span>
+        </p>
+        <p class="lead">A virada que abre os 50 anos do clube, com shows, teatro infantil e queima de fogos às margens do Rio Balsas.</p>
+        <div class="actions">
+          <a class="btn solid" href="#ingressos">Comprar ingresso</a>
+          <a class="btn" href="mesas/">Reservar mesa</a>
+          <a class="btn" href="barracas/">Reservar barraca</a>
+        </div>
+        <div class="count" id="count" aria-label="Contagem regressiva para a virada do ano">
+          <span>Faltam</span>
+          <div><b id="cd-d">--</b>dias</div>
+          <div><b id="cd-h">--</b>h</div>
+          <div><b id="cd-m">--</b>min</div>
+        </div>
+      </div>
       <div class="seal">
         <canvas id="sparkles" aria-hidden="true"></canvas>
         <img src="assets/selo-50-anos.webp" width="600" height="600" alt="Selo dourado: O Réveillon da Nossa História, 50 anos.">
       </div>
-      <p class="eyebrow">AABB Balsas · 1977 — 2027</p>
-      <h1 id="t-hero"><em>O Réveillon</em><span class="metal">da Nossa História</span></h1>
-      <p class="when">31 de dezembro de 2026 · sede da AABB Balsas</p>
-      <div class="count" id="count" aria-label="Contagem regressiva para a virada do ano">
-        <div><b id="cd-d">--</b><span>dias</span></div><i>·</i>
-        <div><b id="cd-h">--</b><span>horas</span></div><i>·</i>
-        <div><b id="cd-m">--</b><span>minutos</span></div>
-      </div>
-      <p class="lead">A virada que abre os 50 anos do clube, com shows, teatro infantil e queima de fogos às margens do Rio Balsas.</p>
-      <div class="actions">
-        <a class="btn solid" href="#ingressos">Comprar ingresso</a>
-        <a class="btn" href="mesas/">Reservar mesa</a>
-        <a class="btn" href="barracas/">Reservar barraca</a>
-      </div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="info" aria-label="Informações rápidas">
-      <div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s9-8.2 9-15a9 9 0 0 0-18 0c0 6.8 9 15 9 15z"/><circle cx="16" cy="14" r="3.2"/></svg>
-        <b>Sede da AABB</b><span>Rua Isaac Martins, Centro</span>
-      </div>
-      <div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l4.5 3"/></svg>
-        <b>Portões às 19h</b><span>Programação a partir das 20h</span>
-      </div>
-      <div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h24v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6z"/><path d="M12 10v14" stroke-dasharray="2 2"/></svg>
-        <b>A partir de R$ 50</b><span>Antecipado até 15/12 · até 14 anos grátis</span>
-      </div>
-      <div>
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v6M16 23v6M3 16h6M23 16h6M7 7l4 4M21 21l4 4M25 7l-4 4M11 21l-4 4"/></svg>
-        <b>Fogos à meia-noite</b><span>Às margens do Rio Balsas</span>
-      </div>
-    </div>
-  </div>
-
-  <section class="night" id="programacao" aria-labelledby="t-prog">
+  <!-- 2. Ingresso, mesa e barraca -->
+  <section class="choose" id="opcoes" aria-labelledby="t-opc">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Programação</p>
-        <h2 id="t-prog">Uma noite, <em class="metal">sete momentos</em></h2>
-        <div class="rule"><span>✦</span></div>
+      <h2 id="t-opc" class="eyebrow" style="font-family:var(--font-body);text-align:center;margin-bottom:16px">Escolha como celebrar</h2>
+      <div class="cards">
+        <article class="opt main">
+          <p class="eyebrow">Ingresso individual</p>
+          <h3>Área de shows</h3>
+          <p class="price"><b data-ing="associado">R$ 50</b><small>associado</small></p>
+          <p class="price" style="margin-top:-6px"><b data-ing="nao" style="font-size:1.9rem">R$ 70</b><small>não associado</small></p>
+          <p class="cond">Lote antecipado até <span data-ing="prazo">15/12</span></p>
+          <ul><li>Até 14 anos não paga</li><li>Compra pelo WhatsApp da secretaria</li></ul>
+          <a class="btn solid" href="#ingressos">Ver ingressos</a>
+        </article>
+        <article class="opt">
+          <p class="eyebrow">Mesa reservada</p>
+          <h3>Salão ou Setor Green</h3>
+          <p class="price"><small>a partir de</small><b id="c-mesa">R$ 380</b><small>associado</small></p>
+          <p class="cond"><span id="c-lugares">6</span> lugares por mesa · até 2 cadeiras extras</p>
+          <ul><li>Mesa numerada a noite toda</li><li>Pode levar comida para a mesa</li></ul>
+          <a class="btn" href="mesas/">Escolher mesa</a>
+        </article>
+        <article class="opt">
+          <p class="eyebrow">Barraca reservada</p>
+          <h3>Uma festa dentro da festa</h3>
+          <p class="price"><b id="c-barraca">R$ 800</b><small>por barraca</small></p>
+          <p class="cond"><span id="c-passes">20</span> passes incluídos</p>
+          <ul><li>Ceia e churrasco liberados</li><li>Acesso também à área de shows</li></ul>
+          <a class="btn" href="barracas/">Escolher barraca</a>
+        </article>
       </div>
-      <ol class="agenda">
-        <li><span class="t metal">19h</span><div><p class="where">Entrada</p><h3>Abertura dos portões</h3><p>Chegue cedo, encontre sua mesa ou barraca e aproveite a noite desde o começo.</p></div></li>
-        <li><span class="t metal">20h</span><div><p class="where">Palco principal</p><h3>Banda Vértigo</h3><p>Pop rock e flashback para abrir a noite.</p></div></li>
-        <li><span class="t metal">20h</span><div><p class="where">Quadra de esportes</p><h3>Teatro infantil</h3><p>Música, brincadeiras e personagens vivos para os pequenos.</p></div></li>
-        <li><span class="t metal">Virada</span><div><p class="where">Palco principal</p><h3>Jamilson Jackson</h3><p>O Rei do Pop e dos grandes flashbacks embala a chegada de 2027.</p></div></li>
-        <li><span class="t metal">00h</span><div><p class="where">Margens do Rio Balsas</p><h3>Queima de fogos</h3><p>A grande virada dos 50 anos.</p></div></li>
-        <li><span class="t metal">1h</span><div><p class="where">Palco principal</p><h3>Gabriel Martins</h3><p>O talento balsense embala as primeiras horas de 2027.</p></div></li>
-        <li><span class="t metal">4h</span><div><p class="where">Pista</p><h3>DJ Waguim</h3><p>Sucessos e batidas para quem quer continuar dançando.</p></div></li>
-      </ol>
+      <div class="info" aria-label="Informações rápidas">
+        <div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l4.5 3"/></svg>
+          <b>Portões às 19h</b><span>Programação a partir das 20h</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s9-8.2 9-15a9 9 0 0 0-18 0c0 6.8 9 15 9 15z"/><circle cx="16" cy="14" r="3.2"/></svg>
+          <b>Rua Isaac Martins</b><span>Centro · Balsas/MA</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="4"/><path d="M8 27v-3a8 8 0 0 1 16 0v3"/></svg>
+          <b>Até 14 anos grátis</b><span>Com pais ou responsáveis</span>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3v6M16 23v6M3 16h6M23 16h6M7 7l4 4M21 21l4 4M25 7l-4 4M11 21l-4 4"/></svg>
+          <b>Fogos à meia-noite</b><span>Às margens do Rio Balsas</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="atracoes" aria-labelledby="t-atr">
+  <!-- 3. Atrações -->
+  <section id="atracoes" style="padding-top:0" aria-labelledby="t-atr">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Atrações</p>
@@ -407,132 +495,113 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       </div>
       <div class="acts">
         <article class="act">
-          <figure class="pic"><img src="assets/banda-vertigo.jpg" width="800" height="1191" loading="lazy" style="object-position: center 20%" alt="Os quatro integrantes da Banda Vértigo, de roupas pretas, em estúdio."></figure>
+          <figure class="pic"><img src="assets/banda-vertigo.jpg" width="800" height="1191" loading="lazy" style="object-position: center 20%; --pos-m: center 14%" alt="Os quatro integrantes da Banda Vértigo, de roupas pretas, em estúdio."></figure>
           <div class="txt">
-            <p class="time">20h · Abertura</p>
+            <p class="time">20h · Palco principal</p>
             <h3>Banda Vértigo</h3>
             <p class="sub">Dos clássicos inesquecíveis aos sucessos atuais</p>
-            <p>Direto de São Luís, a Vértigo abre a noite com o melhor do pop rock e do flashback, de A-ha, Queen e U2 aos hits de hoje.</p>
+            <p>Direto de São Luís, abre a noite com pop rock e flashback, de A-ha, Queen e U2 aos hits de hoje.</p>
             <details><summary>Saiba mais</summary><p>O repertório revive artistas como Bon Jovi e Pink Floyd e o clima das décadas de 70, 80 e 90, sem deixar de fora as músicas que estão nas playlists e nas pistas atuais. Uma viagem musical que conecta passado, presente e futuro.</p></details>
           </div>
         </article>
-        <article class="act">
-          <figure class="pic"><img src="assets/jamilson-jackson-palco.jpg" width="800" height="1200" loading="lazy" style="object-position: center 12%" alt="Jamilson Jackson de blazer prateado com lapela preta, sorrindo."></figure>
+        <article class="act star">
+          <span class="badge">Atração da virada</span>
+          <figure class="pic"><img src="assets/jamilson-jackson-palco.jpg" width="800" height="1200" loading="lazy" style="object-position: center 12%; --pos-m: center 9%" alt="Jamilson Jackson de blazer prateado com lapela preta, sorrindo."></figure>
           <div class="txt">
-            <p class="time">Na virada</p>
+            <p class="time">Na virada · Palco principal</p>
             <h3>Jamilson Jackson</h3>
             <p class="sub">O Rei do Pop e dos grandes flashbacks</p>
-            <p>Mais de 30 anos de carreira e tributos ao eterno Michael Jackson, com pop internacional, disco music e soul para cantar e dançar até a meia-noite.</p>
+            <p>Mais de 30 anos de carreira e tributos ao eterno Michael Jackson, com pop, disco e soul até a meia-noite.</p>
             <details><summary>Saiba mais</summary><p>Artista maranhense com passagens por programas de TV nacionais, Jamilson junta voz, presença de palco, coreografias e muita energia. Nesta noite, a missão dele é especial: embalar a chegada de 2027 e celebrar os 50 anos da AABB Balsas.</p></details>
           </div>
         </article>
         <article class="act">
-          <figure class="pic"><img src="assets/gabriel-martins.jpg" width="800" height="1000" loading="lazy" style="object-position: center 30%" alt="Gabriel Martins sorrindo, de jaqueta de couro preta e camiseta branca."><img class="artist-logo" src="assets/gabriel-martins-logo.png" width="400" height="279" loading="lazy" alt="Logo Gabriel Martins"></figure>
+          <figure class="pic"><img src="assets/gabriel-martins.jpg" width="800" height="1000" loading="lazy" style="object-position: center 28%; --pos-m: center 22%" alt="Gabriel Martins sorrindo, de jaqueta de couro preta e camiseta branca."><img class="artist-logo" src="assets/gabriel-martins-logo.png" width="400" height="279" loading="lazy" alt="Logo Gabriel Martins"></figure>
           <div class="txt">
-            <p class="time">1h da manhã</p>
+            <p class="time">1h · Palco principal</p>
             <h3>Gabriel Martins</h3>
             <p class="sub">O talento balsense na festa da nossa história</p>
-            <p>Representando a música de Balsas, Gabriel Martins assume o palco à 1h para manter a energia lá em cima nas primeiras horas de 2027.</p>
+            <p>A música de Balsas no palco para manter a energia lá em cima nas primeiras horas de 2027.</p>
             <details><summary>Saiba mais</summary><p>Com apresentações em importantes eventos da cidade, incluindo o Carnaval de Balsas, o artista já marcou presença na programação musical da AABB. Sua participação reforça o compromisso do clube com a valorização dos talentos locais: o talento da nossa terra celebrando os 50 anos da nossa história.</p></details>
           </div>
         </article>
         <article class="act">
-          <figure class="pic"><img src="assets/dj-waguim.jpg" width="800" height="1067" loading="lazy" style="object-position: center 60%" alt="DJ Waguim tocando numa controladora à beira de um rio, ao pôr do sol."></figure>
+          <figure class="pic"><img src="assets/dj-waguim.jpg" width="800" height="1067" loading="lazy" style="object-position: center 62%; --pos-m: center 70%" alt="DJ Waguim tocando numa controladora à beira de um rio, ao pôr do sol."></figure>
           <div class="txt">
-            <p class="time">A partir das 4h</p>
+            <p class="time">4h · Pista</p>
             <h3>DJ Waguim</h3>
             <p class="sub">A energia que mantém a festa acesa</p>
-            <p>Direto de Imperatriz, assume a pista depois da virada com grandes sucessos e batidas para ninguém ficar parado.</p>
+            <p>Direto de Imperatriz, assume a pista com grandes sucessos e batidas para ninguém ficar parado.</p>
             <details><summary>Saiba mais</summary><p>Já integrou programações ao lado de Gusttavo Lima, Claudia Leitte, Jonas Esticado e Henry Freitas, e animou festas tradicionais da região, como a Expoimp e o Lava-Pratos de Imperatriz.</p></details>
           </div>
         </article>
-        <article class="act">
-          <figure class="pic"><img src="assets/teatro-infantil.jpg" width="1080" height="720" loading="lazy" style="object-position: 30% center" alt="Ilustração de crianças vestidas de branco olhando os fogos de artifício."><figcaption>Imagem ilustrativa</figcaption></figure>
-          <div class="txt">
-            <p class="time">20h · Quadra de esportes</p>
-            <h3>Teatro infantil</h3>
-            <p class="sub">A magia do Réveillon para os pequenos</p>
-            <p>Enquanto os adultos curtem os shows, as crianças ganham um espaço só delas, com teatro, música, brincadeiras e personagens vivos.</p>
-          </div>
-        </article>
       </div>
+      <article class="kids" aria-labelledby="t-kids">
+        <figure><img src="assets/teatro-infantil.jpg" width="1080" height="720" loading="lazy" alt="Ilustração de crianças vestidas de branco olhando os fogos de artifício."><figcaption>Imagem ilustrativa</figcaption></figure>
+        <div class="txt">
+          <p class="eyebrow">Para os pequenos</p>
+          <h3 id="t-kids">Teatro infantil</h3>
+          <div class="tags"><span>20h</span><span>Quadra de esportes</span></div>
+          <p>Enquanto os adultos curtem os shows, as crianças ganham um espaço só delas, com teatro, música, brincadeiras e personagens vivos.</p>
+        </div>
+      </article>
     </div>
   </section>
 
+  <!-- 4. Programação -->
+  <section class="night" id="programacao" aria-labelledby="t-prog">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Programação</p>
+        <h2 id="t-prog">A noite, <em class="metal">hora a hora</em></h2>
+      </div>
+      <ol class="timeline">
+        <li><span class="t">19h</span><div class="ev"><div class="it"><span class="where alt">Entrada</span><h3>Abertura dos portões</h3><p>Chegue cedo e encontre sua mesa ou barraca.</p></div></div></li>
+        <li><span class="t">20h</span><div class="ev two-ev">
+          <div class="it"><span class="where">Palco principal</span><h3>Banda Vértigo</h3><p>Pop rock e flashback para abrir a noite.</p></div>
+          <div class="it"><span class="where alt">Quadra de esportes</span><h3>Teatro infantil</h3><p>Música, brincadeiras e personagens vivos.</p></div>
+        </div></li>
+        <li><span class="t">Virada</span><div class="ev"><div class="it"><span class="where">Palco principal</span><h3>Jamilson Jackson</h3><p>O Rei do Pop embala a chegada de 2027.</p></div></div></li>
+        <li class="peak"><span class="t">00h</span><div class="ev"><div class="it"><span class="where">Margens do Rio Balsas</span><h3>Queima de fogos</h3><p>A grande virada dos 50 anos.</p></div></div></li>
+        <li><span class="t">1h</span><div class="ev"><div class="it"><span class="where">Palco principal</span><h3>Gabriel Martins</h3><p>O talento balsense nas primeiras horas de 2027.</p></div></div></li>
+        <li><span class="t">4h</span><div class="ev"><div class="it"><span class="where alt">Pista</span><h3>DJ Waguim</h3><p>Sucessos para quem quer continuar dançando.</p></div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Fogos -->
+  <section class="fireworks" id="fogos" aria-labelledby="t-fogos">
+    <img src="assets/queima-de-fogos.jpg" width="1600" height="900" loading="lazy" alt="Ilustração de fogos de artifício sobre um rio à noite.">
+    <span class="cap">Imagem ilustrativa</span>
+    <div class="wrap">
+      <p class="eyebrow">Queima de fogos · Rio Balsas</p>
+      <p class="hour">00h</p>
+      <h2 id="t-fogos">A grande virada <em>dos 50 anos</em></h2>
+      <p>À meia-noite, o céu de Balsas vira palco de um espetáculo às margens do Rio Balsas, um dos maiores símbolos da nossa cidade. Mais do que uma virada: cinco décadas de histórias, conquistas e amizades.</p>
+    </div>
+  </section>
+
+  <!-- 6. Estrutura e alimentação -->
   <section class="stage-sec" id="estrutura" aria-labelledby="t-estr">
-    <div class="wrap stage-wrap">
+    <div class="wrap split">
       <figure class="stage-pic">
         <img src="assets/palco-estrutura.jpg" width="1280" height="720" loading="lazy" alt="Ilustração de palco à noite com grid de alumínio, iluminação cênica em tons dourados e azuis, caixas de som e painel de LED ao fundo.">
         <figcaption>Imagem ilustrativa</figcaption>
       </figure>
-      <div class="stage-txt">
+      <div class="txt">
         <p class="eyebrow">Som, luz e imagem</p>
         <h2 id="t-estr">Produção de <em>alto nível</em></h2>
         <p class="by">Projeto da Vestrati Soluções em Eventos</p>
-        <p class="lead">Estrutura profissional de sonorização, iluminação e palco, planejada para valorizar cada apresentação com potência, definição sonora e uma experiência audiovisual envolvente.</p>
+        <p class="lead">Estrutura profissional de sonorização, iluminação e palco, planejada para valorizar cada apresentação com potência, definição sonora e uma experiência audiovisual envolvente. Uma grande estrutura para uma celebração histórica.</p>
         <ul class="stage-items" aria-label="O que a estrutura inclui">
           <li>Sonorização completa</li><li>Monitores de palco</li><li>Microfonação profissional</li><li>Amplificadores</li>
           <li>Grid em alumínio</li><li>Iluminação cênica</li><li>Painel de LED em alta definição</li>
         </ul>
-        <p class="lead">Muito além das atrações: um espetáculo de som, luzes e imagens à altura dos 50 anos da AABB Balsas. Uma grande estrutura para uma celebração histórica.</p>
       </div>
     </div>
   </section>
-
-  <section class="night fireworks" id="fogos" aria-labelledby="t-fogos">
-    <img src="assets/queima-de-fogos.jpg" width="1600" height="900" loading="lazy" alt="Ilustração de fogos de artifício sobre um rio à noite.">
-    <span class="cap">Imagem ilustrativa</span>
-    <div class="wrap">
-      <div class="txt">
-        <p class="eyebrow">Queima de fogos</p>
-        <p class="hour metal">00h</p>
-        <h2 id="t-fogos">A grande virada <em>dos 50 anos</em></h2>
-        <p>À meia-noite, o céu de Balsas vira palco de um espetáculo às margens do Rio Balsas, um dos maiores símbolos da nossa cidade. Mais do que uma virada: cinco décadas de histórias, conquistas e amizades.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="mesas" style="background: var(--paper-2)" aria-labelledby="t-mesas">
-    <div class="wrap tents">
-      <figure class="pic" style="margin:0">
-        <img src="mesas/salao.jpg" width="1400" height="991" loading="lazy" style="aspect-ratio:1400/991" alt="Ilustração do salão principal com palco e 40 mesas em três setores.">
-      </figure>
-      <div class="txt">
-        <p class="eyebrow">Mesas no salão e no Setor Green</p>
-        <h2 id="t-mesas">Escolha <em>seu lugar</em></h2>
-        <p class="lead">40 mesas no salão principal, nos setores Gold, Marrom e Royal, e 30 mesas no novo <b>Setor Green</b>, exclusivo para associados, sob tendas às margens do Rio Balsas, com telão e vista para os fogos. Todas com 6 lugares e até 2 cadeiras adicionais. Escolha no mapa e reserve na hora.</p>
-        <div class="price">
-          <div><b class="metal">R$ 380</b><span>a partir · associado</span></div>
-          <div><b class="metal">70</b><span>mesas</span></div>
-        </div>
-        <div><a class="btn solid" href="mesas/">Escolher minha mesa</a></div>
-        <p style="font-size:.74rem;color:var(--muted)">Imagem meramente ilustrativa.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="barracas" aria-labelledby="t-barr">
-    <div class="wrap tents">
-      <div class="txt">
-        <p class="eyebrow">Reserva de barracas</p>
-        <h2 id="t-barr">Uma festa <em>dentro da festa</em></h2>
-        <p class="lead">Sua família, sua ceia, seu churrasco e sua decoração, com acesso a toda a programação do Réveillon.</p>
-        <div class="price">
-          <div><b class="metal">R$ 800</b><span>por barraca</span></div>
-          <div><b class="metal">20</b><span>passes incluídos</span></div>
-        </div>
-        <div><a class="btn solid" href="barracas/">Escolher minha barraca</a></div>
-      </div>
-      <div class="gal">
-        <img src="barracas/fotos/aabb-04.jpg" width="600" height="750" loading="lazy" alt="Barraca 04, de frente para o Rio Balsas.">
-        <img src="barracas/fotos/aabb-14.jpg" width="600" height="750" loading="lazy" alt="Barraca 14, azul, com churrasqueira.">
-        <img src="barracas/fotos/metal-05.jpg" width="600" height="750" loading="lazy" alt="Barraca de metal 05, com vista para a mata e o rio.">
-      </div>
-    </div>
-  </section>
-
-  <section id="alimentacao" aria-labelledby="t-alim">
-    <div class="wrap food">
+  <section class="food-sec" id="alimentacao" aria-labelledby="t-alim">
+    <div class="wrap split rev">
       <figure class="food-logo"><img src="assets/palhoca-degust.jpg" width="700" height="573" loading="lazy" alt="Logo Degust &amp; Palhoça, pizzaria, choperia e petiscaria."></figure>
       <div class="txt">
         <p class="eyebrow">Praça de alimentação</p>
@@ -546,70 +615,17 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     </div>
   </section>
 
-  <section id="ingressos" style="background: var(--paper-2)" aria-labelledby="t-ing">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Ingressos</p>
-        <h2 id="t-ing">Lote <em>antecipado</em></h2>
-        <div class="rule"><span>✦</span></div>
-        <p class="lead">Valores especiais para quem garantir o ingresso até <strong>15 de dezembro</strong>. Toque no seu ingresso e fale direto com a secretaria da AABB.</p>
-      </div>
-      <div class="passes">
-        <article class="pass">
-          <p class="eyebrow">Associado AABB</p>
-          <p class="val"><small>R$</small><span class="metal">50</span></p>
-          <p class="note">por pessoa · até 15/12</p>
-          <a class="btn solid buy" href="https://www.instagram.com/aabb.balsas" target="_blank" rel="noopener" data-tipo="Associado AABB" data-valor="R$ 50">Comprar ingresso</a>
-        </article>
-        <article class="pass">
-          <p class="eyebrow">Não associado</p>
-          <p class="val"><small>R$</small><span class="metal">70</span></p>
-          <p class="note">por pessoa · até 15/12</p>
-          <a class="btn solid buy" href="https://www.instagram.com/aabb.balsas" target="_blank" rel="noopener" data-tipo="Não associado" data-valor="R$ 70">Comprar ingresso</a>
-        </article>
-      </div>
-      <div class="kidsfree">
-        <p class="eyebrow">Gratuidade</p>
-        <p class="kf-t"><b class="metal">Até 14 anos</b> não paga</p>
-        <p>Crianças e adolescentes de até 14 anos, inclusive, têm acesso gratuito ao Réveillon AABB 2027, desde que acompanhados dos pais ou responsáveis. Celebre a chegada de 2027 com toda a família!</p>
-      </div>
-      <div class="bands-wrap" style="margin-top:56px">
-        <div class="head" style="margin-bottom:28px">
-          <p class="eyebrow">Sua pulseira</p>
-          <h3 style="font-size:clamp(1.8rem,4vw,2.4rem)">Cada acesso, <em>uma cor</em></h3>
-        </div>
-        <div class="bands">
-          <div class="band">
-            <div class="strip"><img src="assets/pulseira-shows.jpg" width="1400" height="100" loading="lazy" alt="Pulseira clara, dourada, com o selo dos 50 anos, o texto Réveillon 2027 e a logo da AABB."></div>
-            <div class="cap"><b>Pulseira clara · Área de shows</b><span>Ingresso individual</span></div>
-          </div>
-          <div class="band">
-            <div class="strip"><img src="assets/pulseira-barraca.jpg" width="1400" height="100" loading="lazy" alt="Pulseira escura, em tons de cobre, com o selo dos 50 anos, o texto Réveillon 2027 e a logo da AABB."></div>
-            <div class="cap"><b>Pulseira escura · Barraca + área de shows</b><span>Para quem reservou barraca</span></div>
-          </div>
-        </div>
-      </div>
-      <p class="pass-foot" id="pass-foot">A compra é feita com a secretaria da AABB. Quer um espaço só da sua turma? Veja as <a href="barracas/">barracas com 20 passes</a>.</p>
-    </div>
-  </section>
-
+  <!-- 7. 50 anos e patrocinadores -->
   <section aria-labelledby="t-50">
     <div class="wrap">
-      <h2 id="t-50" class="eyebrow" style="text-align:center;margin-bottom:40px;font-family:var(--font-body)">50 anos da nossa história</h2>
+      <h2 id="t-50" class="eyebrow" style="text-align:center;margin-bottom:28px;font-family:var(--font-body)">50 anos da nossa história</h2>
       <div class="years">
         <p class="y metal">1977<small>2 de janeiro · fundação</small></p>
         <div class="mid"><div class="rule" style="width:160px"><span>✦</span></div><p>Cinco décadas de esporte, música e família reunida às margens do Rio Balsas.</p></div>
         <p class="y metal">2027<small>2 de janeiro · 50 anos</small></p>
       </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0" aria-labelledby="t-pat">
-    <div class="wrap">
-      <div class="head" style="margin-bottom:36px">
-        <p class="eyebrow" id="t-pat">Quem celebra com a gente</p>
-      </div>
-      <div class="sponsors">
+      <div class="sponsors" aria-labelledby="t-pat">
+        <p class="eyebrow lbl" id="t-pat">Quem celebra com a gente</p>
         <a class="logo" href="/ir/espetibar" target="_blank" rel="noopener" title="Espetibar no Instagram">
           <img src="assets/patrocinador-espetibar.jpg" width="600" height="401" loading="lazy" alt="Espetibar. Abre o Instagram @espetibarbls.">
         </a>
@@ -618,7 +634,78 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     </div>
   </section>
 
-  <section id="local" style="background: var(--paper-2)" aria-labelledby="t-local">
+  <!-- Detalhes de ingressos, mesas e barracas (destino dos cartões iniciais) -->
+  <section class="detail" id="ingressos" aria-labelledby="t-ing">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Ingressos</p>
+        <h2 id="t-ing">Lote <em>antecipado</em></h2>
+        <p class="lead">Valores especiais para quem garantir o ingresso até <strong data-ing="prazo-longo">15 de dezembro</strong>. Toque no seu ingresso e fale direto com a secretaria da AABB.</p>
+      </div>
+      <div class="passes">
+        <article class="pass">
+          <p class="eyebrow">Associado AABB</p>
+          <p class="val"><small>R$</small><span data-ing="associado-n">50</span></p>
+          <p class="note">por pessoa · até <span data-ing="prazo">15/12</span></p>
+          <a class="btn solid buy" href="https://www.instagram.com/aabb.balsas" target="_blank" rel="noopener" data-tipo="Associado AABB" data-preco="associado">Comprar ingresso</a>
+        </article>
+        <article class="pass">
+          <p class="eyebrow">Não associado</p>
+          <p class="val"><small>R$</small><span data-ing="nao-n">70</span></p>
+          <p class="note">por pessoa · até <span data-ing="prazo">15/12</span></p>
+          <a class="btn solid buy" href="https://www.instagram.com/aabb.balsas" target="_blank" rel="noopener" data-tipo="Não associado" data-preco="nao">Comprar ingresso</a>
+        </article>
+      </div>
+      <div class="kidsfree">
+        <p class="eyebrow">Gratuidade</p>
+        <p class="kf-t"><b>Até 14 anos</b> não paga</p>
+        <p>Crianças e adolescentes de até 14 anos, inclusive, têm acesso gratuito ao Réveillon AABB 2027, desde que acompanhados dos pais ou responsáveis. Celebre a chegada de 2027 com toda a família!</p>
+      </div>
+      <div style="margin-top:40px">
+        <div class="head" style="margin-bottom:20px">
+          <p class="eyebrow">Sua pulseira</p>
+          <h3 style="font-size:clamp(1.7rem,3.6vw,2.2rem)">Cada acesso, <em>uma cor</em></h3>
+        </div>
+        <div class="bands">
+          <div class="band">
+            <div class="strip"><img src="assets/pulseira-shows.jpg" width="1400" height="100" loading="lazy" alt="Pulseira clara, dourada, com o selo dos 50 anos, o texto Réveillon 2027 e a logo da AABB."></div>
+            <div class="cap"><b>Pulseira clara · Área de shows</b><span>Ingresso individual e mesas</span></div>
+          </div>
+          <div class="band">
+            <div class="strip"><img src="assets/pulseira-barraca.jpg" width="1400" height="100" loading="lazy" alt="Pulseira escura, em tons de cobre, com o selo dos 50 anos, o texto Réveillon 2027 e a logo da AABB."></div>
+            <div class="cap"><b>Pulseira escura · Barraca + área de shows</b><span>Para quem reservou barraca</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="pass-foot" id="pass-foot">A compra é feita com a secretaria da AABB. Quer um espaço só da sua turma? Veja as <a href="barracas/">barracas com 20 passes</a>.</p>
+
+      <div class="more">
+        <article id="mesas" aria-labelledby="t-mesas">
+          <figure><img src="mesas/salao.jpg" width="1400" height="991" loading="lazy" style="object-position: 45% center" alt="Ilustração do salão principal com palco e mesas redondas em três setores."><figcaption>Imagem ilustrativa</figcaption></figure>
+          <div class="txt">
+            <p class="eyebrow">Mesas no salão e no Setor Green</p>
+            <h3 id="t-mesas">Escolha <em>seu lugar</em></h3>
+            <p>40 mesas no salão principal, nos setores Gold, Marrom e Royal, e 30 mesas no Setor Green, exclusivo para associados, sob tendas às margens do Rio Balsas.</p>
+            <div class="nums"><div><b id="d-mesa">R$ 380</b><span>a partir · associado</span></div><div><b>70</b><span>mesas</span></div></div>
+            <a class="btn solid" href="mesas/">Escolher mesa</a>
+          </div>
+        </article>
+        <article id="barracas" aria-labelledby="t-barr">
+          <figure><img src="barracas/fotos/aabb-04.jpg" width="600" height="750" loading="lazy" alt="Barraca 04, de frente para o Rio Balsas."></figure>
+          <div class="txt">
+            <p class="eyebrow">Reserva de barracas</p>
+            <h3 id="t-barr">Uma festa <em>dentro da festa</em></h3>
+            <p>Sua família, sua ceia, seu churrasco e sua decoração, com acesso a toda a programação do Réveillon.</p>
+            <div class="nums"><div><b id="d-barraca">R$ 800</b><span>por barraca</span></div><div><b id="d-passes">20</b><span>passes</span></div></div>
+            <a class="btn solid" href="barracas/">Escolher barraca</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Local e dúvidas -->
+  <section id="local" aria-labelledby="t-local">
     <div class="wrap two">
       <div class="place">
         <p class="eyebrow">Local</p>
@@ -637,7 +724,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <details><summary>Vai ter comida para comprar?</summary><p>Vai. A Palhoça Degust atende na praça de alimentação e também na área dos shows. A praça tem mesas e cadeiras de uso livre, por ordem de chegada, sem reserva e sem custo pelo uso.</p></details>
         <details><summary>Posso levar comida para a mesa?</summary><p>Pode. Quem reserva mesa pode levar petiscos, lanches, frios e outros alimentos para consumo na própria mesa, de preferência já preparados e porcionados. Cada mesa pode levar 1 garrafa de espumante para o brinde; as demais bebidas são compradas só no clube. Facas e objetos cortantes ou pontiagudos também não são permitidos.</p></details>
         <details><summary>Como reservo uma mesa?</summary><p>Escolha a mesa no <a href="mesas/">mapa de reservas</a> (salão principal ou Setor Green), informe se é associado, as cadeiras adicionais e seus dados. A mesa fica separada aguardando o pagamento e é confirmada depois que a administração valida o comprovante.</p></details>
-        <details><summary>Como reservo uma barraca?</summary><p>Escolha na página de barracas. Cada uma custa R$ 800, inclui 20 passes e é paga por Pix ou cartão em até 3x. A reserva vale depois que a administração valida o comprovante.</p></details>
+        <details><summary>Como reservo uma barraca?</summary><p>Escolha na <a href="barracas/">página de barracas</a>. Cada uma custa R$ 800, inclui 20 passes e é paga por Pix ou cartão em até 3x. A reserva vale depois que a administração valida o comprovante.</p></details>
         <details><summary>Criança paga?</summary><p>Não. Crianças e adolescentes de até 14 anos, inclusive, têm acesso gratuito, desde que acompanhados dos pais ou responsáveis.</p></details>
         <details><summary>Tem programação para crianças?</summary><p>Tem! Às 20h, na quadra de esportes, teatro infantil com música, brincadeiras e personagens vivos.</p></details>
         <details><summary>A bebida está inclusa?</summary><p>Não. As bebidas são vendidas no bar do clube durante a festa.</p></details>
@@ -655,6 +742,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <a href="https://wa.me/5599988276988" target="_blank" rel="noopener">WhatsApp da secretaria</a>
       <a href="https://tr.ee/aabbbalsas" target="_blank" rel="noopener">Todos os links</a>
       <a href="#programacao">Programação</a>
+      <a href="mesas/">Mesas</a>
       <a href="barracas/">Barracas</a>
     </nav>
     <small>AABB Balsas · 1977 — 2027 · Rua Isaac Martins, Centro · Balsas/MA</small>
@@ -671,25 +759,44 @@ footer small { font-size: .78rem; color: var(--night-muted); }
   });
   menu.addEventListener("click", function (e) { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
 
+  function brl(v) { return "R$ " + Number(v).toLocaleString("pt-BR", { maximumFractionDigits: 2 }); }
+  function each(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
+
+  // Ingresso individual: um só lugar para os valores, usado no cartão inicial, na seção de ingressos e na mensagem do WhatsApp.
+  var INGRESSO = { associado: 50, nao: 70, prazo: "15/12", prazo_longo: "15 de dezembro" };
+  each("[data-ing=associado]", function (e) { e.textContent = brl(INGRESSO.associado); });
+  each("[data-ing=nao]", function (e) { e.textContent = brl(INGRESSO.nao); });
+  each("[data-ing=associado-n]", function (e) { e.textContent = INGRESSO.associado; });
+  each("[data-ing=nao-n]", function (e) { e.textContent = INGRESSO.nao; });
+  each("[data-ing=prazo]", function (e) { e.textContent = INGRESSO.prazo; });
+  each("[data-ing=prazo-longo]", function (e) { e.textContent = INGRESSO.prazo_longo; });
+
   // Compra de ingresso: mensagem pronta para o WhatsApp da secretaria.
-  // Preencha WHATSAPP com DDI+DDD+número, só dígitos (ex.: "5599999999999"). Vazio = leva ao Instagram.
   var WHATSAPP = "5599988276988";
   if (WHATSAPP) {
-    document.querySelectorAll("a.buy").forEach(function (a) {
+    each("a.buy", function (a) {
       var msg = "Olá! Quero comprar ingresso antecipado para o Réveillon AABB 50 anos.\n" +
-        "Tipo: " + a.getAttribute("data-tipo") + " (" + a.getAttribute("data-valor") + ")\n" +
+        "Tipo: " + a.getAttribute("data-tipo") + " (" + brl(INGRESSO[a.getAttribute("data-preco")]) + ")\n" +
         "Quantidade: \nNome: ";
       a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
       a.textContent = "Comprar pelo WhatsApp";
     });
-  } else {
-    document.getElementById("pass-foot").innerHTML = 'Por enquanto, a compra é combinada pela secretaria da AABB pelo Instagram <a href="https://www.instagram.com/aabb.balsas" target="_blank" rel="noopener">@aabb.balsas</a>. Quer um espaço só da sua turma? Veja as <a href="barracas/">barracas com 20 passes</a>.';
   }
 
-  // Contagem regressiva até 00:00 de 01/01/2027 (Balsas, UTC-3), com virada suave dos números
+  // Mesas e barracas: preços vêm do mesmo sistema das páginas de reserva (o texto fixo fica como reserva se a consulta falhar).
+  fetch("/api/mesas", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+    var min = Math.min.apply(null, Object.keys(j.setores).map(function (k) { return j.setores[k].precos.associado; }));
+    if (isFinite(min)) { document.getElementById("c-mesa").textContent = brl(min); document.getElementById("d-mesa").textContent = brl(min); }
+    if (j.lugares_por_mesa) document.getElementById("c-lugares").textContent = j.lugares_por_mesa;
+  }).catch(function () {});
+  fetch("/api/barracas", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.preco) { document.getElementById("c-barraca").textContent = brl(j.preco); document.getElementById("d-barraca").textContent = brl(j.preco); }
+    if (j.passes) { document.getElementById("c-passes").textContent = j.passes; document.getElementById("d-passes").textContent = j.passes; }
+  }).catch(function () {});
+
+  // Contagem regressiva até 00:00 de 01/01/2027 (Balsas, UTC-3)
   var alvo = Date.parse("2027-01-01T00:00:00-03:00");
-  var ids = { d: "cd-d", h: "cd-h", m: "cd-m" }, el = {};
-  for (var k in ids) el[k] = document.getElementById(ids[k]);
+  var el = { d: document.getElementById("cd-d"), h: document.getElementById("cd-h"), m: document.getElementById("cd-m") };
   function dois(n) { return n < 10 ? "0" + n : String(n); }
   function set(e, v) { if (e.textContent !== v) { e.textContent = v; e.classList.remove("tick"); void e.offsetWidth; e.classList.add("tick"); } }
   function tick() {
