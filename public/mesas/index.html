@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesas do Réveillon AABB</title>
-<meta name="description" content="Escolha sua mesa no Réveillon AABB 50 anos: 40 mesas em três setores, com 6 lugares e até 2 cadeiras adicionais.">
+<meta name="description" content="Escolha sua mesa no Réveillon AABB 50 anos: 70 mesas em quatro setores, no salão e no Setor Green às margens do Rio Balsas, com 6 lugares e até 2 cadeiras adicionais.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reveillon.aabbbalsas.workers.dev/mesas/">
 <meta property="og:title" content="Escolha seu lugar no Réveillon da Nossa História">
-<meta property="og:description" content="Mesas a partir de R$ 420 para associados. Apenas 40 mesas no salão principal da AABB Balsas.">
+<meta property="og:description" content="Mesas a partir de R$ 380 para associados. 40 mesas no salão principal e 30 no Setor Green, às margens do Rio Balsas.">
 <meta property="og:image" content="https://reveillon.aabbbalsas.workers.dev/mesas/salao.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
@@ -107,7 +107,7 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero figure { order: -1; } }
 
 /* Setores */
-.sectors { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sectors { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .sector { padding: 28px 22px; display: grid; gap: 10px; align-content: start; }
 .sector + .sector { border-left: 1px solid var(--line); }
 .sector .sw { width: 34px; height: 4px; border-radius: 2px; }
@@ -117,7 +117,8 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .sector dt { color: var(--muted); }
 .sector dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .sector small { color: var(--muted); font-size: .82rem; }
-@media (max-width: 800px) { .sectors { grid-template-columns: 1fr; } .sector + .sector { border-left: 0; border-top: 1px solid var(--line); } }
+@media (max-width: 1000px) { .sectors { grid-template-columns: 1fr 1fr; } .sector:nth-child(3) { border-left: 0; } .sector:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 600px) { .sectors { grid-template-columns: 1fr; } .sector + .sector { border-left: 0; border-top: 1px solid var(--line); } }
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin-top: 28px; font-size: .9rem; color: var(--muted); }
 .facts b { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: var(--ink); margin-right: 6px; }
 
@@ -128,6 +129,10 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .zone.gold { background: rgba(201,160,74,.12); border: 1px solid rgba(201,160,74,.45); }
 .zone.marrom { background: rgba(138,90,59,.16); border: 1px solid rgba(160,110,75,.5); }
 .zone.royal { background: rgba(58,78,134,.22); border: 1px solid rgba(100,120,180,.5); }
+.zone.green { background: rgba(78,128,88,.2); border: 1px solid rgba(120,170,125,.5); }
+.out { display: flex; align-items: center; gap: 12px; margin: 22px 0 12px; font-size: .68rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--night-muted); }
+.out::before, .out::after { content: ""; flex: 1; height: 1px; background: repeating-linear-gradient(90deg, rgba(238,230,212,.35) 0 6px, transparent 6px 12px); }
+.river { text-align: center; padding: 12px; margin-top: 4px; border-radius: 4px; background: linear-gradient(180deg, rgba(70,120,160,.12), rgba(70,120,160,.32)); border: 1px solid rgba(110,160,200,.35); font-size: .72rem; font-weight: 600; letter-spacing: .4em; text-transform: uppercase; color: #A9CBE3; }
 .zone h3 { font-size: 1.2rem; color: var(--night-ink); display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin: 0 4px 10px; }
 .zone h3 span { font-family: var(--font-body); font-size: .72rem; color: var(--night-muted); letter-spacing: .06em; }
 .row5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, 2vw, 14px); }
@@ -142,6 +147,7 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .tb.gold { background: var(--s-gold); }
 .tb.marrom { background: #B07A55; }
 .tb.royal { background: #7E93CC; }
+.tb.green { background: #7FB38A; }
 .tb::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(238,230,212,.35); pointer-events: none; }
 .tb.aguardando { background: transparent; color: var(--wait); border: 2px dashed var(--wait); }
 .tb.vendida, .tb.indisponivel { background: rgba(238,230,212,.08); color: rgba(238,230,212,.35); border: 2px solid rgba(238,230,212,.15); cursor: not-allowed; }
@@ -155,6 +161,24 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .legend .l-sold { border: 2px solid rgba(238,230,212,.2); background: rgba(238,230,212,.08); }
 .counts { text-align: center; margin-top: 14px; font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--night-muted); }
 .closed { text-align: center; color: var(--wait); font-weight: 600; margin-bottom: 14px; }
+
+/* Setor Green */
+.green-sec .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.green-sec figure { margin: 0; position: relative; }
+.green-sec figure img { width: 100%; height: auto; aspect-ratio: 1400 / 788; object-fit: cover; filter: saturate(.92) sepia(.08); }
+.green-sec figure::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(255,253,248,.7); pointer-events: none; }
+.green-sec figcaption { font-size: .74rem; color: var(--muted); margin-top: 8px; }
+.green-sec .eyebrow { color: #4E7F58; }
+.green-sec h2 em { font-style: italic; }
+.green-sec ul { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 10px; }
+.green-sec li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+.green-sec li::before { content: "✦"; color: #4E7F58; font-size: .8rem; margin-top: 3px; }
+.green-sec .prices { display: flex; gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 20px 0; }
+.green-sec .prices div { flex: 1; padding: 14px 0; display: grid; gap: 2px; }
+.green-sec .prices div + div { border-left: 1px solid var(--line); padding-left: 20px; }
+.green-sec .prices b { font-family: var(--font-display); font-size: 2rem; font-weight: 500; font-variant-numeric: lining-nums; }
+.green-sec .prices span { font-size: .66rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 860px) { .green-sec .wrap { grid-template-columns: 1fr; } }
 
 /* Reserva */
 .book { display: grid; grid-template-columns: 1fr 340px; gap: clamp(24px, 4vw, 48px); align-items: start; }
@@ -271,12 +295,12 @@ footer small { font-size: .78rem; color: var(--night-muted); }
   <section class="hero" aria-labelledby="t-hero">
     <div class="wrap">
       <div class="hero-text">
-        <p class="eyebrow">Mesas reservadas · salão principal</p>
+        <p class="eyebrow">Mesas reservadas · salão e Setor Green</p>
         <h1 id="t-hero">Escolha seu lugar no <em class="metal">Réveillon da Nossa História</em></h1>
-        <p class="lead">Celebre a chegada de 2027 e os 50 anos da AABB Balsas com decoração sofisticada, iluminação especial e uma mesa só da sua família e dos seus amigos, nos setores Gold, Marrom ou Royal.</p>
+        <p class="lead">Celebre a chegada de 2027 e os 50 anos da AABB Balsas com decoração sofisticada, iluminação especial e uma mesa só da sua família e dos seus amigos: no salão principal, nos setores Gold, Marrom e Royal, ou ao ar livre, no Setor Green, às margens do Rio Balsas.</p>
         <div class="from">
-          <div><b class="metal" id="h-assoc">R$ 420</b><span>a partir · associado</span></div>
-          <div><b class="metal" id="h-nao">R$ 600</b><span>a partir · não associado</span></div>
+          <div><b class="metal" id="h-assoc">R$ 380</b><span>a partir · associado</span></div>
+          <div><b class="metal" id="h-nao">R$ 550</b><span>a partir · não associado</span></div>
         </div>
         <p class="save" id="h-save">Associados economizam até R$ 300 por mesa.</p>
         <div><a class="btn solid" href="#mapa">Escolher minha mesa</a></div>
@@ -292,14 +316,41 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Setores e valores</p>
-        <h2 id="t-set">Três setores, <em>40 mesas</em></h2>
+        <h2 id="t-set">Quatro setores, <em>70 mesas</em></h2>
         <div class="rule"><span>✦</span></div>
       </div>
       <div class="sectors" id="sectors"></div>
       <div class="facts">
         <span><b>6</b>lugares por mesa</span>
         <span><b>+2</b>cadeiras adicionais por mesa, R$ <span id="f-cad">50</span> cada</span>
-        <span><b>310</b>pessoas na capacidade máxima</span>
+        <span><b>550</b>pessoas na capacidade máxima</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="green-sec" id="green" aria-labelledby="t-green">
+    <div class="wrap">
+      <figure>
+        <img src="green.jpg" width="1400" height="788" loading="lazy" alt="Ilustração do Setor Green: tenda branca iluminada sobre o gramado, mesas redondas com cadeiras brancas, telão de LED e queima de fogos sobre o Rio Balsas.">
+        <figcaption>Imagem meramente ilustrativa, sujeita a ajustes na montagem definitiva.</figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">Setor Green · mesas 41 a 70</p>
+        <h2 id="t-green">Uma experiência especial <em>às margens do Rio Balsas</em></h2>
+        <p class="lead">Celebre a chegada de 2027 em um ambiente integrado à natureza, com cobertura por tendas, iluminação decorativa, sonorização, telão de LED com transmissão simultânea dos shows e vista para a queima de fogos.</p>
+        <ul>
+          <li>30 mesas com seis lugares cada</li>
+          <li>Ambiente totalmente coberto por tendas</li>
+          <li>Entrada permitida com alimentos</li>
+          <li>Quatro rolhas para bebidas quentes</li>
+          <li>Até duas cadeiras adicionais por mesa, R$ 50 cada, conforme disponibilidade</li>
+        </ul>
+        <div class="prices">
+          <div><b id="g-assoc">R$ 380</b><span>Associado</span></div>
+          <div><b id="g-nao">R$ 550</b><span>Não associado</span></div>
+        </div>
+        <p class="lead" style="font-size:.95rem">Pagamento por Pix ou cartão de crédito em até 3x.</p>
+        <a class="btn solid" href="#mapa">Escolher minha mesa no Green</a>
       </div>
     </div>
   </section>
@@ -309,7 +360,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <div class="head">
         <p class="eyebrow">Mapa interativo</p>
         <h2 id="t-mapa">Toque na <em class="metal">sua mesa</em></h2>
-        <p class="lead">O palco fica no alto. Toque numa mesa disponível para reservar.</p>
+        <p class="lead">O palco fica no alto e o Setor Green, na área externa, às margens do rio. Toque numa mesa disponível para reservar.</p>
       </div>
       <div class="mapbox">
         <p class="closed" id="closed" hidden>As vendas de mesas estão encerradas no momento.</p>
@@ -491,12 +542,15 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     marrom: { associado:     ["https://payment-link-v3.stone.com.br/pl_kve4BD21VJ8MGpGIP2hQmKRd5qLpbaAy", "https://payment-link-v3.stone.com.br/pl_58G6qoL9JAB0DrxC0yTbYmMNy2RzQe1V", "https://payment-link-v3.stone.com.br/pl_Xv2853QgAz4lqKU0PHXKGmNpqxZjdLPD"],
               nao_associado: ["https://payment-link-v3.stone.com.br/pl_aYzGJbVrL6q9r7KfGzI5PZB8oy72nveX", "https://payment-link-v3.stone.com.br/pl_qD6ro0pkMBWEPxrDCpI5JQY3wNnbjdlg", "https://payment-link-v3.stone.com.br/pl_veqBVG3gmj8dRAHmouAe94bWMoNyQAYR"] },
     royal:  { associado:     ["https://payment-link-v3.stone.com.br/pl_K1Y5ZOb3B0Nq78ac8fJ3P7dk6QMLgj9z", "https://payment-link-v3.stone.com.br/pl_YqK47oBAvjbZa9QswIoaJQ2VNXwEO1Wx", "https://payment-link-v3.stone.com.br/pl_xV74WQqd6GwbOphXJFdd0RmekNyAP8Lj"],
-              nao_associado: ["https://payment-link-v3.stone.com.br/pl_PnzAEylLoZOQ3AnC6qfxMrNpxbW18kvX", "https://payment-link-v3.stone.com.br/pl_3A51V2dlZ4qPz1qH3eTzAK09EaQXbnGY", "https://payment-link-v3.stone.com.br/pl_x4Y3lvOJoq0kvyQImHNeManWbNrj5691"] }
+              nao_associado: ["https://payment-link-v3.stone.com.br/pl_PnzAEylLoZOQ3AnC6qfxMrNpxbW18kvX", "https://payment-link-v3.stone.com.br/pl_3A51V2dlZ4qPz1qH3eTzAK09EaQXbnGY", "https://payment-link-v3.stone.com.br/pl_x4Y3lvOJoq0kvyQImHNeManWbNrj5691"] },
+    // Setor Green: aguardando os links da Stone (0, 1 e 2 cadeiras). Enquanto vazio, o cartão é combinado com a secretaria.
+    green:  { associado: [], nao_associado: [] },
   };
   var $ = function (id) { return document.getElementById(id); };
   var brl = function (v) { return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
   var TIPO = { associado: "Associado", nao_associado: "Não associado" };
-  var COR = { gold: "var(--s-gold)", marrom: "#B07A55", royal: "#7E93CC" };
+  var COR = { gold: "var(--s-gold)", marrom: "#B07A55", royal: "#7E93CC", green: "#7FB38A" };
+  var ORDEM = ["gold", "marrom", "royal", "green"];
   var D = null, mesa = null, extras = 0;
 
   function cpfOk(c) {
@@ -517,7 +571,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
 
   function setores() {
     var el = $("sectors"); el.textContent = "";
-    ["gold", "marrom", "royal"].forEach(function (k) {
+    ORDEM.forEach(function (k) {
       var s = D.setores[k];
       var livres = D.mesas.filter(function (m) { return m.setor === k && m.status === "disponivel"; }).length;
       var d = document.createElement("div"); d.className = "sector";
@@ -532,10 +586,11 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       d.querySelector("small").textContent = s.cadeira + " · 6 lugares";
       el.appendChild(d);
     });
-    var pa = Math.min.apply(null, ["gold", "marrom", "royal"].map(function (k) { return D.setores[k].precos.associado; }));
-    var pn = Math.min.apply(null, ["gold", "marrom", "royal"].map(function (k) { return D.setores[k].precos.nao_associado; }));
-    var eco = Math.max.apply(null, ["gold", "marrom", "royal"].map(function (k) { return D.setores[k].precos.nao_associado - D.setores[k].precos.associado; }));
+    var pa = Math.min.apply(null, ORDEM.map(function (k) { return D.setores[k].precos.associado; }));
+    var pn = Math.min.apply(null, ORDEM.map(function (k) { return D.setores[k].precos.nao_associado; }));
+    var eco = Math.max.apply(null, ORDEM.map(function (k) { return D.setores[k].precos.nao_associado - D.setores[k].precos.associado; }));
     $("h-assoc").textContent = brl(pa); $("h-nao").textContent = brl(pn);
+    $("g-assoc").textContent = brl(D.setores.green.precos.associado); $("g-nao").textContent = brl(D.setores.green.precos.nao_associado);
     $("h-save").textContent = "Associados economizam até " + brl(eco) + " por mesa.";
     $("f-cad").textContent = D.preco_cadeira;
     $("s-prazo").textContent = D.prazo_pagamento_horas;
@@ -544,8 +599,9 @@ footer small { font-size: .78rem; color: var(--night-muted); }
   function mapa() {
     var z = $("zones"); z.textContent = "";
     $("closed").hidden = D.vendas_abertas;
-    ["gold", "marrom", "royal"].forEach(function (k) {
+    ORDEM.forEach(function (k) {
       var s = D.setores[k], ms = D.mesas.filter(function (m) { return m.setor === k; });
+      if (k === "green") { var o = document.createElement("p"); o.className = "out"; o.textContent = "Área externa"; z.appendChild(o); }
       var zone = document.createElement("div"); zone.className = "zone " + k;
       zone.innerHTML = '<h3>Setor ' + s.nome + ' <span></span></h3>';
       zone.querySelector("h3 span").textContent = s.local + " · " + s.cadeiras_restantes + " cadeiras extras livres";
@@ -564,6 +620,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         zone.appendChild(row);
       }
       z.appendChild(zone);
+      if (k === "green") { var rv = document.createElement("div"); rv.className = "river"; rv.textContent = "Rio Balsas"; z.appendChild(rv); }
     });
     var c = { disponivel: 0, aguardando: 0, vendida: 0 };
     D.mesas.forEach(function (m) { if (c[m.status] != null) c[m.status]++; });
@@ -658,14 +715,17 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     $("d-pix").hidden = r.pagamento !== "Pix";
     var mm = D.mesas[r.mesa - 1], tk = r.tipo === "Associado" ? "associado" : "nao_associado";
     var link = mm && LINKS[mm.setor] && LINKS[mm.setor][tk] && LINKS[mm.setor][tk][r.extras];
-    $("d-cielo").hidden = !(r.pagamento.indexOf("Cartão") === 0 && link);
+    var cartao = r.pagamento.indexOf("Cartão") === 0;
+    $("d-cielo").hidden = !cartao;
+    $("d-cielo-a").hidden = !link;
+    if (cartao && !link) $("d-cielo-n").textContent = "O link de pagamento no cartão desta mesa é enviado pela secretaria. Toque no botão abaixo para combinar.";
     if (link) {
       $("d-cielo-a").href = link;
       $("d-cielo-n").textContent = "O link cobra " + brl(r.valor) + ": mesa " + r.setor + " (" + r.tipo.toLowerCase() + ")" +
         (r.extras > 0 ? " + " + r.extras + (r.extras === 1 ? " cadeira adicional" : " cadeiras adicionais") : "") + ". Depois de pagar, envie o comprovante no botão abaixo.";
     }
     var msg = "Olá! Fiz a reserva " + r.codigo + " no site do Réveillon AABB 50 anos.\nMesa " + String(r.mesa).padStart(2, "0") + " · Setor " + r.setor + "\nTipo: " + r.tipo +
-      "\nCadeiras adicionais: " + r.extras + "\nTotal: " + brl(r.valor) + "\nPagamento: " + r.pagamento + "\n" + (r.pagamento === "Pix" ? "Segue o comprovante do Pix." : r.pagamento.indexOf("Cartão") === 0 ? "Segue o comprovante do cartão." : "Quero combinar o pagamento.");
+      "\nCadeiras adicionais: " + r.extras + "\nTotal: " + brl(r.valor) + "\nPagamento: " + r.pagamento + "\n" + (r.pagamento === "Pix" ? "Segue o comprovante do Pix." : cartao ? (link ? "Segue o comprovante do cartão." : "Quero pagar no cartão em até 3x. Pode me enviar o link?") : "Quero combinar o pagamento.");
     $("d-whats").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
     d.focus(); d.scrollIntoView();
   }

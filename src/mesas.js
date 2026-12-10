@@ -20,16 +20,19 @@ export const SETORES = {
   gold:   { nome: "Gold",   mesas: [1, 15],  cadeira: "Cadeiras Tiffany douradas", local: "mais próximo do palco" },
   marrom: { nome: "Marrom", mesas: [16, 30], cadeira: "Cadeiras Tiffany marrons",  local: "área intermediária" },
   royal:  { nome: "Royal",  mesas: [31, 40], cadeira: "Cadeiras Royal douradas",   local: "área posterior do salão" },
+  green:  { nome: "Green",  mesas: [41, 70], cadeira: "Mesas sob tendas",          local: "área externa, às margens do Rio Balsas" },
 };
+const TOTAL_MESAS = Math.max(...Object.values(SETORES).map((s) => s.mesas[1]));
 
 const CONFIG_PADRAO = {
   precos: {
     gold:   { associado: 500, nao_associado: 800 },
     marrom: { associado: 460, nao_associado: 700 },
     royal:  { associado: 420, nao_associado: 600 },
+    green:  { associado: 380, nao_associado: 550 },
   },
   preco_cadeira: 50,
-  estoque_cadeiras: { gold: 30, marrom: 30, royal: 10 },
+  estoque_cadeiras: { gold: 30, marrom: 30, royal: 10, green: 60 },
   max_cadeiras_por_mesa: 2,
   lugares_por_mesa: 6,
   prazo_pagamento_horas: 24,
@@ -232,7 +235,7 @@ export class Mesas extends DurableObject {
   // interno=true só no painel; no site, "aguardando pagamento" aparece como reservada.
   publico(e, agora, interno) {
     const mesas = [];
-    for (let n = 1; n <= 40; n++) {
+    for (let n = 1; n <= TOTAL_MESAS; n++) {
       const r = this.reservaDaMesa(e, n, agora);
       const setor = setorDaMesa(n);
       mesas.push({
@@ -407,7 +410,7 @@ export class Mesas extends DurableObject {
     })).sort((a, b) => b.criado - a.criado);
     const rel = { setores: {}, confirmado: 0, a_receber: 0, vendidas: 0, aguardando: 0, livres: 0, indisponiveis: e.bloqueadas.length, pessoas: 0 };
     for (const k of Object.keys(SETORES)) rel.setores[k] = { nome: SETORES[k].nome, vendidas: 0, aguardando: 0, livres: 0, confirmado: 0, a_receber: 0, cadeiras_usadas: 0, cadeiras_total: e.config.estoque_cadeiras[k] };
-    for (let n = 1; n <= 40; n++) {
+    for (let n = 1; n <= TOTAL_MESAS; n++) {
       const s = setorDaMesa(n), r = this.reservaDaMesa(e, n, agora), rs = rel.setores[s];
       if (e.bloqueadas.includes(n)) continue;
       if (!r) { rs.livres++; rel.livres++; continue; }

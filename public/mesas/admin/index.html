@@ -15,7 +15,7 @@
 :root {
   --paper: #F6F1E7; --surface: #FFFDF8; --ink: #2B2418; --muted: #6F624E; --line: #E3D6B8;
   --gold: #A8822F; --gold-lo: #7C5C1B;
-  --s-gold: #C9A04A; --s-marrom: #B07A55; --s-royal: #7E93CC;
+  --s-gold: #C9A04A; --s-marrom: #B07A55; --s-royal: #7E93CC; --s-green: #7FB38A;
   --ok: #2F6B3A; --ok-bg: #E2EFDF; --wait: #8A5A00; --wait-bg: #FBEFCB; --bad: #9A3B22; --bad-bg: #F6E0D8; --off: #7D7465; --off-bg: #ECE6DA;
   --font-display: "Cormorant Garamond", Garamond, serif; --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
@@ -60,7 +60,7 @@ input, select { font: 400 .95rem var(--font-body); padding: 9px 11px; border: 1p
 .mini .r { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .mini .zl { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 4px; }
 .m { aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent; display: grid; place-items: center; font-weight: 700; font-size: .85rem; cursor: pointer; padding: 0; color: var(--ink); }
-.m.gold { background: var(--s-gold); } .m.marrom { background: var(--s-marrom); } .m.royal { background: var(--s-royal); }
+.m.gold { background: var(--s-gold); } .m.marrom { background: var(--s-marrom); } .m.royal { background: var(--s-royal); } .m.green { background: var(--s-green); }
 .m.aguardando { background: var(--wait-bg); border: 2px dashed var(--wait); color: var(--wait); }
 .m.vendida { background: var(--ok); color: #fff; }
 .m.indisponivel { background: var(--off-bg); color: var(--off); border-color: var(--off); }
@@ -401,7 +401,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
 
   function mini() {
     var el = $("mini"); el.innerHTML = '<div class="stage">Palco</div>';
-    var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal" }, atual = null, row = null;
+    var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green · área externa" }, atual = null, row = null;
     D.mesas.forEach(function (m, i) {
       if (m.setor !== atual) { atual = m.setor; var zl = document.createElement("p"); zl.className = "zl"; zl.textContent = nomes[m.setor]; el.appendChild(zl); }
       if (i % 5 === 0) { row = document.createElement("div"); row.className = "r"; el.appendChild(row); }
@@ -535,7 +535,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     for (var t = 9; t <= 10; t++) { var s = 0; for (var i = 0; i < t; i++) s += Number(c[i]) * (t + 1 - i); if (((s * 10) % 11) % 10 !== Number(c[t])) return false; }
     return true;
   }
-  var NOMES_S = { gold: "Gold", marrom: "Marrom", royal: "Royal" };
+  var NOMES_S = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green" };
   function novaVenda(n) {
     var f = $("f-venda"); f.reset(); $("dv-err").textContent = "";
     var sel = $("dv-mesa"); sel.textContent = "";
@@ -786,7 +786,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
 
   function cfg() {
     var c = D.config, f = $("f-cfg"); f.textContent = "";
-    var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal" };
+    var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green" };
     Object.keys(nomes).forEach(function (k) {
       var fs = document.createElement("fieldset");
       fs.innerHTML = '<legend>Setor ' + nomes[k] + '</legend>' +
@@ -812,7 +812,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
   $("f-cfg").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var f = ev.target, v = { precos: {}, estoque_cadeiras: {} };
-    ["gold", "marrom", "royal"].forEach(function (k) {
+    ["gold", "marrom", "royal", "green"].forEach(function (k) {
       v.precos[k] = { associado: Number(f["p_" + k + "_a"].value), nao_associado: Number(f["p_" + k + "_n"].value) };
       v.estoque_cadeiras[k] = Number(f["e_" + k].value);
     });

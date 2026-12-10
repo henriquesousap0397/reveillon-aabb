@@ -76,3 +76,10 @@ Visitas medidas pelo **Cloudflare Web Analytics** (gratuito, sem cookies e sem d
 - Precisa do Secret **`BREVO_API_KEY`** no projeto `reveillon`. Remetente: `aabbdiretoria@gmail.com` (precisa estar verificado no Brevo; pode mudar com a variável `EMAIL_REMETENTE`).
 - O e-mail não traz o CPF. Sem a chave, as reservas funcionam normalmente e só não há aviso.
 - Botão "Testar e-mail de aviso" nas Configurações do painel (administradores).
+
+## Setor Green (área externa)
+
+- Mesas 41 a 70, sob tendas às margens do Rio Balsas. Associado R$ 380, não associado R$ 550, cadeira extra R$ 50 (máx. 2 por mesa, estoque 60).
+- Entra no mesmo mapa, painel, relatório e planilha das mesas do salão.
+- Cartão: aguardando os 6 links da Stone (associado e não associado, com 0, 1 e 2 cadeiras). Enquanto `LINKS.green` estiver vazio em `public/mesas/index.html`, quem escolhe cartão é orientado a combinar com a secretaria.
+
