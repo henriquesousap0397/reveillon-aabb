@@ -27,6 +27,7 @@ const TOTAL_MESAS = Math.max(...Object.values(SETORES).map((s) => s.mesas[1]));
 const EXTRAS = {
   71: { rotulo: "20B", setor: "marrom", seed: "mesa20b_semeada" },
   72: { rotulo: "4B", setor: "gold", seed: "mesa4b_semeada" },
+  73: { rotulo: "21B", setor: "marrom", seed: "mesa21b_semeada" },
 };
 const MESAS_IDS = [...Array.from({ length: TOTAL_MESAS }, (_, i) => i + 1), ...Object.keys(EXTRAS).map(Number)];
 export function rotuloMesa(n) { return EXTRAS[n] ? EXTRAS[n].rotulo : String(n).padStart(2, "0"); }
