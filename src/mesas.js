@@ -24,7 +24,10 @@ export const SETORES = {
 };
 const TOTAL_MESAS = Math.max(...Object.values(SETORES).map((s) => s.mesas[1]));
 // Mesas extras fora da numeração contínua: id interno numérico, rótulo exibido.
-const EXTRAS = { 71: { rotulo: "20B", setor: "marrom" } };
+const EXTRAS = {
+  71: { rotulo: "20B", setor: "marrom", seed: "mesa20b_semeada" },
+  72: { rotulo: "4B", setor: "gold", seed: "mesa4b_semeada" },
+};
 const MESAS_IDS = [...Array.from({ length: TOTAL_MESAS }, (_, i) => i + 1), ...Object.keys(EXTRAS).map(Number)];
 export function rotuloMesa(n) { return EXTRAS[n] ? EXTRAS[n].rotulo : String(n).padStart(2, "0"); }
 
@@ -218,15 +221,17 @@ export class Mesas extends DurableObject {
       e.barracas_semeadas = true;
       this.precisaSalvar = true;
     }
-    if (!e.mesa20b_semeada) {
-      const t = Date.now();
-      if (!e.reservas.some((r) => r.mesa === 71 && (r.status === "vendida" || r.status === "aguardando"))) {
-        e.reservas.push({ codigo: "M20B-ANTA", mesa: 71, setor: "marrom", tipo: "associado", extras: 0,
-          valor: e.config.precos.marrom.associado, nome: "Titular a preencher", whatsapp: "", email: "", cpf: "", associado_validado: false,
+    // Mesas extras criadas já vendidas (associado, sem cadeiras); o titular é preenchido depois no painel.
+    for (const [id, x] of Object.entries(EXTRAS)) {
+      if (e[x.seed]) continue;
+      const n = Number(id), t = Date.now();
+      if (!e.reservas.some((r) => r.mesa === n && (r.status === "vendida" || r.status === "aguardando"))) {
+        e.reservas.push({ codigo: "M" + x.rotulo + "-ANTA", mesa: n, setor: x.setor, tipo: "associado", extras: 0,
+          valor: e.config.precos[x.setor].associado, nome: "Titular a preencher", whatsapp: "", email: "", cpf: "", associado_validado: false,
           pagamento: "secretaria", status: "vendida", criado: t, atualizado: t, expira: t, obs: "", origem: "painel", vendido_por: "Registro inicial",
           ultimo: { acao: "vender_pago", quem: "Registro inicial", quando: horaLocal(t) } });
       }
-      e.mesa20b_semeada = true;
+      e[x.seed] = true;
       this.precisaSalvar = true;
     }
     return e;
