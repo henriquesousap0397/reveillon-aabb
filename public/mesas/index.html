@@ -133,6 +133,15 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .out { display: flex; align-items: center; gap: 12px; margin: 22px 0 12px; font-size: .68rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--night-muted); }
 .out::before, .out::after { content: ""; flex: 1; height: 1px; background: repeating-linear-gradient(90deg, rgba(238,230,212,.35) 0 6px, transparent 6px 12px); }
 .river { text-align: center; padding: 12px; margin-top: 4px; border-radius: 4px; background: linear-gradient(180deg, rgba(70,120,160,.12), rgba(70,120,160,.32)); border: 1px solid rgba(110,160,200,.35); font-size: .72rem; font-weight: 600; letter-spacing: .4em; text-transform: uppercase; color: #A9CBE3; }
+.gframe { display: grid; grid-template-columns: 26px minmax(0, 1fr) 26px; grid-template-areas: ". led ." "salao mesas rio"; gap: 8px; }
+.gled { grid-area: led; text-align: center; padding: 8px; border-radius: 4px; background: linear-gradient(180deg, rgba(150,170,255,.28), rgba(150,170,255,.1)); border: 1px solid rgba(170,190,255,.45); font-size: .66rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: #CBD5FF; }
+.gmesas { grid-area: mesas; }
+.gside { display: flex; align-items: center; justify-content: center; border-radius: 4px; font-size: .62rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+.gside span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.gsalao { grid-area: salao; background: rgba(238,230,212,.08); border: 1px solid rgba(238,230,212,.3); color: var(--night-muted); }
+.griver { grid-area: rio; background: linear-gradient(90deg, rgba(70,120,160,.12), rgba(70,120,160,.38)); border: 1px solid rgba(110,160,200,.4); color: #A9CBE3; }
+.griver span { transform: none; }
+.gnote { margin: 10px 4px 0; font-size: .74rem; color: var(--night-muted); text-align: center; }
 .zone h3 { font-size: 1.2rem; color: var(--night-ink); display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin: 0 4px 10px; }
 .zone h3 span { font-family: var(--font-body); font-size: .72rem; color: var(--night-muted); letter-spacing: .06em; }
 .row5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(6px, 2vw, 14px); }
@@ -612,6 +621,12 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       zone.innerHTML = '<h3>Setor ' + s.nome + ' <span></span></h3>';
       zone.querySelector("h3 span").textContent = (s.so_associados ? "exclusivo para associados · " : "") + s.local + " · " + s.cadeiras_restantes + " cadeiras extras livres";
       var bloqTipo = s.so_associados && tipo() === "nao_associado";
+      var alvo = zone;
+      if (k === "green") {
+        var gf = document.createElement("div"); gf.className = "gframe";
+        gf.innerHTML = '<div class="gled">Painel de LED</div><div class="gside gsalao"><span>Salão</span></div><div class="gmesas"></div><div class="gside griver"><span>Rio Balsas</span></div>';
+        zone.appendChild(gf); alvo = gf.querySelector(".gmesas");
+      }
       for (var i = 0; i < ms.length; i += 5) {
         var row = document.createElement("div"); row.className = "row5";
         ms.slice(i, i + 5).forEach(function (m) {
@@ -625,10 +640,10 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           b.addEventListener("click", function () { escolher(m.n); });
           row.appendChild(b);
         });
-        zone.appendChild(row);
+        alvo.appendChild(row);
       }
+      if (k === "green") { var nt = document.createElement("p"); nt.className = "gnote"; nt.textContent = "Painel de LED à frente, salão à esquerda e Rio Balsas à direita. As mesas seguem a disposição da arte."; zone.appendChild(nt); }
       z.appendChild(zone);
-      if (k === "green") { var rv = document.createElement("div"); rv.className = "river"; rv.textContent = "Rio Balsas"; z.appendChild(rv); }
     });
     var c = { disponivel: 0, aguardando: 0, vendida: 0 };
     D.mesas.forEach(function (m) { if (c[m.status] != null) c[m.status]++; });
