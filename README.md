@@ -62,6 +62,7 @@ Visitas medidas pelo **Cloudflare Web Analytics** (gratuito, sem cookies e sem d
 - Pelo painel, administradores cadastram outros usuários (operador ou administrador). O sistema gera uma senha provisória (vale 7 dias) e a pessoa cria a própria senha no primeiro acesso. Também geram nova senha provisória, desativam e removem acessos. Senhas guardadas só como hash (PBKDF2). Sessão de 12h. Toda ação fica no histórico com o nome de quem fez.
 - Operador: vende mesas no painel ("+ Nova venda" ou tocando numa mesa livre do mapa), confirma pagamentos, valida associados, ajusta cadeiras, prorroga e cancela. Administrador: também preços, estoque, bloqueio de mesas, abrir/fechar vendas, usuários e apagar reservas.
 - Dados pessoais (nome, WhatsApp, e-mail e CPF do associado) só aparecem no admin e na planilha exportada. O CPF é conferido pelos dígitos verificadores; a secretaria valida a associação pelo nome + CPF. Apagar as reservas depois do evento (botão "Apagar" em reservas canceladas, ou pedir ao desenvolvedor).
+- **Cortesias:** mesas cedidas sem pagamento ficam em `CORTESIAS` no `src/mesas.js` (hoje: mesa 64, Setor Green). Aparecem como reservadas no site; no painel ficam com status "Cortesia", valor R$ 0, e não contam em vendidas nem no arrecadado (há um contador próprio de cortesias).
 - Para testar localmente: crie `.dev.vars` com `ADMIN_SENHA=...` e rode `npx wrangler dev`.
 
 ## Cliques nos patrocinadores

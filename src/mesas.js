@@ -29,6 +29,10 @@ const EXTRAS = {
   72: { rotulo: "4B", setor: "gold", seed: "mesa4b_semeada" },
   73: { rotulo: "21B", setor: "marrom", seed: "mesa21b_semeada" },
 };
+// Mesas cedidas como cortesia: ficam reservadas no site, mas não entram como venda nem no arrecadado.
+const CORTESIAS = {
+  64: { nome: "Henrique de Sousa Paulo", seed: "mesa64_cortesia" },
+};
 const MESAS_IDS = [...Array.from({ length: TOTAL_MESAS }, (_, i) => i + 1), ...Object.keys(EXTRAS).map(Number)];
 export function rotuloMesa(n) { return EXTRAS[n] ? EXTRAS[n].rotulo : String(n).padStart(2, "0"); }
 
@@ -47,7 +51,7 @@ const CONFIG_PADRAO = {
   vendas_abertas: true,
 };
 
-const PAGAMENTOS = { pix: "Pix", cartao: "Cartão de crédito (até 3x)", secretaria: "Outra condição (secretaria)" };
+const PAGAMENTOS = { pix: "Pix", cartao: "Cartão de crédito (até 3x)", secretaria: "Outra condição (secretaria)", cortesia: "Cortesia (sem pagamento)" };
 const TIPOS = { associado: "Associado", nao_associado: "Não associado" };
 
 export function setorDaMesa(n) {
@@ -235,13 +239,25 @@ export class Mesas extends DurableObject {
       e[x.seed] = true;
       this.precisaSalvar = true;
     }
+    for (const [id, x] of Object.entries(CORTESIAS)) {
+      if (e[x.seed]) continue;
+      const n = Number(id), t = Date.now(), setor = setorDaMesa(n);
+      if (!e.reservas.some((r) => r.mesa === n && this.ativa(r, t)) && !e.bloqueadas.includes(n)) {
+        e.reservas.push({ codigo: "M" + rotuloMesa(n) + "-CORT", mesa: n, setor, tipo: "associado", extras: 0,
+          valor: 0, nome: x.nome, whatsapp: "", email: "", cpf: "", associado_validado: true,
+          pagamento: "cortesia", status: "cortesia", criado: t, atualizado: t, expira: t, obs: "Cortesia", origem: "painel", vendido_por: "Registro inicial",
+          ultimo: { acao: "cortesia", quem: "Registro inicial", quando: horaLocal(t) } });
+      }
+      e[x.seed] = true;
+      this.precisaSalvar = true;
+    }
     return e;
   }
   async salvar(e) { await this.ctx.storage.put("estado", e); }
 
   // Reserva "aguardando" com prazo vencido deixa de valer (a mesa volta a ficar livre).
   ativa(r, agora) {
-    if (r.status === "vendida") return true;
+    if (r.status === "vendida" || r.status === "cortesia") return true;
     if (r.status === "aguardando") return r.expira > agora;
     return false;
   }
@@ -263,7 +279,7 @@ export class Mesas extends DurableObject {
       const setor = setorDaMesa(n);
       mesas.push({
         n, rotulo: rotuloMesa(n), setor, fileira: fileira(n), fileira_setor: fileiraNoSetor(n),
-        status: e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || !interno ? "vendida" : "aguardando") : "disponivel",
+        status: e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
       });
     }
     const setores = {};
@@ -432,15 +448,16 @@ export class Mesas extends DurableObject {
       mesa_rotulo: rotuloMesa(r.mesa), setor_nome: SETORES[r.setor].nome, tipo_nome: TIPOS[r.tipo], pagamento_nome: PAGAMENTOS[r.pagamento],
       criado_local: horaLocal(r.criado), expira_local: horaLocal(r.expira), cpf_fmt: cpfFmt(r.cpf),
     })).sort((a, b) => b.criado - a.criado);
-    const rel = { setores: {}, confirmado: 0, a_receber: 0, vendidas: 0, aguardando: 0, livres: 0, indisponiveis: e.bloqueadas.length, pessoas: 0 };
-    for (const k of Object.keys(SETORES)) rel.setores[k] = { nome: SETORES[k].nome, vendidas: 0, aguardando: 0, livres: 0, confirmado: 0, a_receber: 0, cadeiras_usadas: 0, cadeiras_total: e.config.estoque_cadeiras[k] };
+    const rel = { setores: {}, confirmado: 0, a_receber: 0, vendidas: 0, aguardando: 0, cortesias: 0, livres: 0, indisponiveis: e.bloqueadas.length, pessoas: 0 };
+    for (const k of Object.keys(SETORES)) rel.setores[k] = { nome: SETORES[k].nome, vendidas: 0, aguardando: 0, cortesias: 0, livres: 0, confirmado: 0, a_receber: 0, cadeiras_usadas: 0, cadeiras_total: e.config.estoque_cadeiras[k] };
     for (const n of MESAS_IDS) {
       const s = setorDaMesa(n), r = this.reservaDaMesa(e, n, agora), rs = rel.setores[s];
       if (e.bloqueadas.includes(n)) continue;
       if (!r) { rs.livres++; rel.livres++; continue; }
       rs.cadeiras_usadas += r.extras;
       rel.pessoas += e.config.lugares_por_mesa + r.extras;
-      if (r.status === "vendida") { rs.vendidas++; rel.vendidas++; rs.confirmado += r.valor; rel.confirmado += r.valor; }
+      if (r.status === "cortesia") { rs.cortesias++; rel.cortesias++; }
+      else if (r.status === "vendida") { rs.vendidas++; rel.vendidas++; rs.confirmado += r.valor; rel.confirmado += r.valor; }
       else { rs.aguardando++; rel.aguardando++; rs.a_receber += r.valor; rel.a_receber += r.valor; }
     }
     const historico = e.historico.slice(-200).reverse().map((h) => ({ ...h, quando: horaLocal(h.t) }));
@@ -462,7 +479,7 @@ export class Mesas extends DurableObject {
       const lista = d.tipo === "barraca" ? e.barracas : e.reservas;
       const r = lista.find((x) => x.codigo === d.codigo);
       if (!r) return erro("Reserva não encontrada.", 404);
-      if (r.status !== "vendida") return erro("Só reservas com pagamento confirmado podem ter o termo assinado.");
+      if (r.status !== "vendida" && r.status !== "cortesia") return erro("Só reservas pagas ou de cortesia podem ter o termo assinado.");
       if (d.valor === false) {
         if (eu.papel !== "admin") return erro("Só administradores podem desfazer a assinatura do termo.", 403);
         delete r.kit;
@@ -506,14 +523,14 @@ export class Mesas extends DurableObject {
       case "mudar_tipo": {
         const tipo = d.valor === "associado" ? "associado" : "nao_associado";
         if (SETORES[r.setor].so_associados && tipo !== "associado") return erro("O Setor " + SETORES[r.setor].nome + " é exclusivo para associados.");
-        r.tipo = tipo; r.valor = this.valor(e, r.setor, tipo, r.extras); if (tipo !== "associado") r.associado_validado = false; break;
+        r.tipo = tipo; r.valor = r.status === "cortesia" ? 0 : this.valor(e, r.setor, tipo, r.extras); if (tipo !== "associado") r.associado_validado = false; break;
       }
       case "cadeiras": {
         const extras = Number(d.valor);
         if (!Number.isInteger(extras) || extras < 0 || extras > e.config.max_cadeiras_por_mesa) return erro("Quantidade inválida.");
         const rest = e.config.estoque_cadeiras[r.setor] - this.cadeirasUsadas(e, r.setor, agora, r.codigo);
         if (extras > rest) return erro(`Restam ${rest} cadeira(s) adicional(is) no setor.`, 409);
-        r.extras = extras; r.valor = this.valor(e, r.setor, r.tipo, extras); break;
+        r.extras = extras; r.valor = r.status === "cortesia" ? 0 : this.valor(e, r.setor, r.tipo, extras); break;
       }
       case "obs": r.obs = limpa(d.valor, 300); break;
       case "editar": {

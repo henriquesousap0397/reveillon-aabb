@@ -84,6 +84,7 @@ table.res tr.hl td { background: #FFF6DA; }
 .pill { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .p-vendida { background: var(--ok-bg); color: var(--ok); }
 .p-aguardando { background: var(--wait-bg); color: var(--wait); }
+.p-cortesia { background: #EDE7F6; color: #5B3F8C; }
 .p-expirada, .p-cancelada { background: var(--off-bg); color: var(--off); }
 .acts { display: flex; flex-wrap: wrap; gap: 5px; min-width: 200px; }
 .acts button { white-space: nowrap; }
@@ -182,13 +183,14 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     <div class="tile"><b id="t-rec">–</b><span>a receber (aguardando)</span></div>
     <div class="tile"><b id="t-vend">–</b><span>mesas vendidas</span></div>
     <div class="tile"><b id="t-agu">–</b><span>aguardando pagamento</span></div>
+    <div class="tile"><b id="t-cort">–</b><span>cortesias</span></div>
     <div class="tile"><b id="t-liv">–</b><span>mesas livres</span></div>
     <div class="tile"><b id="t-pes">–</b><span>pessoas com mesa</span></div>
   </section>
 
   <section class="card">
     <h2>Por setor</h2>
-    <div class="scroll"><table class="sect"><thead><tr><th>Setor</th><th>Vendidas</th><th>Aguardando</th><th>Livres</th><th>Cadeiras extras</th><th>Confirmado</th><th>A receber</th></tr></thead><tbody id="sect"></tbody></table></div>
+    <div class="scroll"><table class="sect"><thead><tr><th>Setor</th><th>Vendidas</th><th>Aguardando</th><th>Cortesias</th><th>Livres</th><th>Cadeiras extras</th><th>Confirmado</th><th>A receber</th></tr></thead><tbody id="sect"></tbody></table></div>
   </section>
 
   <div class="two">
@@ -204,7 +206,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       <div class="filters">
         <input type="search" id="busca" placeholder="Buscar por nome, CPF, código, WhatsApp ou mesa" aria-label="Buscar">
         <select id="f-status" aria-label="Filtrar por status">
-          <option value="ativas">Ativas</option><option value="aguardando">Aguardando</option><option value="vendida">Vendidas</option>
+          <option value="ativas">Ativas</option><option value="aguardando">Aguardando</option><option value="vendida">Vendidas</option><option value="cortesia">Cortesias</option>
           <option value="expirada">Expiradas</option><option value="cancelada">Canceladas</option><option value="todas">Todas</option>
         </select>
       </div>
@@ -399,11 +401,11 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     $("b-minha").hidden = D.eu.login === "";
     $("upd").textContent = "Atualizado às " + new Date(D.atualizado).toLocaleTimeString("pt-BR", { timeZone: "America/Fortaleza", hour: "2-digit", minute: "2-digit" }) + (D.config.vendas_abertas ? " · vendas abertas" : " · VENDAS FECHADAS");
     $("t-conf").textContent = brl(r.confirmado); $("t-rec").textContent = brl(r.a_receber);
-    $("t-vend").textContent = r.vendidas; $("t-agu").textContent = r.aguardando; $("t-liv").textContent = r.livres; $("t-pes").textContent = r.pessoas;
+    $("t-vend").textContent = r.vendidas; $("t-agu").textContent = r.aguardando; $("t-cort").textContent = r.cortesias || 0; $("t-liv").textContent = r.livres; $("t-pes").textContent = r.pessoas;
     var tb = $("sect"); tb.textContent = "";
     Object.keys(r.setores).forEach(function (k) {
       var s = r.setores[k], tr = document.createElement("tr");
-      [s.nome, s.vendidas, s.aguardando, s.livres, s.cadeiras_usadas + " de " + s.cadeiras_total, brl(s.confirmado), brl(s.a_receber)].forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+      [s.nome, s.vendidas, s.aguardando, s.cortesias || 0, s.livres, s.cadeiras_usadas + " de " + s.cadeiras_total, brl(s.confirmado), brl(s.a_receber)].forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
       tb.appendChild(tr);
     });
     mini(); lista(); barracas(); hist(); if (adm) { cfg(); users(); }
@@ -444,7 +446,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     var q = $("busca").value.trim().toLowerCase(), fs = $("f-status").value;
     var rows = D.reservas.filter(function (r) {
       var st = r.status_efetivo;
-      if (fs === "ativas" && !(st === "aguardando" || st === "vendida")) return false;
+      if (fs === "ativas" && !(st === "aguardando" || st === "vendida" || st === "cortesia")) return false;
       if (fs !== "ativas" && fs !== "todas" && st !== fs) return false;
       if (!q) return true;
       return String(r.mesa) === q || String(r.mesa_rotulo).toLowerCase() === q || ((r.nome + " " + r.codigo + " " + r.whatsapp + " " + r.email + " " + r.cpf + " " + r.cpf_fmt).toLowerCase().indexOf(q) >= 0);
@@ -471,7 +473,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       tr.querySelector(".ex").textContent = r.extras;
       tr.querySelector(".vl").textContent = brl(r.valor);
       tr.querySelector(".pg").textContent = r.pagamento_nome;
-      tr.querySelector(".pill").textContent = { vendida: "Vendida", aguardando: "Aguardando", expirada: "Expirada", cancelada: "Cancelada" }[st];
+      tr.querySelector(".pill").textContent = { vendida: "Vendida", aguardando: "Aguardando", cortesia: "Cortesia", expirada: "Expirada", cancelada: "Cancelada" }[st];
       if (r.ultimo) { var u = document.createElement("div"); u.className = "sub"; u.textContent = "por " + r.ultimo.quem; tr.querySelector(".pz").after(u); }
       tr.querySelector(".pz").textContent = st === "aguardando" ? "Prazo: " + r.expira_local.slice(8, 10) + "/" + r.expira_local.slice(5, 7) + " " + r.expira_local.slice(11) : "Criada " + r.criado_local.slice(8, 10) + "/" + r.criado_local.slice(5, 7);
       var ac = tr.querySelector(".acts");
@@ -481,7 +483,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       if ((st === "aguardando" || st === "expirada") && D.eu.papel === "admin") btn("Definir prazo", "", function () { abrirPrazo(r, "prazo", "Mesa " + r.mesa_rotulo); });
       if (st === "aguardando" && r.prazo_especial) { var se = document.createElement("span"); se.className = "selo"; se.textContent = "Prazo especial"; se.title = "Concedido por " + r.prazo_especial.quem + (r.prazo_especial.motivo ? ": " + r.prazo_especial.motivo : ""); tr.querySelector(".pz").after(se); }
       if (st === "vendida") btn("Voltar p/ aguardando", "", function () { if (confirm("Voltar a reserva " + r.codigo + " para aguardando pagamento?")) acao({ acao: "voltar_aguardando", codigo: r.codigo }, "Reserva voltou para aguardando."); });
-      if (st === "vendida") btn("Termo do kit", "", function () { termoKit("mesa", r); });
+      if (st === "vendida" || st === "cortesia") btn("Termo do kit", "", function () { termoKit("mesa", r); });
       kitBtns("mesa", r, st, tr, btn);
       if (r.tipo === "associado") btn(r.associado_validado ? "Desfazer validação" : "Validar associado", "", function () { acao({ acao: "validar_associado", codigo: r.codigo, valor: !r.associado_validado }, "Associação atualizada."); });
       btn(r.tipo === "associado" ? "Mudar p/ não associado" : "Mudar p/ associado", "", function () {
@@ -636,7 +638,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       '<div class="folha"><div class="cab"><img src="' + logo + '" alt="AABB Balsas"><p><b>Associação Atlética Banco do Brasil – Balsas/MA</b><br>Réveillon AABB 2027 · 50 anos da nossa história</p></div>' +
       '<h1>TERMO DE RECEBIMENTO DE KIT</h1>' +
       '<dl><dt>Reserva</dt><dd>' + escT(r.codigo) + '</dd><dt>Item</dt><dd>' + escT(item) + '</dd><dt>Titular da reserva</dt><dd>' + nome + '</dd>' +
-      '<dt>Pagamento</dt><dd>confirmado · ' + escT(brl(r.valor)) + '</dd></dl>' +
+      '<dt>Pagamento</dt><dd>' + (r.status === "cortesia" ? "cortesia (sem pagamento)" : "confirmado · " + escT(brl(r.valor))) + '</dd></dl>' +
       '<p><b>Itens entregues:</b></p><table><thead><tr><th>Item</th><th>Quantidade</th></tr></thead><tbody>' +
       '<tr><td>' + modelo + '</td><td class="q">' + pulseiras + ' (' + ext(pulseiras) + ')</td></tr>' +
       '<tr><td>Rolhas</td><td class="q">4 (quatro)</td></tr></tbody></table>' +
@@ -651,7 +653,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
 
   // Termo do kit assinado: marca na reserva paga; desfazer só administrador.
   function kitBtns(tipo, r, st, tr, btn) {
-    if (st !== "vendida") return;
+    if (st !== "vendida" && st !== "cortesia") return;
     var pz = tr.querySelector(".pz");
     if (r.kit) {
       var se = document.createElement("span"); se.className = "selo selo-kit"; se.textContent = "✓ Kit entregue";
