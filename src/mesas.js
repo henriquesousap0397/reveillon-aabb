@@ -43,7 +43,7 @@ const CONFIG_PADRAO = {
     royal:  { associado: 420, nao_associado: 600 },
     green:  { associado: 450, nao_associado: 450 },
   },
-  preco_cadeira: 50,
+  preco_cadeira: 70,
   estoque_cadeiras: { gold: 30, marrom: 30, royal: 10, green: 60 },
   max_cadeiras_por_mesa: 2,
   lugares_por_mesa: 6,
@@ -218,6 +218,8 @@ export class Mesas extends DurableObject {
     if (e.config.preco_barraca == null) e.config.preco_barraca = 800;
     // Dez/2026: mesa do Setor Green passa a custar R$ 450 (aplica uma vez sobre o valor salvo).
     if (!e.green_450) { e.config.precos.green = { associado: 450, nao_associado: 450 }; e.green_450 = true; this.precisaSalvar = true; }
+    // Dez/2026: cadeira adicional passa a custar R$ 70 (aplica uma vez sobre o valor salvo).
+    if (!e.cadeira_70) { e.config.preco_cadeira = 70; e.cadeira_70 = true; this.precisaSalvar = true; }
     if (e.config.passes_barraca == null) e.config.passes_barraca = 20;
     if (!e.barracas_semeadas) {
       const t = Date.now();

@@ -333,7 +333,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <div class="sectors" id="sectors"></div>
       <div class="facts">
         <span><b>6</b>lugares por mesa</span>
-        <span><b>+2</b>cadeiras adicionais por mesa, R$ <span id="f-cad">50</span> cada</span>
+        <span><b>+2</b>cadeiras adicionais por mesa, R$ <span id="f-cad">70</span> cada</span>
         <span><b>550</b>pessoas na capacidade máxima</span>
       </div>
     </div>
@@ -355,7 +355,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           <li>Ambiente totalmente coberto por tendas</li>
           <li>Entrada permitida com alimentos</li>
           <li>Quatro rolhas para bebidas quentes</li>
-          <li>Até duas cadeiras adicionais por mesa, R$ 50 cada, conforme disponibilidade</li>
+          <li>Até duas cadeiras adicionais por mesa, R$ 70 cada, conforme disponibilidade</li>
         </ul>
         <div class="prices">
           <div><b id="g-assoc">R$ 450</b><span>Por mesa · associado</span></div>
@@ -418,7 +418,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
               <output id="extras" aria-live="polite">0</output>
               <button type="button" id="ex-mais" aria-label="Mais uma cadeira">+</button>
             </div>
-            <p class="hint" id="ex-hint">Até 2 por mesa, R$ 50 cada. Escolha a mesa para ver o estoque do setor.</p>
+            <p class="hint" id="ex-hint">Até 2 por mesa, R$ 70 cada. Escolha a mesa para ver o estoque do setor.</p>
           </fieldset>
 
           <fieldset>
@@ -490,7 +490,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       </div>
       <div class="terms">
         <div><b>Pagamento</b><span>Pix, cartão de crédito em até 3x ou outras condições com a secretaria. A compra só é confirmada depois que o pagamento é validado.</span></div>
-        <div><b>Cadeiras adicionais</b><span>Até 2 por mesa, R$ 50 cada, conforme disponibilidade.</span></div>
+        <div><b>Cadeiras adicionais</b><span>Até 2 por mesa, R$ 70 cada, conforme disponibilidade.</span></div>
         <div><b>Salão principal</b><span>As mesas dos setores Gold, Marrom e Royal estão esgotadas.</span></div>
         <div><b>Pulseira</b><span>Quem tem mesa recebe a pulseira clara, de acesso à área de shows.</span></div>
       </div>
@@ -557,8 +557,9 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     royal:  { associado:     ["https://payment-link-v3.stone.com.br/pl_K1Y5ZOb3B0Nq78ac8fJ3P7dk6QMLgj9z", "https://payment-link-v3.stone.com.br/pl_YqK47oBAvjbZa9QswIoaJQ2VNXwEO1Wx", "https://payment-link-v3.stone.com.br/pl_xV74WQqd6GwbOphXJFdd0RmekNyAP8Lj"],
               nao_associado: ["https://payment-link-v3.stone.com.br/pl_PnzAEylLoZOQ3AnC6qfxMrNpxbW18kvX", "https://payment-link-v3.stone.com.br/pl_3A51V2dlZ4qPz1qH3eTzAK09EaQXbnGY", "https://payment-link-v3.stone.com.br/pl_x4Y3lvOJoq0kvyQImHNeManWbNrj5691"] },
     // Setor Green: exclusivo para associados (6, 7 e 8 lugares).
-    // Os links antigos eram de R$ 380; com o novo valor (R$ 450), a secretaria envia o link do cartão.
-    green:  { associado: [], nao_associado: [] },
+    // Valores conferidos em 16/12: R$ 450 (mesa), R$ 520 (+1 cadeira) e R$ 590 (+2 cadeiras).
+    green:  { associado:     ["https://payment-link-v3.stone.com.br/pl_9K4BMo8AgeL2dbMHrOC31nyQNPw73WYZ", "https://payment-link-v3.stone.com.br/pl_gQPv7Omw5oqJDXqeCAImkpeBN34daYlA", "https://payment-link-v3.stone.com.br/pl_mzwPdQp9GMlnwY9f81tyqgxYrqDb0RVJ"],
+              nao_associado: [] },
   };
   var $ = function (id) { return document.getElementById(id); };
   var brl = function (v) { return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
