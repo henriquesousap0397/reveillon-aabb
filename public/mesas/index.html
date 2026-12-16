@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesas do Réveillon AABB</title>
-<meta name="description" content="Escolha sua mesa no Réveillon AABB 50 anos: 70 mesas em quatro setores, no salão e no Setor Green às margens do Rio Balsas, com 6 lugares e até 2 cadeiras adicionais.">
+<meta name="description" content="Compre sua mesa no Setor Green do Réveillon AABB 50 anos, às margens do Rio Balsas: R$ 450 por mesa, exclusivo para associados, com 6 lugares e até 2 cadeiras adicionais. Mesas do salão esgotadas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reveillon.aabbbalsas.workers.dev/mesas/">
 <meta property="og:title" content="Escolha seu lugar no Réveillon da Nossa História">
-<meta property="og:description" content="Mesas a partir de R$ 380 para associados. 40 mesas no salão principal e 30 no Setor Green, às margens do Rio Balsas.">
+<meta property="og:description" content="Mesas do Setor Green à venda por R$ 450, exclusivas para associados, às margens do Rio Balsas. Mesas do salão esgotadas.">
 <meta property="og:image" content="https://reveillon.aabbbalsas.workers.dev/mesas/salao.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
@@ -117,6 +117,7 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .sector dt { color: var(--muted); }
 .sector dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .sector small { color: var(--muted); font-size: .82rem; }
+.sector .esgotado { margin: 4px 0 0; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .9rem; color: #9a3b2e; }
 @media (max-width: 1000px) { .sectors { grid-template-columns: 1fr 1fr; } .sector:nth-child(3) { border-left: 0; } .sector:nth-child(n+3) { border-top: 1px solid var(--line); } }
 @media (max-width: 600px) { .sectors { grid-template-columns: 1fr; } .sector + .sector { border-left: 0; border-top: 1px solid var(--line); } }
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin-top: 28px; font-size: .9rem; color: var(--muted); }
@@ -305,15 +306,15 @@ footer small { font-size: .78rem; color: var(--night-muted); }
   <section class="hero" aria-labelledby="t-hero">
     <div class="wrap">
       <div class="hero-text">
-        <p class="eyebrow">Mesas reservadas · salão e Setor Green</p>
+        <p class="eyebrow">Venda de mesas · Setor Green</p>
         <h1 id="t-hero">Escolha seu lugar no <em class="metal">Réveillon da Nossa História</em></h1>
-        <p class="lead">Celebre a chegada de 2027 e os 50 anos da AABB Balsas com decoração sofisticada, iluminação especial e uma mesa só da sua família e dos seus amigos: no salão principal, nos setores Gold, Marrom e Royal, ou ao ar livre, no Setor Green, às margens do Rio Balsas.</p>
+        <p class="lead">Celebre a chegada de 2027 e os 50 anos da AABB Balsas com decoração sofisticada, iluminação especial e uma mesa só da sua família e dos seus amigos, ao ar livre, no Setor Green, às margens do Rio Balsas. As mesas do salão principal (Gold, Marrom e Royal) estão esgotadas.</p>
         <div class="from">
-          <div><b class="metal" id="h-assoc">R$ 380</b><span>a partir · associado</span></div>
-          <div><b class="metal" id="h-nao">R$ 550</b><span>a partir · não associado</span></div>
+          <div><b class="metal" id="h-assoc">R$ 450</b><span>por mesa · Setor Green</span></div>
+          <div><b class="metal">Esgotado</b><span>salão · Gold, Marrom e Royal</span></div>
         </div>
-        <p class="save" id="h-save">Associados economizam até R$ 300 por mesa.</p>
-        <div><a class="btn solid" href="#mapa">Escolher minha mesa</a></div>
+        <p class="save">Setor Green exclusivo para associados da AABB.</p>
+        <div><a class="btn solid" href="#mapa">Comprar minha mesa</a></div>
       </div>
       <figure>
         <img src="salao.jpg" width="1400" height="991" alt="Ilustração do salão principal visto do alto: palco com luzes ao fundo e 40 mesas redondas em três setores, Gold perto do palco, Marrom no meio e Royal atrás.">
@@ -325,7 +326,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
   <section style="padding-top:0" aria-labelledby="t-set">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Setores e valores</p>
+        <p class="eyebrow">Setores</p>
         <h2 id="t-set">Quatro setores, <em>70 mesas</em></h2>
         <div class="rule"><span>✦</span></div>
       </div>
@@ -357,11 +358,11 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           <li>Até duas cadeiras adicionais por mesa, R$ 50 cada, conforme disponibilidade</li>
         </ul>
         <div class="prices">
-          <div><b id="g-assoc">R$ 380</b><span>Por mesa · associado</span></div>
+          <div><b id="g-assoc">R$ 450</b><span>Por mesa · associado</span></div>
           <div><b>6 a 8</b><span>Lugares por mesa</span></div>
         </div>
         <p class="lead" style="font-size:.95rem">Pagamento por Pix ou cartão de crédito em até 3x.</p>
-        <a class="btn solid" href="#mapa">Escolher minha mesa no Green</a>
+        <a class="btn solid" href="#mapa">Comprar minha mesa no Green</a>
       </div>
     </div>
   </section>
@@ -371,7 +372,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <div class="head">
         <p class="eyebrow">Mapa interativo</p>
         <h2 id="t-mapa">Toque na <em class="metal">sua mesa</em></h2>
-        <p class="lead">O palco fica no alto e o Setor Green, na área externa, às margens do rio. Toque numa mesa disponível para reservar.</p>
+        <p class="lead">O palco fica no alto e o Setor Green, na área externa, às margens do rio. Toque numa mesa disponível para comprar.</p>
       </div>
       <div class="mapbox">
         <p class="closed" id="closed" hidden>As vendas de mesas estão encerradas no momento.</p>
@@ -379,7 +380,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <div id="zones"><p class="counts">Carregando o mapa…</p></div>
         <div class="legend">
           <span><i class="l-ok"></i>Disponível</span>
-          <span><i class="l-sold"></i>Reservada</span>
+          <span><i class="l-sold"></i>Vendida</span>
         </div>
         <p class="counts" id="counts" aria-live="polite"></p>
       </div>
@@ -389,8 +390,8 @@ footer small { font-size: .78rem; color: var(--night-muted); }
   <section id="reserva" aria-labelledby="t-res">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Reserva</p>
-        <h2 id="t-res">Faça sua <em>reserva</em></h2>
+        <p class="eyebrow">Compra</p>
+        <h2 id="t-res">Compre sua <em>mesa</em></h2>
         <div class="rule"><span>✦</span></div>
       </div>
 
@@ -400,7 +401,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
             <legend><b>1</b>Você é associado da AABB?</legend>
             <div class="opts">
               <label class="opt"><input type="radio" name="tipo" value="associado" id="tipo-a"><span><b>Sou associado</b><small>Preço especial · a secretaria confere pelo nome e CPF</small></span></label>
-              <label class="opt"><input type="radio" name="tipo" value="nao_associado" id="tipo-n"><span><b>Não sou associado</b><small>Preço para convidados</small></span></label>
+              <label class="opt"><input type="radio" name="tipo" value="nao_associado" id="tipo-n"><span><b>Não sou associado</b><small>Salão esgotado · o Setor Green é exclusivo para associados</small></span></label>
             </div>
             <label class="f" id="mat-wrap" hidden for="cpf">CPF do associado <small>A secretaria confere seu nome e CPF no cadastro de associados.</small><input type="text" id="cpf" name="cpf" maxlength="14" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"></label>
           </fieldset>
@@ -439,13 +440,13 @@ footer small { font-size: .78rem; color: var(--night-muted); }
             </div>
           </fieldset>
 
-          <label class="consent" for="consent"><input type="checkbox" id="consent"> <span>Autorizo a AABB Balsas a usar meu nome, WhatsApp, e-mail e, se associado, meu CPF só para gerenciar esta reserva e conferir minha associação . Os dados não são compartilhados e são apagados após o evento.</span></label>
+          <label class="consent" for="consent"><input type="checkbox" id="consent"> <span>Autorizo a AABB Balsas a usar meu nome, WhatsApp, e-mail e, se associado, meu CPF só para gerenciar esta compra e conferir minha associação. Os dados não são compartilhados e são apagados após o evento.</span></label>
           <p class="msg-err" id="err" role="alert"></p>
         </form>
 
         <aside class="sum" aria-labelledby="t-sum">
           <p class="eyebrow">Resumo</p>
-          <h3 id="t-sum">Sua reserva</h3>
+          <h3 id="t-sum">Sua compra</h3>
           <dl>
             <dt>Mesa</dt><dd id="s-mesa">—</dd>
             <dt>Setor</dt><dd id="s-setor">—</dd>
@@ -456,13 +457,13 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           </dl>
           <div class="total"><span>Total</span><b id="s-total">R$ 0</b></div>
           <p class="eco" id="s-eco" hidden></p>
-          <button class="btn solid" type="submit" form="form" id="enviar">Finalizar reserva</button>
-          <p class="fine">A mesa fica separada por <span id="s-prazo">24</span> horas aguardando o pagamento. A reserva é confirmada depois que a administração valida o pagamento.</p>
+          <button class="btn solid" type="submit" form="form" id="enviar">Finalizar compra</button>
+          <p class="fine">Após finalizar, você tem <span id="s-prazo">24</span> horas para pagar. A compra é confirmada depois que a administração valida o pagamento.</p>
         </aside>
       </div>
 
       <div class="done" id="done" role="status" tabindex="-1">
-        <p class="eyebrow">Reserva recebida</p>
+        <p class="eyebrow">Pedido recebido</p>
         <h3 style="font-size:2.2rem">Mesa <span id="d-mesa"></span> separada para você</h3>
         <p class="code" id="d-code"></p>
         <dl id="d-dl"></dl>
@@ -474,7 +475,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <div class="pix" id="d-pix"><code>aabbdiretoria@gmail.com</code><button type="button" class="btn" id="copy-pix">Copiar chave Pix</button><span class="copied" id="ok-pix" hidden>Copiada!</span></div>
         <div class="acts">
           <a class="btn solid" id="d-whats" href="#" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>
-          <button type="button" class="btn" id="d-nova">Reservar outra mesa</button>
+          <button type="button" class="btn" id="d-nova">Comprar outra mesa</button>
         </div>
       </div>
     </div>
@@ -488,8 +489,9 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <div class="rule"><span>✦</span></div>
       </div>
       <div class="terms">
-        <div><b>Pagamento</b><span>Pix, cartão de crédito em até 3x ou outras condições com a secretaria. A reserva só é confirmada depois que o pagamento é validado.</span></div>
-        <div><b>Cadeiras adicionais</b><span>Até 2 por mesa, R$ 50 cada, para associados e não associados. Estoque limitado por setor: Gold 30, Marrom 30, Royal 10.</span></div>
+        <div><b>Pagamento</b><span>Pix, cartão de crédito em até 3x ou outras condições com a secretaria. A compra só é confirmada depois que o pagamento é validado.</span></div>
+        <div><b>Cadeiras adicionais</b><span>Até 2 por mesa, R$ 50 cada, conforme disponibilidade.</span></div>
+        <div><b>Salão principal</b><span>As mesas dos setores Gold, Marrom e Royal estão esgotadas.</span></div>
         <div><b>Pulseira</b><span>Quem tem mesa recebe a pulseira clara, de acesso à área de shows.</span></div>
       </div>
     </div>
@@ -501,14 +503,14 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <p class="eyebrow">Orientações</p>
         <h2 id="t-ori">Sua mesa, <em>sua ceia</em></h2>
         <div class="rule"><span>✦</span></div>
-        <p class="lead">Para mais conforto e liberdade, quem reserva mesa pode levar alimentos para consumo próprio e dos convidados.</p>
+        <p class="lead">Para mais conforto e liberdade, quem compra mesa pode levar alimentos para consumo próprio e dos convidados.</p>
       </div>
       <div class="rules">
         <div class="rcard yes">
           <h3>Pode</h3>
           <ul>
             <li>Levar petiscos, lanches, frios e outros alimentos para consumo na própria mesa.</li>
-            <li>Usar a mesa durante todo o evento: ela é numerada e fica reservada para você.</li>
+            <li>Usar a mesa durante todo o evento: ela é numerada e é só sua durante toda a festa.</li>
             <li>Contar com 6 cadeiras e adquirir até 2 adicionais, conforme disponibilidade.</li>
             <li>Levar <b>1 garrafa de espumante por mesa</b>, para o brinde da virada.</li>
           </ul>
@@ -555,8 +557,8 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     royal:  { associado:     ["https://payment-link-v3.stone.com.br/pl_K1Y5ZOb3B0Nq78ac8fJ3P7dk6QMLgj9z", "https://payment-link-v3.stone.com.br/pl_YqK47oBAvjbZa9QswIoaJQ2VNXwEO1Wx", "https://payment-link-v3.stone.com.br/pl_xV74WQqd6GwbOphXJFdd0RmekNyAP8Lj"],
               nao_associado: ["https://payment-link-v3.stone.com.br/pl_PnzAEylLoZOQ3AnC6qfxMrNpxbW18kvX", "https://payment-link-v3.stone.com.br/pl_3A51V2dlZ4qPz1qH3eTzAK09EaQXbnGY", "https://payment-link-v3.stone.com.br/pl_x4Y3lvOJoq0kvyQImHNeManWbNrj5691"] },
     // Setor Green: exclusivo para associados (6, 7 e 8 lugares).
-    green:  { associado:     ["https://payment-link-v3.stone.com.br/pl_W38jBmEZkgNrVKLhdIBjJRVLOxe7KDoQ", "https://payment-link-v3.stone.com.br/pl_2ZmaJGb943VrvKVcAbc00EwnQRW8z0O5", "https://payment-link-v3.stone.com.br/pl_3ng95XxVrAD8VXlhxCmozky2R4vBjMeP"],
-              nao_associado: [] },
+    // Os links antigos eram de R$ 380; com o novo valor (R$ 450), a secretaria envia o link do cartão.
+    green:  { associado: [], nao_associado: [] },
   };
   var $ = function (id) { return document.getElementById(id); };
   var brl = function (v) { return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
@@ -588,25 +590,22 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       var s = D.setores[k];
       var livres = D.mesas.filter(function (m) { return m.setor === k && m.status === "disponivel"; }).length;
       var d = document.createElement("div"); d.className = "sector";
-      d.innerHTML = '<span class="sw"></span><h3></h3><p class="where"></p><dl><dt>Associado</dt><dd data-a></dd><dt>Não associado</dt><dd data-n></dd><dt>Mesas</dt><dd data-m></dd><dt>Livres agora</dt><dd data-l></dd></dl><small></small>';
+      var esgotado = livres === 0;
+      d.innerHTML = esgotado
+        ? '<span class="sw"></span><h3></h3><p class="where"></p><dl><dt>Mesas</dt><dd data-m></dd></dl><p class="esgotado">Esgotado</p><small></small>'
+        : '<span class="sw"></span><h3></h3><p class="where"></p><dl><dt>Valor</dt><dd data-a></dd><dt>Mesas</dt><dd data-m></dd><dt>Livres agora</dt><dd data-l></dd></dl><small></small>';
       d.querySelector(".sw").style.background = COR[k];
       d.querySelector("h3").textContent = s.nome;
       d.querySelector(".where").textContent = s.local.charAt(0).toUpperCase() + s.local.slice(1);
-      d.querySelector("[data-a]").textContent = brl(s.precos.associado);
-      d.querySelector("[data-n]").textContent = s.so_associados ? "Exclusivo associados" : brl(s.precos.nao_associado);
+      if (!esgotado) d.querySelector("[data-a]").textContent = brl(s.precos.associado) + (s.so_associados ? " · associado" : "");
       var extra = D.mesas.filter(function (m) { return m.setor === k && m.n > s.mesas[1]; }).map(function (m) { return m.rotulo; });
       d.querySelector("[data-m]").textContent = String(s.mesas[0]).padStart(2, "0") + " a " + s.mesas[1] + (extra.length ? " + " + extra.join(", ") : "");
-      d.querySelector("[data-l]").textContent = livres;
+      if (!esgotado) d.querySelector("[data-l]").textContent = livres;
       d.querySelector("small").textContent = s.cadeira + " · 6 lugares";
       el.appendChild(d);
     });
-    var pa = Math.min.apply(null, ORDEM.map(function (k) { return D.setores[k].precos.associado; }));
-    var ABERTOS = ORDEM.filter(function (k) { return !D.setores[k].so_associados; });
-    var pn = Math.min.apply(null, ABERTOS.map(function (k) { return D.setores[k].precos.nao_associado; }));
-    var eco = Math.max.apply(null, ABERTOS.map(function (k) { return D.setores[k].precos.nao_associado - D.setores[k].precos.associado; }));
-    $("h-assoc").textContent = brl(pa); $("h-nao").textContent = brl(pn);
+    $("h-assoc").textContent = brl(D.setores.green.precos.associado);
     $("g-assoc").textContent = brl(D.setores.green.precos.associado);
-    $("h-save").textContent = "Associados economizam até " + brl(eco) + " por mesa.";
     $("f-cad").textContent = D.preco_cadeira;
     $("s-prazo").textContent = D.prazo_pagamento_horas;
   }
@@ -633,7 +632,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           var b = document.createElement("button"); b.type = "button";
           b.className = "tb " + k + " " + m.status + (mesa === m.n ? " sel" : "");
           b.textContent = m.rotulo || String(m.n).padStart(2, "0");
-          var st = { disponivel: "disponível", aguardando: "reservada", vendida: "reservada", indisponivel: "indisponível" }[m.status];
+          var st = { disponivel: "disponível", aguardando: "vendida", vendida: "vendida", indisponivel: "indisponível" }[m.status];
           b.setAttribute("aria-label", "Mesa " + m.n + ", setor " + s.nome + ", " + st);
           b.disabled = m.status !== "disponivel" || !D.vendas_abertas || bloqTipo;
           if (bloqTipo && m.status === "disponivel") { b.classList.add("socio"); b.title = "Exclusivo para associados"; }
@@ -647,7 +646,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     });
     var c = { disponivel: 0, aguardando: 0, vendida: 0 };
     D.mesas.forEach(function (m) { if (c[m.status] != null) c[m.status]++; });
-    $("counts").textContent = c.disponivel + " disponíveis · " + (c.aguardando + c.vendida) + " reservadas";
+    $("counts").textContent = c.disponivel + " disponíveis · " + (c.aguardando + c.vendida) + " vendidas";
   }
 
   function escolher(n) {
@@ -693,14 +692,14 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     return fetch("/api/mesas", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
       if (j.erro) throw new Error(j.erro);
       D = j;
-      if (mesa && D.mesas[mesa - 1].status !== "disponivel") { mesa = null; $("chosen").innerHTML = '<p class="pick">A mesa que você tinha escolhido acabou de ser reservada. Escolha outra.</p>'; }
+      if (mesa && D.mesas[mesa - 1].status !== "disponivel") { mesa = null; $("chosen").innerHTML = '<p class="pick">A mesa que você tinha escolhido acabou de ser vendida. Escolha outra.</p>'; }
       setores(); mapa(); resumo();
     }).catch(function () { $("zones").innerHTML = '<p class="counts">Não foi possível carregar o mapa agora. Tente de novo em instantes ou fale com a secretaria.</p>'; });
   }
 
   document.querySelectorAll("input[name=tipo]").forEach(function (r) { r.addEventListener("change", function () {
     if (mesa && D && D.setores[D.mesas[mesa - 1].setor].so_associados && tipo() === "nao_associado") {
-      mesa = null; $("chosen").innerHTML = '<p class="pick">O Setor Green é exclusivo para associados. Escolha uma mesa do salão (Gold, Marrom ou Royal).</p>';
+      mesa = null; $("chosen").innerHTML = '<p class="pick">O Setor Green é exclusivo para associados, e as mesas do salão estão esgotadas.</p>';
     }
     if (D) mapa(); resumo();
   }); });
@@ -717,16 +716,16 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       ($("whatsapp").value.replace(/\D/g, "").length < 10) ? "Informe um WhatsApp com DDD." :
       !pag() ? "Escolha a forma de pagamento." : !$("consent").checked ? "Marque a autorização de uso dos dados para continuar." : "";
     if (falta) { err.textContent = falta; return; }
-    var bt = $("enviar"); bt.disabled = true; bt.textContent = "Reservando…";
+    var bt = $("enviar"); bt.disabled = true; bt.textContent = "Enviando…";
     fetch("/api/mesas/reservar", {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ mesa: mesa, tipo: t, extras: extras, nome: $("nome").value, whatsapp: $("whatsapp").value, email: $("email").value,
         cpf: t === "associado" ? $("cpf").value : "", pagamento: pag(), consentimento: true, site: $("site").value })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (x) {
-      bt.disabled = false; bt.textContent = "Finalizar reserva";
-      if (!x.ok) { err.textContent = x.j.erro || "Não foi possível reservar. Tente de novo."; carregar(); return; }
+      bt.disabled = false; bt.textContent = "Finalizar compra";
+      if (!x.ok) { err.textContent = x.j.erro || "Não foi possível concluir a compra. Tente de novo."; carregar(); return; }
       concluir(x.j);
-    }).catch(function () { bt.disabled = false; bt.textContent = "Finalizar reserva"; err.textContent = "Sem conexão. Confira a internet e tente de novo."; });
+    }).catch(function () { bt.disabled = false; bt.textContent = "Finalizar compra"; err.textContent = "Sem conexão. Confira a internet e tente de novo."; });
   });
 
   function concluir(r) {
@@ -739,7 +738,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       var dt = document.createElement("dt"); dt.textContent = p[0]; var dd = document.createElement("dd"); dd.textContent = p[1]; dl.appendChild(dt); dl.appendChild(dd);
     });
     var fim = new Date(r.expira).toLocaleString("pt-BR", { timeZone: "America/Fortaleza", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-    $("d-warn").textContent = "Sua mesa fica separada até " + fim + ". Faça o pagamento e envie o comprovante para a secretaria. A reserva é confirmada depois que a administração valida o pagamento" + (r.tipo === "Associado" ? " e a sua associação (nome e CPF)." : ".");
+    $("d-warn").textContent = "Sua mesa fica separada até " + fim + ". Faça o pagamento e envie o comprovante para a secretaria. A compra é confirmada depois que a administração valida o pagamento" + (r.tipo === "Associado" ? " e a sua associação (nome e CPF)." : ".");
     $("d-pix").hidden = r.pagamento !== "Pix";
     var mm = D.mesas[r.mesa - 1], tk = r.tipo === "Associado" ? "associado" : "nao_associado";
     var link = mm && LINKS[mm.setor] && LINKS[mm.setor][tk] && LINKS[mm.setor][tk][r.extras];
@@ -752,7 +751,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       $("d-cielo-n").textContent = "O link cobra " + brl(r.valor) + ": mesa " + r.setor + " (" + r.tipo.toLowerCase() + ")" +
         (r.extras > 0 ? " + " + r.extras + (r.extras === 1 ? " cadeira adicional" : " cadeiras adicionais") : "") + ". Depois de pagar, envie o comprovante no botão abaixo.";
     }
-    var msg = "Olá! Fiz a reserva " + r.codigo + " no site do Réveillon AABB 50 anos.\nMesa " + rot(r.mesa) + " · Setor " + r.setor + "\nTipo: " + r.tipo +
+    var msg = "Olá! Fiz a compra " + r.codigo + " no site do Réveillon AABB 50 anos.\nMesa " + rot(r.mesa) + " · Setor " + r.setor + "\nTipo: " + r.tipo +
       "\nCadeiras adicionais: " + r.extras + "\nTotal: " + brl(r.valor) + "\nPagamento: " + r.pagamento + "\n" + (r.pagamento === "Pix" ? "Segue o comprovante do Pix." : cartao ? (link ? "Segue o comprovante do cartão." : "Quero pagar no cartão em até 3x. Pode me enviar o link?") : "Quero combinar o pagamento.");
     $("d-whats").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
     d.focus(); d.scrollIntoView();

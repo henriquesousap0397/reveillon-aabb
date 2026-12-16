@@ -41,7 +41,7 @@ const CONFIG_PADRAO = {
     gold:   { associado: 500, nao_associado: 800 },
     marrom: { associado: 460, nao_associado: 700 },
     royal:  { associado: 420, nao_associado: 600 },
-    green:  { associado: 380, nao_associado: 550 },
+    green:  { associado: 450, nao_associado: 450 },
   },
   preco_cadeira: 50,
   estoque_cadeiras: { gold: 30, marrom: 30, royal: 10, green: 60 },
@@ -216,6 +216,8 @@ export class Mesas extends DurableObject {
     e.barracas = e.barracas || [];
     e.barracas_bloq = e.barracas_bloq || [];
     if (e.config.preco_barraca == null) e.config.preco_barraca = 800;
+    // Dez/2026: mesa do Setor Green passa a custar R$ 450 (aplica uma vez sobre o valor salvo).
+    if (!e.green_450) { e.config.precos.green = { associado: 450, nao_associado: 450 }; e.green_450 = true; this.precisaSalvar = true; }
     if (e.config.passes_barraca == null) e.config.passes_barraca = 20;
     if (!e.barracas_semeadas) {
       const t = Date.now();
@@ -416,7 +418,7 @@ export class Mesas extends DurableObject {
     if (d.consentimento !== true) return erro("É preciso concordar com o uso dos dados para a reserva.");
 
     if (e.bloqueadas.includes(mesa)) return erro("Esta mesa não está disponível.", 409);
-    if (this.reservaDaMesa(e, mesa, agora)) return erro("Esta mesa acabou de ser reservada por outra pessoa. Escolha outra.", 409);
+    if (this.reservaDaMesa(e, mesa, agora)) return erro("Esta mesa acabou de ser vendida para outra pessoa. Escolha outra.", 409);
     const restantes = e.config.estoque_cadeiras[setor] - this.cadeirasUsadas(e, setor, agora);
     if (extras > restantes) return erro(restantes > 0 ? `Restam apenas ${restantes} cadeira(s) adicional(is) neste setor.` : "As cadeiras adicionais deste setor esgotaram.", 409);
 

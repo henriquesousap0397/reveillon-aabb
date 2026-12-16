@@ -49,7 +49,7 @@ Visitas medidas pelo **Cloudflare Web Analytics** (gratuito, sem cookies e sem d
 
 ## Ingressos
 
-- Lote antecipado até 15/12: associado R$ 50, não associado R$ 70.
+- Ingresso individual (desde 16/12): associado R$ 70, não associado R$ 100.
 - Os botões "Comprar ingresso" abrem o WhatsApp da secretaria com uma mensagem pronta. Para ligar, preencha `WHATSAPP` no script de `public/index.html` (DDI+DDD+número, só dígitos). Enquanto estiver vazio, os botões levam ao Instagram @aabb.balsas.
 
 ## Mesas
@@ -80,8 +80,8 @@ Visitas medidas pelo **Cloudflare Web Analytics** (gratuito, sem cookies e sem d
 
 ## Setor Green (área externa)
 
-- Mesas 41 a 70, sob tendas às margens do Rio Balsas. Associado R$ 380, cadeira extra R$ 50 (máx. 2 por mesa, estoque 60).
+- Mesas 41 a 70, sob tendas às margens do Rio Balsas. Associado R$ 450 (desde 16/12), cadeira extra R$ 50 (máx. 2 por mesa, estoque 60).
 - Entra no mesmo mapa, painel, relatório e planilha das mesas do salão.
 - **Exclusivo para associados**: o sistema recusa reserva, venda no painel e troca de tipo para não associado nas mesas do Green.
-- Cartão: 3 links da Stone (Mesa Green 6, 7 e 8 lugares: R$ 380, 430 e 480) em `LINKS.green.associado`.
+- Cartão: os links antigos da Stone eram de R$ 380 e foram retirados; com R$ 450 a secretaria envia o link. Para voltar a ter link automático, crie links de R$ 450, 500 e 550 e coloque em `LINKS.green.associado`.
 
