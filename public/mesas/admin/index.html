@@ -72,6 +72,7 @@ input, select { font: 400 .95rem var(--font-body); padding: 9px 11px; border: 1p
 .m.aguardando { background: var(--wait-bg); border: 2px dashed var(--wait); color: var(--wait); }
 .m.vendida { background: var(--ok); color: #fff; }
 .m.indisponivel { background: var(--off-bg); color: var(--off); border-color: var(--off); }
+.m.expirada { background: var(--off-bg); color: var(--off); border: 2px dashed var(--off); text-decoration: line-through; }
 .m.hl { box-shadow: 0 0 0 3px var(--ink); }
 .leg { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .76rem; color: var(--muted); }
 .leg i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
@@ -198,7 +199,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       <h2>Mapa</h2>
       <p class="sub">Toque numa mesa livre para vender. Toque numa mesa ocupada para ver a reserva.<span class="adm-only"> Na venda, o administrador também pode bloquear a mesa.</span></p>
       <div class="mini" id="mini"></div>
-      <div class="leg"><span><i style="background:var(--s-gold)"></i>Livre</span><span><i style="background:var(--wait-bg);border:2px dashed var(--wait)"></i>Aguardando</span><span><i style="background:var(--ok)"></i>Vendida</span><span><i style="background:var(--off-bg);border:2px solid var(--off)"></i>Bloqueada</span></div>
+      <div class="leg"><span><i style="background:var(--s-gold)"></i>Livre</span><span><i style="background:var(--wait-bg);border:2px dashed var(--wait)"></i>Aguardando</span><span><i style="background:var(--ok)"></i>Vendida</span><span><i style="background:var(--off-bg);border:2px solid var(--off)"></i>Bloqueada</span><span><i style="background:var(--off-bg);border:2px dashed var(--off)"></i>Expirada (fora de venda)</span></div>
     </section>
 
     <section class="card">
@@ -416,14 +417,14 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     var el = $("mini"); el.innerHTML = '<div class="stage">Palco</div>';
     var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green · área externa" };
     Object.keys(nomes).forEach(function (k) {
-      var ms = D.mesas.filter(function (m) { return m.setor === k && m.status !== "removida"; }), row = null;
+      var ms = D.mesas.filter(function (m) { return m.setor === k; }), row = null;
       if (!ms.length) return;
       var zg = document.createElement("div"); zg.className = "zg"; el.appendChild(zg);
       var zl = document.createElement("p"); zl.className = "zl"; zl.textContent = nomes[k]; zg.appendChild(zl);
       ms.forEach(function (m, i) {
         if (i % 5 === 0) { row = document.createElement("div"); row.className = "r"; zg.appendChild(row); }
         var b = document.createElement("button"); b.type = "button"; b.className = "m " + m.setor + " " + m.status + (hl === m.n ? " hl" : "");
-        b.textContent = m.rotulo || m.n; b.title = "Mesa " + (m.rotulo || m.n) + " · " + m.status;
+        b.textContent = m.rotulo || m.n; b.title = "Mesa " + (m.rotulo || m.n) + " · " + (m.status === "expirada" ? "expirada · fora de venda" : m.status);
         b.addEventListener("click", function () { clicar(m); });
         row.appendChild(b);
       });
@@ -433,6 +434,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
   function clicar(m) {
     hl = m.n;
     if (m.status === "disponivel") { mini(); novaVenda(m.n); return; }
+    if (m.status === "expirada") { mini(); toast("Mesa " + m.rotulo + ": expirada. Fora de venda, não será mais disponibilizada."); return; }
     if (D.eu.papel !== "admin" && m.status === "indisponivel") { mini(); return; }
     if (m.status === "indisponivel") {
       if (confirm("Desbloquear a mesa " + m.rotulo + "?")) acao({ acao: "desbloquear", mesa: m.n }, "Mesa " + m.rotulo + " liberada.");

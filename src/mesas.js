@@ -33,8 +33,8 @@ const EXTRAS = {
 const CORTESIAS = {
   64: { nome: "Henrique de Sousa Paulo", seed: "mesa64_cortesia" },
 };
-// Mesas retiradas do evento: ficam com status "removida" (não aparecem no mapa nem no painel) e não podem ser vendidas.
-const REMOVIDAS = new Set([24]); // 17/12: mesa 24 (Setor Marrom) não será mais disponibilizada
+// Mesas retiradas da venda: no site aparecem como vendidas; no painel, como "expirada". Não podem ser vendidas.
+const REMOVIDAS = new Set([24]); // 17/12: mesa 24 (Setor Marrom) teve o prazo expirado e não volta à venda
 const MESAS_IDS = [...Array.from({ length: TOTAL_MESAS }, (_, i) => i + 1), ...Object.keys(EXTRAS).map(Number)];
 export function rotuloMesa(n) { return EXTRAS[n] ? EXTRAS[n].rotulo : String(n).padStart(2, "0"); }
 
@@ -285,7 +285,7 @@ export class Mesas extends DurableObject {
       const setor = setorDaMesa(n);
       mesas.push({
         n, rotulo: rotuloMesa(n), setor, fileira: fileira(n), fileira_setor: fileiraNoSetor(n),
-        status: REMOVIDAS.has(n) ? "removida" : e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
+        status: REMOVIDAS.has(n) ? (interno ? "expirada" : "vendida") : e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
       });
     }
     const setores = {};
