@@ -615,7 +615,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     var z = $("zones"); z.textContent = "";
     $("closed").hidden = D.vendas_abertas;
     ORDEM.forEach(function (k) {
-      var s = D.setores[k], ms = D.mesas.filter(function (m) { return m.setor === k; });
+      var s = D.setores[k], ms = D.mesas.filter(function (m) { return m.setor === k && m.status !== "removida"; });
       if (k === "green") { var o = document.createElement("p"); o.className = "out"; o.textContent = "Área externa"; z.appendChild(o); }
       var zone = document.createElement("div"); zone.className = "zone " + k;
       zone.innerHTML = '<h3>Setor ' + s.nome + ' <span></span></h3>';

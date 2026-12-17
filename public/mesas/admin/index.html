@@ -416,7 +416,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     var el = $("mini"); el.innerHTML = '<div class="stage">Palco</div>';
     var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green · área externa" };
     Object.keys(nomes).forEach(function (k) {
-      var ms = D.mesas.filter(function (m) { return m.setor === k; }), row = null;
+      var ms = D.mesas.filter(function (m) { return m.setor === k && m.status !== "removida"; }), row = null;
       if (!ms.length) return;
       var zg = document.createElement("div"); zg.className = "zg"; el.appendChild(zg);
       var zl = document.createElement("p"); zl.className = "zl"; zl.textContent = nomes[k]; zg.appendChild(zl);

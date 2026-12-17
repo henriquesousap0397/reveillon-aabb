@@ -33,6 +33,8 @@ const EXTRAS = {
 const CORTESIAS = {
   64: { nome: "Henrique de Sousa Paulo", seed: "mesa64_cortesia" },
 };
+// Mesas retiradas do evento: ficam com status "removida" (não aparecem no mapa nem no painel) e não podem ser vendidas.
+const REMOVIDAS = new Set([24]); // 17/12: mesa 24 (Setor Marrom) não será mais disponibilizada
 const MESAS_IDS = [...Array.from({ length: TOTAL_MESAS }, (_, i) => i + 1), ...Object.keys(EXTRAS).map(Number)];
 export function rotuloMesa(n) { return EXTRAS[n] ? EXTRAS[n].rotulo : String(n).padStart(2, "0"); }
 
@@ -283,7 +285,7 @@ export class Mesas extends DurableObject {
       const setor = setorDaMesa(n);
       mesas.push({
         n, rotulo: rotuloMesa(n), setor, fileira: fileira(n), fileira_setor: fileiraNoSetor(n),
-        status: e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
+        status: REMOVIDAS.has(n) ? "removida" : e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
       });
     }
     const setores = {};
@@ -401,7 +403,7 @@ export class Mesas extends DurableObject {
 
     const mesa = Number(d.mesa);
     const setor = setorDaMesa(mesa);
-    if (!Number.isInteger(mesa) || !setor) return erro("Mesa inválida.");
+    if (!Number.isInteger(mesa) || !setor || REMOVIDAS.has(mesa)) return erro("Mesa inválida.");
     const tipo = d.tipo === "associado" ? "associado" : d.tipo === "nao_associado" ? "nao_associado" : null;
     if (!tipo) return erro("Informe se você é associado ou não associado.");
     if (SETORES[setor].so_associados && tipo !== "associado") return erro("O Setor " + SETORES[setor].nome + " é exclusivo para associados. Escolha uma mesa do salão.");
@@ -456,7 +458,7 @@ export class Mesas extends DurableObject {
     for (const k of Object.keys(SETORES)) rel.setores[k] = { nome: SETORES[k].nome, vendidas: 0, aguardando: 0, cortesias: 0, livres: 0, confirmado: 0, a_receber: 0, cadeiras_usadas: 0, cadeiras_total: e.config.estoque_cadeiras[k] };
     for (const n of MESAS_IDS) {
       const s = setorDaMesa(n), r = this.reservaDaMesa(e, n, agora), rs = rel.setores[s];
-      if (e.bloqueadas.includes(n)) continue;
+      if (e.bloqueadas.includes(n) || REMOVIDAS.has(n)) continue;
       if (!r) { rs.livres++; rel.livres++; continue; }
       rs.cadeiras_usadas += r.extras;
       rel.pessoas += e.config.lugares_por_mesa + r.extras;
@@ -585,7 +587,7 @@ export class Mesas extends DurableObject {
   // Venda feita por operador/administrador no painel (balcão, telefone, WhatsApp).
   async vender(e, d, agora, eu, reg) {
     const mesa = Number(d.mesa), setor = setorDaMesa(mesa);
-    if (!Number.isInteger(mesa) || !setor) return erro("Escolha uma mesa válida.");
+    if (!Number.isInteger(mesa) || !setor || REMOVIDAS.has(mesa)) return erro("Escolha uma mesa válida.");
     const tipo = d.tipo === "associado" ? "associado" : d.tipo === "nao_associado" ? "nao_associado" : null;
     if (!tipo) return erro("Informe se o cliente é associado ou não.");
     if (SETORES[setor].so_associados && tipo !== "associado") return erro("O Setor " + SETORES[setor].nome + " é exclusivo para associados.");
