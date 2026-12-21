@@ -353,7 +353,6 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <div class="actions">
         <a class="btn solid" href="#ingressos">Comprar ingresso</a>
         <a class="btn" href="mesas/">Comprar mesa</a>
-        <a class="btn" href="barracas/">Reservar barraca</a>
       </div>
     </div>
   </section>
@@ -514,14 +513,14 @@ footer small { font-size: .78rem; color: var(--night-muted); }
   <section id="barracas" aria-labelledby="t-barr">
     <div class="wrap tents">
       <div class="txt">
-        <p class="eyebrow">Reserva de barracas</p>
+        <p class="eyebrow">Barracas · vendas encerradas</p>
         <h2 id="t-barr">Uma festa <em>dentro da festa</em></h2>
-        <p class="lead">Sua família, sua ceia, seu churrasco e sua decoração, com acesso a toda a programação do Réveillon.</p>
+        <p class="lead">As vendas de barracas estão <b>encerradas</b>: todas já foram vendidas. Quem tem barraca encontra as regras e o que está incluído na página das barracas.</p>
         <div class="price">
-          <div><b class="metal">R$ 800</b><span>por barraca</span></div>
-          <div><b class="metal">20</b><span>passes incluídos</span></div>
+          <div><b class="metal">Esgotadas</b><span>vendas encerradas</span></div>
+          <div><b class="metal">20</b><span>passes por barraca</span></div>
         </div>
-        <div><a class="btn solid" href="barracas/">Escolher minha barraca</a></div>
+        <div><a class="btn" href="barracas/">Ver regras das barracas</a></div>
       </div>
       <div class="gal">
         <img src="barracas/fotos/aabb-04.jpg" width="600" height="750" loading="lazy" alt="Barraca 04, de frente para o Rio Balsas.">
@@ -589,7 +588,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           </div>
         </div>
       </div>
-      <p class="pass-foot" id="pass-foot">A compra é feita com a secretaria da AABB. Quer um espaço só da sua turma? Veja as <a href="barracas/">barracas com 20 passes</a>.</p>
+      <p class="pass-foot" id="pass-foot">A compra é feita com a secretaria da AABB.</p>
     </div>
   </section>
 
@@ -637,7 +636,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <details><summary>Vai ter comida para comprar?</summary><p>Vai. A Palhoça Degust atende na praça de alimentação e também na área dos shows. A praça tem mesas e cadeiras de uso livre, por ordem de chegada, sem reserva e sem custo pelo uso.</p></details>
         <details><summary>Posso levar comida para a mesa?</summary><p>Pode. Quem compra mesa pode levar petiscos, lanches, frios e outros alimentos para consumo na própria mesa, de preferência já preparados e porcionados. Cada mesa pode levar 1 garrafa de espumante para o brinde; as demais bebidas são compradas só no clube. Facas e objetos cortantes ou pontiagudos também não são permitidos.</p></details>
         <details><summary>Como compro uma mesa?</summary><p>As mesas do salão principal estão esgotadas. As do Setor Green, exclusivas para associados, custam R$ 450: escolha a mesa no <a href="mesas/">mapa de mesas</a>, informe as cadeiras adicionais e seus dados e faça o pagamento. A compra é confirmada depois que a administração valida o comprovante.</p></details>
-        <details><summary>Como reservo uma barraca?</summary><p>Escolha na página de barracas. Cada uma custa R$ 800, inclui 20 passes e é paga por Pix ou cartão em até 3x. A reserva vale depois que a administração valida o comprovante.</p></details>
+        <details><summary>Ainda tem barraca?</summary><p>Não. As vendas de barracas estão encerradas: todas já foram vendidas. Quem tem barraca encontra as regras na <a href="barracas/">página das barracas</a>.</p></details>
         <details><summary>Criança paga?</summary><p>Não. Crianças e adolescentes de até 14 anos, inclusive, têm acesso gratuito, desde que acompanhados dos pais ou responsáveis.</p></details>
         <details><summary>Tem programação para crianças?</summary><p>Tem! Às 20h, na quadra de esportes, teatro infantil com música, brincadeiras e personagens vivos.</p></details>
         <details><summary>A bebida está inclusa?</summary><p>Não. As bebidas são vendidas no bar do clube durante a festa.</p></details>
@@ -683,7 +682,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       a.textContent = "Comprar pelo WhatsApp";
     });
   } else {
-    document.getElementById("pass-foot").innerHTML = 'Por enquanto, a compra é combinada pela secretaria da AABB pelo Instagram <a href="https://www.instagram.com/aabb.balsas" target="_blank" rel="noopener">@aabb.balsas</a>. Quer um espaço só da sua turma? Veja as <a href="barracas/">barracas com 20 passes</a>.';
+    document.getElementById("pass-foot").innerHTML = 'Por enquanto, a compra é combinada pela secretaria da AABB pelo Instagram <a href="https://www.instagram.com/aabb.balsas" target="_blank" rel="noopener">@aabb.balsas</a>.';
   }
 
   // Contagem regressiva até 00:00 de 01/01/2027 (Balsas, UTC-3), com virada suave dos números

@@ -33,6 +33,8 @@ const EXTRAS = {
 const CORTESIAS = {
   64: { nome: "Henrique de Sousa Paulo", seed: "mesa64_cortesia" },
 };
+// 21/12: vendas de barracas encerradas no site (o painel continua podendo registrar).
+const BARRACAS_ENCERRADAS = true;
 // Mesas retiradas da venda: no site aparecem como vendidas; no painel, como "expirada". Não podem ser vendidas.
 const REMOVIDAS = new Set([24]); // 17/12: mesa 24 (Setor Marrom) teve o prazo expirado e não volta à venda
 const MESAS_IDS = [...Array.from({ length: TOTAL_MESAS }, (_, i) => i + 1), ...Object.keys(EXTRAS).map(Number)];
@@ -816,6 +818,7 @@ export class Mesas extends DurableObject {
     let d; try { d = JSON.parse(req.corpo || "{}"); } catch { return erro("Pedido inválido."); }
     if (d.site) return erro("Pedido inválido.");
     if (!e.config.vendas_abertas) return erro("As reservas estão encerradas no momento.");
+    if (BARRACAS_ENCERRADAS) return erro("As vendas de barracas estão encerradas.");
     if (this.limite(this.tentativasReserva, req.ip, 5, 3600000, agora)) return erro("Muitas reservas seguidas deste aparelho. Fale com a secretaria.", 429);
     const id = String(d.barraca || "");
     if (!BARRACA[id]) return erro("Barraca inválida.");
