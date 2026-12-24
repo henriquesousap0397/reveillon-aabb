@@ -33,7 +33,7 @@ const EXTRAS = {
 const CORTESIAS = {
   64: { nome: "Henrique de Sousa Paulo", seed: "mesa64_cortesia" },
 };
-// 24/12: compra de mesas pelo site encerrada; a venda continua só pelo painel.
+// 24/12: mesas esgotadas no site (todas aparecem como vendidas); a venda continua só pelo painel.
 const MESAS_SITE_ENCERRADAS = true;
 // 21/12: vendas de barracas encerradas no site (o painel continua podendo registrar).
 const BARRACAS_ENCERRADAS = true;
@@ -289,7 +289,7 @@ export class Mesas extends DurableObject {
       const setor = setorDaMesa(n);
       mesas.push({
         n, rotulo: rotuloMesa(n), setor, fileira: fileira(n), fileira_setor: fileiraNoSetor(n),
-        status: REMOVIDAS.has(n) ? (interno ? "expirada" : "vendida") : e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
+        status: REMOVIDAS.has(n) ? (interno ? "expirada" : "vendida") : (!interno && MESAS_SITE_ENCERRADAS) ? "vendida" : e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
       });
     }
     const setores = {};
@@ -402,7 +402,7 @@ export class Mesas extends DurableObject {
     let d;
     try { d = JSON.parse(req.corpo || "{}"); } catch { return erro("Pedido inválido."); }
     if (d.site) return erro("Pedido inválido."); // campo-armadilha contra robôs
-    if (!e.config.vendas_abertas || MESAS_SITE_ENCERRADAS) return erro("A compra de mesas pelo site está encerrada. Fale com a secretaria da AABB.");
+    if (!e.config.vendas_abertas || MESAS_SITE_ENCERRADAS) return erro("As mesas estão esgotadas. Fale com a secretaria da AABB.");
     if (this.limite(this.tentativasReserva, req.ip, 5, 3600000, agora)) return erro("Muitas reservas seguidas deste aparelho. Fale com a secretaria.", 429);
 
     const mesa = Number(d.mesa);
