@@ -212,6 +212,48 @@ section { padding-block: clamp(72px, 11vw, 128px); }
   .fireworks .cap { position: static; display: block; padding: 8px 20px 0; }
 }
 
+/* Experiências de foto e vídeo 360° */
+.xp { position: relative; overflow: hidden; }
+.xp::before { content: ""; position: absolute; inset: -20% -10% auto; height: 70%; background:
+  radial-gradient(closest-side, rgba(255,0,170,.16), transparent 70%) 12% 30% / 45% 100% no-repeat,
+  radial-gradient(closest-side, rgba(0,200,255,.14), transparent 70%) 55% 10% / 45% 100% no-repeat,
+  radial-gradient(closest-side, rgba(120,255,90,.10), transparent 70%) 92% 40% / 40% 100% no-repeat; pointer-events: none; }
+.xp .wrap { position: relative; }
+.xp .head { text-align: center; display: grid; gap: 14px; justify-items: center; margin-bottom: 44px; }
+.xp .head h2 { color: var(--night-ink); font-size: clamp(2.1rem, 5vw, 3.2rem); }
+.xp .head .lead { max-width: 720px; }
+.xp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.xp-card { background: rgba(255,255,255,.03); border: 1px solid rgba(217,182,97,.35); display: grid; grid-template-rows: auto 1fr; }
+.xp-card .ph { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #05060c; }
+.xp-card .ph img { width: 100%; height: 100%; object-fit: cover; }
+.xp-card .ph::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 -60px 50px -30px rgba(5,6,12,.85); pointer-events: none; }
+.xp-card .ph span { position: absolute; left: 12px; bottom: 10px; z-index: 1; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+.xp-card .rgb { display: grid; place-items: center; background: #05060c; }
+.xp-card .rgb svg { width: 78%; height: auto; }
+.xp-card .bd { padding: 20px 18px 22px; display: grid; gap: 12px; align-content: start; }
+.xp-card h3 { font-size: 1.6rem; color: var(--night-ink); }
+.xp-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.xp-card li { position: relative; padding-left: 18px; font-size: .92rem; color: var(--night-muted); line-height: 1.45; }
+.xp-card li::before { content: "✦"; position: absolute; left: 0; top: 0; font-size: .7rem; color: var(--gold-hi); }
+.xp-foot { margin-top: 40px; text-align: center; font-family: var(--font-display); font-style: italic; font-size: clamp(1.2rem, 2.6vw, 1.5rem); color: var(--night-ink) !important; }
+@media (max-width: 1000px) { .xp-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .xp-grid { grid-template-columns: 1fr; } .xp-card { grid-template-columns: 1fr; } .xp-card .ph { aspect-ratio: 4 / 3; } }
+
+/* Cardápio */
+.menu-box { margin-top: 56px; display: grid; grid-template-columns: 1.3fr .7fr; gap: clamp(24px, 5vw, 56px); align-items: start; }
+.menu-box h3 { font-size: clamp(1.7rem, 3.6vw, 2.2rem); margin-bottom: 8px; }
+.menu-box h4 { margin: 26px 0 6px; font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-lo); }
+.menu-list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
+.menu-list li { break-inside: avoid; display: flex; align-items: baseline; gap: 8px; padding: 7px 0; border-bottom: 1px dotted var(--line); }
+.menu-list li span:first-child { flex: 1; }
+.menu-list li b { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.menu-list small { display: block; color: var(--muted); font-size: .8rem; }
+.menu-art { margin: 0; display: grid; gap: 8px; }
+.menu-art a { display: block; box-shadow: 0 24px 50px -30px rgba(0,0,0,.5); }
+.menu-art figcaption { font-size: .8rem; color: var(--muted); }
+@media (max-width: 800px) { .menu-box { grid-template-columns: 1fr; } .menu-art { max-width: 360px; } }
+@media (max-width: 480px) { .menu-list { columns: 1; } }
+
 /* Barracas */
 .tents { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 72px); align-items: center; }
 .tents .txt { display: grid; gap: 18px; }
@@ -352,7 +394,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <p class="lead">A virada que abre os 50 anos do clube, com shows, teatro infantil e queima de fogos às margens do Rio Balsas.</p>
       <div class="actions">
         <a class="btn solid" href="#ingressos">Comprar ingresso</a>
-        <a class="btn" href="mesas/">Comprar mesa</a>
+        <a class="btn" href="mesas/">Ver mesas</a>
       </div>
     </div>
   </section>
@@ -478,6 +520,76 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     </div>
   </section>
 
+  <!-- Experiências de foto e vídeo 360° (360video.aux). Contratação confirmada em 24/12.
+       Para esconder a seção, acrescente o atributo hidden na tag <section> abaixo. -->
+  <section class="night xp" id="experiencias" aria-labelledby="t-xp">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Experiência fotográfica e vídeo 360°</p>
+        <h2 id="t-xp">Mais experiências, <em class="metal">mais diversão, mais lembranças!</em></h2>
+        <div class="rule"><span>✦</span></div>
+        <p class="lead">O Réveillon AABB 50 Anos contará com experiências interativas de fotografia e vídeos 360°, proporcionando aos convidados momentos especiais e recordações personalizadas de uma noite histórica.</p>
+      </div>
+      <div class="xp-grid">
+        <article class="xp-card">
+          <div class="ph"><img src="assets/foto-cabine-infinity.jpg" width="366" height="524" loading="lazy" alt="Duas pessoas posando dentro de uma cabine fotográfica com faixas de LED azuis e verdes nas paredes."><span>Imagem ilustrativa</span></div>
+          <div class="bd">
+            <h3>Cabine Infinity LED</h3>
+            <ul>
+              <li>Espaço interativo para fotografias.</li>
+              <li>Fotos digitais personalizadas.</li>
+              <li>Identidade visual especial Réveillon AABB 50 Anos.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="xp-card">
+          <div class="ph"><img src="assets/foto-totem-fotografico.jpg" width="316" height="452" loading="lazy" alt="Totem fotográfico de moldura dourada com tela sensível ao toque e iluminação em anel, mostrando tirinhas de fotos."><span>Imagem ilustrativa</span></div>
+          <div class="bd">
+            <h3>Totem Fotográfico</h3>
+            <ul>
+              <li>Fotografias impressas na hora.</li>
+              <li>Ímãs de geladeira personalizados como lembrança.</li>
+              <li>Molduras exclusivas com a identidade do evento.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="xp-card">
+          <div class="ph"><img src="assets/foto-plataforma-360.jpg" width="366" height="498" loading="lazy" alt="Convidada de vestido longo sobre a plataforma 360° iluminada, cercada por torres de LED coloridas sobre uma pista hexagonal."><span>Imagem ilustrativa</span></div>
+          <div class="bd">
+            <h3>Plataforma 360°</h3>
+            <ul>
+              <li>Produção de vídeos em 360 graus.</li>
+              <li>Vídeos com logomarca e moldura personalizada.</li>
+              <li>Efeitos especiais, câmera lenta e música.</li>
+              <li>Compartilhamento digital por QR Code.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="xp-card">
+          <div class="ph rgb" aria-hidden="true">
+            <svg viewBox="0 0 200 220" fill="none" stroke-width="3">
+              <defs><linearGradient id="xpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2fb3"/><stop offset=".5" stop-color="#3fd7ff"/><stop offset="1" stop-color="#9dff5a"/></linearGradient></defs>
+              <g stroke="url(#xpg)">
+                <path d="M100 120l26 15v30l-26 15-26-15v-30z"/><path d="M100 120v-30M126 135l26-15M126 165l26 15M100 180v30M74 165l-26 15M74 135l-26-15" opacity=".5"/>
+                <path d="M152 120l26 15v30l-26 15-26-15M48 120l-26 15v30l26 15 26-15M100 60l26 15v15M100 60l-26 15v15" opacity=".7"/>
+              </g>
+              <g stroke-width="5" stroke-linecap="round"><path d="M18 20v80" stroke="#ff2fb3"/><path d="M182 20v80" stroke="#3fd7ff"/><path d="M40 8v60" stroke="#9dff5a" opacity=".8"/><path d="M160 8v60" stroke="#ffd34d" opacity=".8"/></g>
+            </svg>
+          </div>
+          <div class="bd">
+            <h3>Estrutura de iluminação</h3>
+            <ul>
+              <li>Pista de LED hexagonal RGB.</li>
+              <li>Torres de LED RGB.</li>
+              <li>Ambientação visual moderna e interativa.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <p class="xp-foot">Registre seus melhores momentos, produza vídeos incríveis e leve para casa uma lembrança desta celebração inesquecível.</p>
+    </div>
+  </section>
+
   <section class="night fireworks" id="fogos" aria-labelledby="t-fogos">
     <img src="assets/queima-de-fogos.jpg" width="1600" height="900" loading="lazy" alt="Ilustração de fogos de artifício sobre um rio à noite.">
     <span class="cap">Imagem ilustrativa</span>
@@ -499,12 +611,12 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <div class="txt">
         <p class="eyebrow">Mesas do Setor Green à venda</p>
         <h2 id="t-mesas">Escolha <em>seu lugar</em></h2>
-        <p class="lead">As mesas do salão principal (Gold, Marrom e Royal) estão <b>esgotadas</b>. Ainda há mesas à venda no <b>Setor Green</b>, exclusivo para associados, sob tendas às margens do Rio Balsas, com telão e vista para os fogos. 6 lugares por mesa e até 2 cadeiras adicionais. Escolha no mapa e compre na hora.</p>
+        <p class="lead">As mesas do salão principal (Gold, Marrom e Royal) estão <b>esgotadas</b>. Ainda há mesas à venda no <b>Setor Green</b>, exclusivo para associados, sob tendas às margens do Rio Balsas, com telão e vista para os fogos. 6 lugares por mesa e até 2 cadeiras adicionais. A compra é feita com a secretaria da AABB.</p>
         <div class="price">
           <div><b class="metal">R$ 450</b><span>por mesa · Setor Green</span></div>
           <div><b class="metal">Esgotado</b><span>salão principal</span></div>
         </div>
-        <div><a class="btn solid" href="mesas/">Comprar minha mesa</a></div>
+        <div><a class="btn solid" href="mesas/">Ver o mapa de mesas</a></div>
         <p style="font-size:.74rem;color:var(--muted)">Imagem meramente ilustrativa.</p>
       </div>
     </div>
@@ -542,6 +654,39 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           <li><b>Também na área dos shows</b><span>Atendimento direto no espaço das atrações, para curtir a música sem precisar sair.</span></li>
         </ul>
       </div>
+    </div>
+    <div class="wrap menu-box" id="cardapio">
+      <div>
+        <p class="eyebrow">Cardápio Palhoça Degust</p>
+        <h3>Celebre a virada <em>com muito sabor</em></h3>
+        <h4>Menu refeição</h4>
+        <ul class="menu-list">
+          <li><span>Batata frita</span><b>R$ 50</b></li>
+          <li><span>Macaxeira frita</span><b>R$ 45</b></li>
+          <li><span>Filé com batata</span><b>R$ 85</b></li>
+          <li><span>Isca de peixe</span><b>R$ 60</b></li>
+          <li><span>Isca de frango</span><b>R$ 60</b></li>
+          <li><span>Carne de sol</span><b>R$ 85</b></li>
+          <li><span>Porção de salgados diversos</span><b>R$ 35</b></li>
+          <li><span>Tábua de frios</span><b>R$ 70</b></li>
+          <li><span>Panelada</span><b>R$ 35</b></li>
+          <li><span>Chambari</span><b>R$ 35</b></li>
+          <li><span>Creme de galinha</span><b>R$ 30</b></li>
+          <li><span>Caldo de carne</span><b>R$ 30</b></li>
+          <li><span>Cachorro-quente</span><b>R$ 15</b></li>
+        </ul>
+        <h4>Drinks e sucos</h4>
+        <ul class="menu-list">
+          <li><span>Drinks<small>Coquetel sem álcool, coquetel com álcool, caipifruta de morango ou caipirinha de limão</small></span><b>R$ 35</b></li>
+          <li><span>Drink no copão</span><b>R$ 25</b></li>
+          <li><span>Copo de suco 400 ml<small>Laranja ou maracujá</small></span><b>R$ 20</b></li>
+          <li><span>Copo de suco 400 ml<small>Acerola ou abacaxi com hortelã</small></span><b>R$ 16</b></li>
+        </ul>
+      </div>
+      <figure class="menu-art">
+        <a href="assets/cardapio-palhoca.jpg" target="_blank" rel="noopener"><img src="assets/cardapio-palhoca.jpg" width="1024" height="1536" loading="lazy" alt="Cardápio do Réveillon 2027 da Palhoça Degust, com fotos dos pratos, drinks e sucos e seus preços."></a>
+        <figcaption>Toque para ver o cardápio completo.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -633,9 +778,9 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <h2>Dúvidas</h2>
         <details open><summary>Quanto custa o ingresso?</summary><p>O ingresso individual custa R$ 70 para associados e R$ 100 para não associados. A compra é feita com a secretaria da AABB. Crianças e adolescentes de até 14 anos, inclusive, não pagam, desde que acompanhados dos pais ou responsáveis.</p></details>
         <details><summary>Como funciona a entrada?</summary><p>O acesso é feito por pulseira. A clara dá acesso à área de shows. A escura é de quem reservou barraca e dá acesso à área das barracas e também à área de shows.</p></details>
-        <details><summary>Vai ter comida para comprar?</summary><p>Vai. A Palhoça Degust atende na praça de alimentação e também na área dos shows. A praça tem mesas e cadeiras de uso livre, por ordem de chegada, sem reserva e sem custo pelo uso.</p></details>
+        <details><summary>Vai ter comida para comprar?</summary><p>Vai. A Palhoça Degust atende na praça de alimentação e também na área dos shows. Veja o <a href="#cardapio">cardápio com os preços</a>. A praça tem mesas e cadeiras de uso livre, por ordem de chegada, sem reserva e sem custo pelo uso.</p></details>
         <details><summary>Posso levar comida para a mesa?</summary><p>Pode. Quem compra mesa pode levar petiscos, lanches, frios e outros alimentos para consumo na própria mesa, de preferência já preparados e porcionados. Cada mesa pode levar 1 garrafa de espumante para o brinde; as demais bebidas são compradas só no clube. Facas e objetos cortantes ou pontiagudos também não são permitidos.</p></details>
-        <details><summary>Como compro uma mesa?</summary><p>As mesas do salão principal estão esgotadas. As do Setor Green, exclusivas para associados, custam R$ 450: escolha a mesa no <a href="mesas/">mapa de mesas</a>, informe as cadeiras adicionais e seus dados e faça o pagamento. A compra é confirmada depois que a administração valida o comprovante.</p></details>
+        <details><summary>Como compro uma mesa?</summary><p>As mesas do salão principal estão esgotadas. As do Setor Green, exclusivas para associados, custam R$ 450 (mais R$ 70 por cadeira adicional). Veja as mesas livres no <a href="mesas/">mapa de mesas</a> e faça a compra com a secretaria da AABB pelo WhatsApp.</p></details>
         <details><summary>Ainda tem barraca?</summary><p>Não. As vendas de barracas estão encerradas: todas já foram vendidas. Quem tem barraca encontra as regras na <a href="barracas/">página das barracas</a>.</p></details>
         <details><summary>Criança paga?</summary><p>Não. Crianças e adolescentes de até 14 anos, inclusive, têm acesso gratuito, desde que acompanhados dos pais ou responsáveis.</p></details>
         <details><summary>Tem programação para crianças?</summary><p>Tem! Às 20h, na quadra de esportes, teatro infantil com música, brincadeiras e personagens vivos.</p></details>

@@ -314,7 +314,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           <div><b class="metal">Esgotado</b><span>salão · Gold, Marrom e Royal</span></div>
         </div>
         <p class="save">Setor Green exclusivo para associados da AABB.</p>
-        <div><a class="btn solid" href="#mapa">Comprar minha mesa</a></div>
+        <div><a class="btn solid" href="https://wa.me/5599988276988?text=Ol%C3%A1!%20Quero%20comprar%20uma%20mesa%20do%20Setor%20Green%20no%20R%C3%A9veillon%20AABB%2050%20anos." target="_blank" rel="noopener">Comprar com a secretaria</a></div>
       </div>
       <figure>
         <img src="salao.jpg" width="1400" height="991" alt="Ilustração do salão principal visto do alto: palco com luzes ao fundo e 40 mesas redondas em três setores, Gold perto do palco, Marrom no meio e Royal atrás.">
@@ -362,7 +362,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           <div><b>6 a 8</b><span>Lugares por mesa</span></div>
         </div>
         <p class="lead" style="font-size:.95rem">Pagamento por Pix ou cartão de crédito em até 3x.</p>
-        <a class="btn solid" href="#mapa">Comprar minha mesa no Green</a>
+        <a class="btn solid" href="https://wa.me/5599988276988?text=Ol%C3%A1!%20Quero%20comprar%20uma%20mesa%20do%20Setor%20Green%20no%20R%C3%A9veillon%20AABB%2050%20anos." target="_blank" rel="noopener">Comprar com a secretaria</a>
       </div>
     </div>
   </section>
@@ -372,10 +372,10 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <div class="head">
         <p class="eyebrow">Mapa interativo</p>
         <h2 id="t-mapa">Toque na <em class="metal">sua mesa</em></h2>
-        <p class="lead">O palco fica no alto e o Setor Green, na área externa, às margens do rio. Toque numa mesa disponível para comprar.</p>
+        <p class="lead">O palco fica no alto e o Setor Green, na área externa, às margens do rio. A compra é feita com a secretaria da AABB.</p>
       </div>
       <div class="mapbox">
-        <p class="closed" id="closed" hidden>As vendas de mesas estão encerradas no momento.</p>
+        <p class="closed" id="closed" hidden>A compra de mesas pelo site está encerrada. Para comprar uma mesa do Setor Green, fale com a <a href="https://wa.me/5599988276988?text=Ol%C3%A1!%20Quero%20comprar%20uma%20mesa%20do%20Setor%20Green%20no%20R%C3%A9veillon%20AABB%2050%20anos." target="_blank" rel="noopener">secretaria da AABB pelo WhatsApp</a>.</p>
         <div class="stage">Palco</div>
         <div id="zones"><p class="counts">Carregando o mapa…</p></div>
         <div class="legend">
@@ -613,7 +613,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
 
   function mapa() {
     var z = $("zones"); z.textContent = "";
-    $("closed").hidden = D.vendas_abertas;
+    $("closed").hidden = D.vendas_abertas; $("reserva").hidden = !D.vendas_abertas;
     ORDEM.forEach(function (k) {
       var s = D.setores[k], ms = D.mesas.filter(function (m) { return m.setor === k; });
       if (k === "green") { var o = document.createElement("p"); o.className = "out"; o.textContent = "Área externa"; z.appendChild(o); }
