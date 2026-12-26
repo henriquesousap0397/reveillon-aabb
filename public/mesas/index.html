@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesas do Réveillon AABB</title>
-<meta name="description" content="Mesas do Réveillon AABB 50 anos esgotadas, no salão e no Setor Green. Dúvidas? Fale com a secretaria da AABB.">
+<meta name="description" content="Compre sua mesa no Setor Green do Réveillon AABB 50 anos, às margens do Rio Balsas: R$ 450 por mesa, exclusivo para associados, com 6 lugares e até 2 cadeiras adicionais. Mesas do salão esgotadas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reveillon.aabbbalsas.workers.dev/mesas/">
 <meta property="og:title" content="Escolha seu lugar no Réveillon da Nossa História">
-<meta property="og:description" content="Todas as mesas do Réveillon AABB 50 anos estão esgotadas. Fale com a secretaria da AABB.">
+<meta property="og:description" content="Mesas do Setor Green à venda por R$ 450, exclusivas para associados, às margens do Rio Balsas. Mesas do salão esgotadas.">
 <meta property="og:image" content="https://reveillon.aabbbalsas.workers.dev/mesas/salao.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
@@ -306,14 +306,15 @@ footer small { font-size: .78rem; color: var(--night-muted); }
   <section class="hero" aria-labelledby="t-hero">
     <div class="wrap">
       <div class="hero-text">
-        <p class="eyebrow">Mesas esgotadas</p>
-        <h1 id="t-hero">Mesas esgotadas no <em class="metal">Réveillon da Nossa História</em></h1>
+        <p class="eyebrow">Venda de mesas · Setor Green</p>
+        <h1 id="t-hero">Escolha seu lugar no <em class="metal">Réveillon da Nossa História</em></h1>
         <p class="lead">Celebre a chegada de 2027 e os 50 anos da AABB Balsas com decoração sofisticada, iluminação especial e uma mesa só da sua família e dos seus amigos, ao ar livre, no Setor Green, às margens do Rio Balsas. As mesas do salão principal (Gold, Marrom e Royal) estão esgotadas.</p>
         <div class="from">
-          <div><b class="metal">Esgotadas</b><span>salão e Setor Green</span></div>
+          <div><b class="metal" id="h-assoc">R$ 450</b><span>por mesa · Setor Green</span></div>
+          <div><b class="metal">Esgotado</b><span>salão · Gold, Marrom e Royal</span></div>
         </div>
-        <p class="save">Todas as mesas já foram vendidas. Ficou com alguma dúvida? Fale com a secretaria.</p>
-        <div><a class="btn solid" href="https://wa.me/5599988276988?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20as%20mesas%20do%20R%C3%A9veillon%20AABB%2050%20anos." target="_blank" rel="noopener">Falar com a secretaria</a></div>
+        <p class="save">Setor Green exclusivo para associados da AABB. Dúvidas? <a href="https://wa.me/5599988282644?text=Ol%C3%A1%2C%20Marcos!%20Quero%20comprar%20uma%20mesa%20do%20Setor%20Green%20no%20R%C3%A9veillon%20AABB%2050%20anos." target="_blank" rel="noopener">Fale com Marcos Xavier</a>.</p>
+        <div><a class="btn solid" href="#mapa">Comprar minha mesa</a></div>
       </div>
       <figure>
         <img src="salao.jpg" width="1400" height="991" alt="Ilustração do salão principal visto do alto: palco com luzes ao fundo e 40 mesas redondas em três setores, Gold perto do palco, Marrom no meio e Royal atrás.">
@@ -357,10 +358,11 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           <li>Até duas cadeiras adicionais por mesa, R$ 70 cada, conforme disponibilidade</li>
         </ul>
         <div class="prices">
-          <div><b>Esgotado</b><span>Todas as mesas vendidas</span></div>
+          <div><b id="g-assoc">R$ 450</b><span>Por mesa · associado</span></div>
           <div><b>6 a 8</b><span>Lugares por mesa</span></div>
         </div>
-        <a class="btn solid" href="https://wa.me/5599988276988?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20as%20mesas%20do%20R%C3%A9veillon%20AABB%2050%20anos." target="_blank" rel="noopener">Falar com a secretaria</a>
+        <p class="lead" style="font-size:.95rem">Pagamento por Pix ou cartão de crédito em até 3x.</p>
+        <a class="btn solid" href="#mapa">Comprar minha mesa no Green</a>
       </div>
     </div>
   </section>
@@ -370,14 +372,14 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <div class="head">
         <p class="eyebrow">Mapa interativo</p>
         <h2 id="t-mapa">Toque na <em class="metal">sua mesa</em></h2>
-        <p class="lead">O palco fica no alto e o Setor Green, na área externa, às margens do rio. Todas as mesas estão esgotadas.</p>
+        <p class="lead">O palco fica no alto e o Setor Green, na área externa, às margens do rio. Toque numa mesa disponível para comprar.</p>
       </div>
       <div class="mapbox">
-        <p class="closed" id="closed" hidden>As mesas estão esgotadas. Ficou com alguma dúvida? Fale com a <a href="https://wa.me/5599988276988?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20as%20mesas%20do%20R%C3%A9veillon%20AABB%2050%20anos." target="_blank" rel="noopener">secretaria da AABB pelo WhatsApp</a>.</p>
+        <p class="closed" id="closed" hidden>As vendas de mesas estão encerradas no momento.</p>
         <div class="stage">Palco</div>
         <div id="zones"><p class="counts">Carregando o mapa…</p></div>
         <div class="legend">
-          <span id="leg-ok"><i class="l-ok"></i>Disponível</span>
+          <span><i class="l-ok"></i>Disponível</span>
           <span><i class="l-sold"></i>Vendida</span>
         </div>
         <p class="counts" id="counts" aria-live="polite"></p>
@@ -434,7 +436,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
             <div class="opts three">
               <label class="opt"><input type="radio" name="pagamento" value="pix" id="pg-pix"><span><b>Pix</b><small>Chave da AABB</small></span></label>
               <label class="opt"><input type="radio" name="pagamento" value="cartao" id="pg-cartao"><span><b>Cartão</b><small>Em até 3x, pelo link de pagamento</small></span></label>
-              <label class="opt"><input type="radio" name="pagamento" value="secretaria" id="pg-sec"><span><b>Outra condição</b><small>Combine com a secretaria</small></span></label>
+              <label class="opt"><input type="radio" name="pagamento" value="secretaria" id="pg-sec"><span><b>Outra condição</b><small>Combine com Marcos Xavier</small></span></label>
             </div>
           </fieldset>
 
@@ -487,7 +489,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <div class="rule"><span>✦</span></div>
       </div>
       <div class="terms">
-        <div><b>Pagamento</b><span>Pix, cartão de crédito em até 3x ou outras condições com a secretaria. A compra só é confirmada depois que o pagamento é validado.</span></div>
+        <div><b>Pagamento</b><span>Pix, cartão de crédito em até 3x ou outras condições com Marcos Xavier, pelo WhatsApp (99) 98828-2644. A compra só é confirmada depois que o pagamento é validado.</span></div>
         <div><b>Cadeiras adicionais</b><span>Até 2 por mesa, R$ 70 cada, conforme disponibilidade.</span></div>
         <div><b>Salão principal</b><span>As mesas dos setores Gold, Marrom e Royal estão esgotadas.</span></div>
         <div><b>Pulseira</b><span>Quem tem mesa recebe a pulseira clara, de acesso à área de shows.</span></div>
@@ -534,7 +536,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     <nav class="links" aria-label="Links">
       <a href="../">Site da festa</a>
       <a href="../barracas/">Barracas</a>
-      <a href="https://wa.me/5599988276988" target="_blank" rel="noopener">WhatsApp da secretaria</a>
+      <a href="https://wa.me/5599988282644?text=Ol%C3%A1%2C%20Marcos!%20Quero%20comprar%20uma%20mesa%20do%20Setor%20Green%20no%20R%C3%A9veillon%20AABB%2050%20anos." target="_blank" rel="noopener">WhatsApp de vendas · Marcos Xavier</a>
       <a href="https://www.instagram.com/aabb.balsas" target="_blank" rel="noopener">Instagram</a>
     </nav>
     <small>AABB Balsas · Réveillon 50 anos · 31.12.2026</small>
@@ -543,7 +545,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
 
 <script>
 (function () {
-  var WHATSAPP = "5599988276988"; // secretaria da AABB
+  var WHATSAPP = "5599988282644"; // vendas de mesas: Marcos Xavier
   var PIX = "aabbdiretoria@gmail.com";
   // Links de pagamento (Stone), um por setor, tipo e quantidade de cadeiras adicionais (0, 1 ou 2).
   // Valores conferidos em 14/11: cada link cobra exatamente a mesa + as cadeiras.
@@ -603,19 +605,21 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       d.querySelector("small").textContent = s.cadeira + " · 6 lugares";
       el.appendChild(d);
     });
+    $("h-assoc").textContent = brl(D.setores.green.precos.associado);
+    $("g-assoc").textContent = brl(D.setores.green.precos.associado);
     $("f-cad").textContent = D.preco_cadeira;
     $("s-prazo").textContent = D.prazo_pagamento_horas;
   }
 
   function mapa() {
     var z = $("zones"); z.textContent = "";
-    $("closed").hidden = D.vendas_abertas; $("reserva").hidden = !D.vendas_abertas; $("leg-ok").hidden = !D.vendas_abertas;
+    $("closed").hidden = D.vendas_abertas;
     ORDEM.forEach(function (k) {
       var s = D.setores[k], ms = D.mesas.filter(function (m) { return m.setor === k; });
       if (k === "green") { var o = document.createElement("p"); o.className = "out"; o.textContent = "Área externa"; z.appendChild(o); }
       var zone = document.createElement("div"); zone.className = "zone " + k;
       zone.innerHTML = '<h3>Setor ' + s.nome + ' <span></span></h3>';
-      zone.querySelector("h3 span").textContent = (s.so_associados ? "exclusivo para associados · " : "") + s.local + (D.vendas_abertas ? " · " + s.cadeiras_restantes + " cadeiras extras livres" : " · esgotado");
+      zone.querySelector("h3 span").textContent = (s.so_associados ? "exclusivo para associados · " : "") + s.local + " · " + s.cadeiras_restantes + " cadeiras extras livres";
       var bloqTipo = s.so_associados && tipo() === "nao_associado";
       var alvo = zone;
       if (k === "green") {
@@ -643,7 +647,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     });
     var c = { disponivel: 0, aguardando: 0, vendida: 0 };
     D.mesas.forEach(function (m) { if (c[m.status] != null) c[m.status]++; });
-    $("counts").textContent = D.vendas_abertas ? c.disponivel + " disponíveis · " + (c.aguardando + c.vendida) + " vendidas" : "Todas as mesas estão vendidas.";
+    $("counts").textContent = c.disponivel + " disponíveis · " + (c.aguardando + c.vendida) + " vendidas";
   }
 
   function escolher(n) {
@@ -691,7 +695,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       D = j;
       if (mesa && D.mesas[mesa - 1].status !== "disponivel") { mesa = null; $("chosen").innerHTML = '<p class="pick">A mesa que você tinha escolhido acabou de ser vendida. Escolha outra.</p>'; }
       setores(); mapa(); resumo();
-    }).catch(function () { $("zones").innerHTML = '<p class="counts">Não foi possível carregar o mapa agora. Tente de novo em instantes ou fale com a secretaria.</p>'; });
+    }).catch(function () { $("zones").innerHTML = '<p class="counts">Não foi possível carregar o mapa agora. Tente de novo em instantes ou fale com Marcos Xavier pelo WhatsApp (99) 98828-2644.</p>'; });
   }
 
   document.querySelectorAll("input[name=tipo]").forEach(function (r) { r.addEventListener("change", function () {
@@ -735,14 +739,14 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       var dt = document.createElement("dt"); dt.textContent = p[0]; var dd = document.createElement("dd"); dd.textContent = p[1]; dl.appendChild(dt); dl.appendChild(dd);
     });
     var fim = new Date(r.expira).toLocaleString("pt-BR", { timeZone: "America/Fortaleza", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-    $("d-warn").textContent = "Sua mesa fica separada até " + fim + ". Faça o pagamento e envie o comprovante para a secretaria. A compra é confirmada depois que a administração valida o pagamento" + (r.tipo === "Associado" ? " e a sua associação (nome e CPF)." : ".");
+    $("d-warn").textContent = "Sua mesa fica separada até " + fim + ". Faça o pagamento e envie o comprovante para Marcos Xavier pelo WhatsApp. A compra é confirmada depois que a administração valida o pagamento" + (r.tipo === "Associado" ? " e a sua associação (nome e CPF)." : ".");
     $("d-pix").hidden = r.pagamento !== "Pix";
     var mm = D.mesas[r.mesa - 1], tk = r.tipo === "Associado" ? "associado" : "nao_associado";
     var link = mm && LINKS[mm.setor] && LINKS[mm.setor][tk] && LINKS[mm.setor][tk][r.extras];
     var cartao = r.pagamento.indexOf("Cartão") === 0;
     $("d-cielo").hidden = !cartao;
     $("d-cielo-a").hidden = !link;
-    if (cartao && !link) $("d-cielo-n").textContent = "O link de pagamento no cartão desta mesa é enviado pela secretaria. Toque no botão abaixo para combinar.";
+    if (cartao && !link) $("d-cielo-n").textContent = "O link de pagamento no cartão desta mesa é enviado por Marcos Xavier. Toque no botão abaixo para combinar.";
     if (link) {
       $("d-cielo-a").href = link;
       $("d-cielo-n").textContent = "O link cobra " + brl(r.valor) + ": mesa " + r.setor + " (" + r.tipo.toLowerCase() + ")" +

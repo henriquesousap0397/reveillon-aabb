@@ -33,8 +33,8 @@ const EXTRAS = {
 const CORTESIAS = {
   64: { nome: "Henrique de Sousa Paulo", seed: "mesa64_cortesia" },
 };
-// 24/12: mesas esgotadas no site (todas aparecem como vendidas); a venda continua só pelo painel.
-const MESAS_SITE_ENCERRADAS = true;
+// Setores vendidos pelo site (26/12: Green reaberto). Os demais aparecem como esgotados (vendidos) e só o painel vende.
+const SETORES_SITE = new Set(["green"]);
 // 21/12: vendas de barracas encerradas no site (o painel continua podendo registrar).
 const BARRACAS_ENCERRADAS = true;
 // Mesas retiradas da venda: no site aparecem como vendidas; no painel, como "expirada". Não podem ser vendidas.
@@ -289,7 +289,7 @@ export class Mesas extends DurableObject {
       const setor = setorDaMesa(n);
       mesas.push({
         n, rotulo: rotuloMesa(n), setor, fileira: fileira(n), fileira_setor: fileiraNoSetor(n),
-        status: REMOVIDAS.has(n) ? (interno ? "expirada" : "vendida") : (!interno && MESAS_SITE_ENCERRADAS) ? "vendida" : e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
+        status: REMOVIDAS.has(n) ? (interno ? "expirada" : "vendida") : (!interno && !SETORES_SITE.has(setor)) ? "vendida" : e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
       });
     }
     const setores = {};
@@ -304,7 +304,7 @@ export class Mesas extends DurableObject {
     }
     return {
       atualizado: new Date(agora).toISOString(),
-      vendas_abertas: interno ? e.config.vendas_abertas : e.config.vendas_abertas && !MESAS_SITE_ENCERRADAS,
+      vendas_abertas: e.config.vendas_abertas,
       preco_cadeira: e.config.preco_cadeira,
       max_cadeiras_por_mesa: e.config.max_cadeiras_por_mesa,
       lugares_por_mesa: e.config.lugares_por_mesa,
@@ -402,12 +402,13 @@ export class Mesas extends DurableObject {
     let d;
     try { d = JSON.parse(req.corpo || "{}"); } catch { return erro("Pedido inválido."); }
     if (d.site) return erro("Pedido inválido."); // campo-armadilha contra robôs
-    if (!e.config.vendas_abertas || MESAS_SITE_ENCERRADAS) return erro("As mesas estão esgotadas. Fale com a secretaria da AABB.");
+    if (!e.config.vendas_abertas) return erro("As vendas de mesas estão encerradas no momento.");
     if (this.limite(this.tentativasReserva, req.ip, 5, 3600000, agora)) return erro("Muitas reservas seguidas deste aparelho. Fale com a secretaria.", 429);
 
     const mesa = Number(d.mesa);
     const setor = setorDaMesa(mesa);
     if (!Number.isInteger(mesa) || !setor || REMOVIDAS.has(mesa)) return erro("Mesa inválida.");
+    if (!SETORES_SITE.has(setor)) return erro("As mesas do salão estão esgotadas. Escolha uma mesa do Setor Green.", 409);
     const tipo = d.tipo === "associado" ? "associado" : d.tipo === "nao_associado" ? "nao_associado" : null;
     if (!tipo) return erro("Informe se você é associado ou não associado.");
     if (SETORES[setor].so_associados && tipo !== "associado") return erro("O Setor " + SETORES[setor].nome + " é exclusivo para associados. Escolha uma mesa do salão.");
