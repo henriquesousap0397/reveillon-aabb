@@ -20,7 +20,7 @@ export const SETORES = {
   gold:   { nome: "Gold",   mesas: [1, 15],  cadeira: "Cadeiras Tiffany douradas", local: "mais próximo do palco" },
   marrom: { nome: "Marrom", mesas: [16, 30], cadeira: "Cadeiras Tiffany marrons",  local: "área intermediária" },
   royal:  { nome: "Royal",  mesas: [31, 40], cadeira: "Cadeiras Royal douradas",   local: "área posterior do salão" },
-  green:  { nome: "Green",  mesas: [41, 70], cadeira: "Mesas sob tendas",          local: "área externa, às margens do Rio Balsas", so_associados: true },
+  green:  { nome: "Green",  mesas: [41, 70], cadeira: "Mesas sob tendas",          local: "área externa, às margens do Rio Balsas", so_associados: false }, // 27/12: aberto também a não associados
 };
 const TOTAL_MESAS = Math.max(...Object.values(SETORES).map((s) => s.mesas[1]));
 // Mesas extras fora da numeração contínua: id interno numérico, rótulo exibido.

@@ -82,6 +82,6 @@ Visitas medidas pelo **Cloudflare Web Analytics** (gratuito, sem cookies e sem d
 
 - Mesas 41 a 70, sob tendas às margens do Rio Balsas. Associado R$ 450 (desde 16/12), cadeira extra R$ 70 desde 16/12 (máx. 2 por mesa, estoque 60).
 - Entra no mesmo mapa, painel, relatório e planilha das mesas do salão.
-- **Exclusivo para associados**: o sistema recusa reserva, venda no painel e troca de tipo para não associado nas mesas do Green.
+- Desde 27/12 o Green também vende para não associados, pelo mesmo valor (R$ 450). Para voltar a ser exclusivo, mude `so_associados` do Green para `true` em `src/mesas.js`.
 - Cartão: 3 links da Stone (mesa Green com 0, 1 e 2 cadeiras adicionais: R$ 450, 520 e 590) em `LINKS.green.associado`.
 
