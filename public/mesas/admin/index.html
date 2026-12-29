@@ -68,7 +68,7 @@ input, select { font: 400 .95rem var(--font-body); padding: 9px 11px; border: 1p
 .mini .r { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .mini .zl { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 4px; }
 .m { aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent; display: grid; place-items: center; font-weight: 700; font-size: .85rem; cursor: pointer; padding: 0; color: var(--ink); }
-.m.gold { background: var(--s-gold); } .m.marrom { background: var(--s-marrom); } .m.royal { background: var(--s-royal); } .m.green { background: var(--s-green); }
+.m.gold { background: var(--s-gold); } .m.marrom { background: var(--s-marrom); } .m.royal { background: var(--s-royal); } .m.green { background: var(--s-green); } .m.green2 { background: #5E9E6E; }
 .m.aguardando { background: var(--wait-bg); border: 2px dashed var(--wait); color: var(--wait); }
 .m.vendida { background: var(--ok); color: #fff; }
 .m.indisponivel { background: var(--off-bg); color: var(--off); border-color: var(--off); }
@@ -415,7 +415,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
   function rotM(n) { var m = D && D.mesas.filter(function (x) { return x.n === n; })[0]; return m && m.rotulo ? m.rotulo : n; }
   function mini() {
     var el = $("mini"); el.innerHTML = '<div class="stage">Palco</div>';
-    var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green · área externa" };
+    var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green · área externa", green2: "Green · mesas 71 a 80 (R$ 500, só Pix)" };
     Object.keys(nomes).forEach(function (k) {
       var ms = D.mesas.filter(function (m) { return m.setor === k; }), row = null;
       if (!ms.length) return;
@@ -556,7 +556,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     for (var t = 9; t <= 10; t++) { var s = 0; for (var i = 0; i < t; i++) s += Number(c[i]) * (t + 1 - i); if (((s * 10) % 11) % 10 !== Number(c[t])) return false; }
     return true;
   }
-  var NOMES_S = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green" };
+  var NOMES_S = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green", green2: "Green (71 a 80)" };
   function novaVenda(n) {
     var f = $("f-venda"); f.reset(); $("dv-err").textContent = "";
     var sel = $("dv-mesa"); sel.textContent = "";
@@ -567,7 +567,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     var bl = document.getElementById("dv-block"); if (bl) bl.remove();
     if (D.eu.papel === "admin") {
       var b = document.createElement("button"); b.type = "button"; b.className = "sm"; b.id = "dv-block"; b.textContent = "Bloquear esta mesa em vez de vender";
-      b.addEventListener("click", function () { var m = Number(sel.value); $("dv").close(); acao({ acao: "bloquear", mesa: m }, "Mesa " + m + " bloqueada."); });
+      b.addEventListener("click", function () { var m = Number(sel.value); $("dv").close(); acao({ acao: "bloquear", mesa: m }, "Mesa " + rotM(m) + " bloqueada."); });
       $("dv-ok").after(b);
     }
     calcVenda(); $("dv").showModal();
@@ -580,7 +580,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     Array.prototype.forEach.call($("dv-ex").options, function (o) { o.disabled = Number(o.value) > max; });
     if (Number($("dv-ex").value) > max) $("dv-ex").value = String(max);
     $("dv-est").textContent = s ? "Setor " + s.nome + ": restam " + s.cadeiras_restantes + " cadeiras adicionais." : "";
-    var tot = s && t ? s.precos[t.value] + Number($("dv-ex").value) * D.preco_cadeira : 0;
+    var tot = s && t ? s.precos[t.value] + Number($("dv-ex").value) * (s.preco_cadeira != null ? s.preco_cadeira : D.preco_cadeira) : 0;
     $("dv-tot").textContent = brl(tot);
   }
   $("f-venda").addEventListener("change", calcVenda);
@@ -603,7 +603,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     api("/api/admin/mesas", { acao: "vender", mesa: Number(f.mesa.value), tipo: t.value, cpf: f.cpf.value, associado_conferido: f.associado_conferido.checked,
       nome: f.nome.value, whatsapp: f.whatsapp.value, email: f.email.value, extras: Number(f.extras.value), pagamento: f.pagamento.value,
       pago: pg.value === "1", obs: f.obs.value, consentimento: true })
-      .then(function (j) { bt.disabled = false; $("dv").close(); hl = j.mesa; toast("Mesa " + j.mesa + (j.status === "vendida" ? " vendida" : " reservada") + " · " + brl(j.valor) + " · " + j.codigo); return carregar(); })
+      .then(function (j) { bt.disabled = false; $("dv").close(); hl = j.mesa; toast("Mesa " + rotM(j.mesa) + (j.status === "vendida" ? " vendida" : " reservada") + " · " + brl(j.valor) + " · " + j.codigo); return carregar(); })
       .catch(function (e) { bt.disabled = false; err.textContent = e.message; if (e.status === 409) carregar().then(function () { novaVenda(); err.textContent = e.message; }); });
   });
 
@@ -817,7 +817,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
 
   function cfg() {
     var c = D.config, f = $("f-cfg"); f.textContent = "";
-    var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green" };
+    var nomes = { gold: "Gold", marrom: "Marrom", royal: "Royal", green: "Green", green2: "Green (71 a 80)" };
     Object.keys(nomes).forEach(function (k) {
       var fs = document.createElement("fieldset");
       fs.innerHTML = '<legend>Setor ' + nomes[k] + '</legend>' +
@@ -831,7 +831,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     });
     var g = document.createElement("fieldset");
     g.innerHTML = '<legend>Geral</legend>' +
-      '<label>Cadeira extra (R$)<input type="number" min="0" step="1" name="cad"></label>' +
+      '<label>Cadeira extra (R$, menos mesas 71 a 80: R$ 80)<input type="number" min="0" step="1" name="cad"></label>' +
       '<label>Prazo para pagar (horas)<input type="number" min="1" step="1" name="prazo"></label>' +
       '<label>Vendas abertas<select name="abertas"><option value="1">Sim</option><option value="0">Não</option></select></label>';
     g.querySelector("[name=cad]").value = c.preco_cadeira;
@@ -843,7 +843,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
   $("f-cfg").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var f = ev.target, v = { precos: {}, estoque_cadeiras: {} };
-    ["gold", "marrom", "royal", "green"].forEach(function (k) {
+    ["gold", "marrom", "royal", "green", "green2"].forEach(function (k) {
       v.precos[k] = { associado: Number(f["p_" + k + "_a"].value), nao_associado: Number(f["p_" + k + "_n"].value) };
       v.estoque_cadeiras[k] = Number(f["e_" + k].value);
     });

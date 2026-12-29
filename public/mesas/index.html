@@ -107,7 +107,7 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero figure { order: -1; } }
 
 /* Setores */
-.sectors { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sectors { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .sector { padding: 28px 22px; display: grid; gap: 10px; align-content: start; }
 .sector + .sector { border-left: 1px solid var(--line); }
 .sector .sw { width: 34px; height: 4px; border-radius: 2px; }
@@ -118,7 +118,7 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .sector dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .sector small { color: var(--muted); font-size: .82rem; }
 .sector .esgotado { margin: 4px 0 0; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .9rem; color: #9a3b2e; }
-@media (max-width: 1000px) { .sectors { grid-template-columns: 1fr 1fr; } .sector:nth-child(3) { border-left: 0; } .sector:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 1000px) { .sectors { grid-template-columns: 1fr 1fr; } .sector:nth-child(odd) { border-left: 0; } .sector:nth-child(n+3) { border-top: 1px solid var(--line); } }
 @media (max-width: 600px) { .sectors { grid-template-columns: 1fr; } .sector + .sector { border-left: 0; border-top: 1px solid var(--line); } }
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin-top: 28px; font-size: .9rem; color: var(--muted); }
 .facts b { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: var(--ink); margin-right: 6px; }
@@ -130,7 +130,7 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .zone.gold { background: rgba(201,160,74,.12); border: 1px solid rgba(201,160,74,.45); }
 .zone.marrom { background: rgba(138,90,59,.16); border: 1px solid rgba(160,110,75,.5); }
 .zone.royal { background: rgba(58,78,134,.22); border: 1px solid rgba(100,120,180,.5); }
-.zone.green { background: rgba(78,128,88,.2); border: 1px solid rgba(120,170,125,.5); }
+.zone.green, .zone.green2 { background: rgba(78,128,88,.2); border: 1px solid rgba(120,170,125,.5); }
 .out { display: flex; align-items: center; gap: 12px; margin: 22px 0 12px; font-size: .68rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--night-muted); }
 .out::before, .out::after { content: ""; flex: 1; height: 1px; background: repeating-linear-gradient(90deg, rgba(238,230,212,.35) 0 6px, transparent 6px 12px); }
 .river { text-align: center; padding: 12px; margin-top: 4px; border-radius: 4px; background: linear-gradient(180deg, rgba(70,120,160,.12), rgba(70,120,160,.32)); border: 1px solid rgba(110,160,200,.35); font-size: .72rem; font-weight: 600; letter-spacing: .4em; text-transform: uppercase; color: #A9CBE3; }
@@ -157,7 +157,7 @@ section { padding-block: clamp(56px, 9vw, 104px); }
 .tb.gold { background: var(--s-gold); }
 .tb.marrom { background: #B07A55; }
 .tb.royal { background: #7E93CC; }
-.tb.green { background: #7FB38A; }
+.tb.green { background: #7FB38A; } .tb.green2 { background: #5E9E6E; }
 .tb.socio { opacity: .35; cursor: not-allowed; }
 .tb::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px dashed rgba(238,230,212,.35); pointer-events: none; }
 .tb.aguardando { background: transparent; color: var(--wait); border: 2px dashed var(--wait); }
@@ -308,9 +308,10 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <div class="hero-text">
         <p class="eyebrow">Venda de mesas · Setor Green</p>
         <h1 id="t-hero">Escolha seu lugar no <em class="metal">Réveillon da Nossa História</em></h1>
-        <p class="lead">Celebre a chegada de 2027 e os 50 anos da AABB Balsas com decoração sofisticada, iluminação especial e uma mesa só da sua família e dos seus amigos, ao ar livre, no Setor Green, às margens do Rio Balsas. As mesas do salão principal (Gold, Marrom e Royal) estão esgotadas.</p>
+        <p class="lead">Celebre a chegada de 2027 e os 50 anos da AABB Balsas com decoração sofisticada, iluminação especial e uma mesa só da sua família e dos seus amigos, ao ar livre, no Setor Green, às margens do Rio Balsas. Novas mesas 71 a 80 na área Green: R$ 500 com 6 passes, pagamento só no Pix. As mesas do salão principal (Gold, Marrom e Royal) estão esgotadas.</p>
         <div class="from">
-          <div><b class="metal" id="h-assoc">R$ 450</b><span>por mesa · Setor Green</span></div>
+          <div><b class="metal" id="h-assoc">R$ 450</b><span>mesas 41 a 70</span></div>
+          <div><b class="metal" id="h-g2">R$ 500</b><span>mesas 71 a 80 · só Pix</span></div>
           <div><b class="metal">Esgotado</b><span>salão · Gold, Marrom e Royal</span></div>
         </div>
         <p class="save">Setor Green aberto a associados e não associados, pelo mesmo valor. Dúvidas? <a href="https://wa.me/5599988282644?text=Ol%C3%A1%2C%20Marcos!%20Quero%20comprar%20uma%20mesa%20do%20Setor%20Green%20no%20R%C3%A9veillon%20AABB%2050%20anos." target="_blank" rel="noopener">Fale com Marcos Xavier</a>.</p>
@@ -327,13 +328,13 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Setores</p>
-        <h2 id="t-set">Quatro setores, <em>70 mesas</em></h2>
+        <h2 id="t-set">Cinco setores, <em>80 mesas</em></h2>
         <div class="rule"><span>✦</span></div>
       </div>
       <div class="sectors" id="sectors"></div>
       <div class="facts">
         <span><b>6</b>lugares por mesa</span>
-        <span><b>+2</b>cadeiras adicionais por mesa, R$ <span id="f-cad">70</span> cada</span>
+        <span><b>+2</b>cadeiras adicionais por mesa, R$ <span id="f-cad">70</span> cada (R$ 80 nas mesas 71 a 80)</span>
         <span><b>550</b>pessoas na capacidade máxima</span>
       </div>
     </div>
@@ -351,14 +352,16 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <p class="lead">Celebre a chegada de 2027 em um ambiente integrado à natureza, com cobertura por tendas, iluminação decorativa, sonorização, telão de LED com transmissão simultânea dos shows e vista para a queima de fogos.</p>
         <ul>
           <li>Aberto a associados e não associados, pelo mesmo valor</li>
-          <li>30 mesas com seis lugares cada, numeradas de 41 a 70</li>
+          <li>Mesas 41 a 70: R$ 450, seis lugares cada, cadeira adicional R$ 70</li>
+          <li>Novas mesas 71 a 80: R$ 500 com 6 passes, cadeira adicional R$ 80, pagamento só no Pix</li>
           <li>Ambiente totalmente coberto por tendas</li>
           <li>Entrada permitida com alimentos</li>
           <li>Quatro rolhas para bebidas quentes</li>
-          <li>Até duas cadeiras adicionais por mesa, R$ 70 cada, conforme disponibilidade</li>
+          <li>Até duas cadeiras adicionais por mesa, conforme disponibilidade</li>
         </ul>
         <div class="prices">
-          <div><b id="g-assoc">R$ 450</b><span>Por mesa</span></div>
+          <div><b id="g-assoc">R$ 450</b><span>Mesas 41 a 70</span></div>
+          <div><b id="g-g2">R$ 500</b><span>Mesas 71 a 80</span></div>
           <div><b>6 a 8</b><span>Lugares por mesa</span></div>
         </div>
         <p class="lead" style="font-size:.95rem">Pagamento por Pix ou cartão de crédito em até 3x.</p>
@@ -438,6 +441,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
               <label class="opt"><input type="radio" name="pagamento" value="cartao" id="pg-cartao"><span><b>Cartão</b><small>Em até 3x, pelo link de pagamento</small></span></label>
               <label class="opt"><input type="radio" name="pagamento" value="secretaria" id="pg-sec"><span><b>Outra condição</b><small>Combine com Marcos Xavier</small></span></label>
             </div>
+            <p class="hint" id="pg-aviso" hidden>As mesas 71 a 80 são pagas só no Pix.</p>
           </fieldset>
 
           <label class="consent" for="consent"><input type="checkbox" id="consent"> <span>Autorizo a AABB Balsas a usar meu nome, WhatsApp, e-mail e, se associado, meu CPF só para gerenciar esta compra e conferir minha associação. Os dados não são compartilhados e são apagados após o evento.</span></label>
@@ -564,8 +568,9 @@ footer small { font-size: .78rem; color: var(--night-muted); }
   var $ = function (id) { return document.getElementById(id); };
   var brl = function (v) { return "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
   var TIPO = { associado: "Associado", nao_associado: "Não associado" };
-  var COR = { gold: "var(--s-gold)", marrom: "#B07A55", royal: "#7E93CC", green: "#7FB38A" };
-  var ORDEM = ["gold", "marrom", "royal", "green"];
+  var COR = { gold: "var(--s-gold)", marrom: "#B07A55", royal: "#7E93CC", green: "#7FB38A", green2: "#5E9E6E" };
+  var ORDEM = ["gold", "marrom", "royal", "green", "green2"];
+  function pcad(s) { return s && s.preco_cadeira != null ? s.preco_cadeira : D.preco_cadeira; }
   var D = null, mesa = null, extras = 0;
 
   function cpfOk(c) {
@@ -599,14 +604,17 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       d.querySelector("h3").textContent = s.nome;
       d.querySelector(".where").textContent = s.local.charAt(0).toUpperCase() + s.local.slice(1);
       if (!esgotado) d.querySelector("[data-a]").textContent = brl(s.precos.associado) + (s.so_associados ? " · associado" : "");
-      var extra = D.mesas.filter(function (m) { return m.setor === k && m.n > s.mesas[1]; }).map(function (m) { return m.rotulo; });
-      d.querySelector("[data-m]").textContent = String(s.mesas[0]).padStart(2, "0") + " a " + s.mesas[1] + (extra.length ? " + " + extra.join(", ") : "");
+      var doSetor = D.mesas.filter(function (m) { return m.setor === k; });
+      var base = doSetor.filter(function (m) { return m.n >= s.mesas[0] && m.n <= s.mesas[1]; });
+      var extra = doSetor.filter(function (m) { return m.n < s.mesas[0] || m.n > s.mesas[1]; }).map(function (m) { return m.rotulo; });
+      d.querySelector("[data-m]").textContent = base[0].rotulo + " a " + base[base.length - 1].rotulo + (extra.length ? " + " + extra.join(", ") : "");
       if (!esgotado) d.querySelector("[data-l]").textContent = livres;
-      d.querySelector("small").textContent = s.cadeira + " · 6 lugares";
+      d.querySelector("small").textContent = s.cadeira + " · 6 lugares · cadeira extra " + brl(pcad(s)) + (s.pagamentos.length === 1 ? " · só Pix" : "");
       el.appendChild(d);
     });
     $("h-assoc").textContent = brl(D.setores.green.precos.associado);
     $("g-assoc").textContent = brl(D.setores.green.precos.associado);
+    $("h-g2").textContent = $("g-g2").textContent = brl(D.setores.green2.precos.associado);
     $("f-cad").textContent = D.preco_cadeira;
     $("s-prazo").textContent = D.prazo_pagamento_horas;
   }
@@ -616,10 +624,11 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     $("closed").hidden = D.vendas_abertas;
     ORDEM.forEach(function (k) {
       var s = D.setores[k], ms = D.mesas.filter(function (m) { return m.setor === k; });
+      if (k === "green2") { var o2 = document.createElement("p"); o2.className = "out"; o2.textContent = "Novas mesas · área Green"; z.appendChild(o2); }
       if (k === "green") { var o = document.createElement("p"); o.className = "out"; o.textContent = "Área externa"; z.appendChild(o); }
       var zone = document.createElement("div"); zone.className = "zone " + k;
       zone.innerHTML = '<h3>Setor ' + s.nome + ' <span></span></h3>';
-      zone.querySelector("h3 span").textContent = (s.so_associados ? "exclusivo para associados · " : "") + s.local + " · " + s.cadeiras_restantes + " cadeiras extras livres";
+      zone.querySelector("h3 span").textContent = (s.so_associados ? "exclusivo para associados · " : "") + s.local + " · " + s.cadeiras_restantes + " cadeiras extras livres" + (s.pagamentos.length === 1 ? " · R$ " + s.precos.associado + " · pagamento só no Pix" : "");
       var bloqTipo = s.so_associados && tipo() === "nao_associado";
       var alvo = zone;
       if (k === "green") {
@@ -634,7 +643,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
           b.className = "tb " + k + " " + m.status + (mesa === m.n ? " sel" : "");
           b.textContent = m.rotulo || String(m.n).padStart(2, "0");
           var st = { disponivel: "disponível", aguardando: "vendida", vendida: "vendida", indisponivel: "indisponível" }[m.status];
-          b.setAttribute("aria-label", "Mesa " + m.n + ", setor " + s.nome + ", " + st);
+          b.setAttribute("aria-label", "Mesa " + m.rotulo + ", setor " + s.nome + ", " + st);
           b.disabled = m.status !== "disponivel" || !D.vendas_abertas || bloqTipo;
           if (bloqTipo && m.status === "disponivel") { b.classList.add("socio"); b.title = "Exclusivo para associados"; }
           b.addEventListener("click", function () { escolher(m.n); });
@@ -672,18 +681,23 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     $("extras").textContent = extras;
     $("ex-menos").disabled = extras <= 0;
     $("ex-mais").disabled = !s || extras >= max;
-    $("ex-hint").textContent = !s ? "Até " + D.max_cadeiras_por_mesa + " por mesa, " + brl(D.preco_cadeira) + " cada. Escolha a mesa para ver o estoque do setor."
+    $("ex-hint").textContent = !s ? "Até " + D.max_cadeiras_por_mesa + " por mesa, " + brl(D.preco_cadeira) + " cada (" + brl(pcad(D.setores.green2)) + " nas mesas 71 a 80). Escolha a mesa para ver o estoque do setor."
       : s.cadeiras_restantes === 0 ? "As cadeiras adicionais do setor " + s.nome + " esgotaram."
-      : "Restam " + s.cadeiras_restantes + " cadeiras adicionais no setor " + s.nome + ". " + brl(D.preco_cadeira) + " cada.";
+      : "Restam " + s.cadeiras_restantes + " cadeiras adicionais no setor " + s.nome + ". " + brl(pcad(s)) + " cada.";
     $("mat-wrap").hidden = t !== "associado";
     $("s-mesa").textContent = m ? rot(mesa) : "—";
     $("s-setor").textContent = s ? s.nome : "—";
     $("s-tipo").textContent = t ? TIPO[t] : "—";
     var base = s && t ? s.precos[t] : null;
     $("s-base").textContent = base != null ? brl(base) : "—";
-    $("s-ex").textContent = extras + " × " + brl(D.preco_cadeira);
+    $("s-ex").textContent = extras + " × " + brl(pcad(s));
     $("s-lug").textContent = (D.lugares_por_mesa + extras) + " pessoas";
-    $("s-total").textContent = brl(base != null ? base + extras * D.preco_cadeira : 0);
+    $("s-total").textContent = brl(base != null ? base + extras * pcad(s) : 0);
+    ["cartao", "secretaria", "pix"].forEach(function (p) {
+      var ok = !s || s.pagamentos.indexOf(p) >= 0, inp = document.querySelector("input[name=pagamento][value=" + p + "]");
+      inp.closest("label").hidden = !ok; if (!ok && inp.checked) inp.checked = false;
+    });
+    $("pg-aviso").hidden = !(s && s.pagamentos.length === 1);
     var eco = $("s-eco");
     if (s && t === "associado" && s.precos.nao_associado > s.precos.associado) { eco.hidden = false; eco.textContent = "Você economiza " + brl(s.precos.nao_associado - s.precos.associado) + " como associado."; }
     else eco.hidden = true;

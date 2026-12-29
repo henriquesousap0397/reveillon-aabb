@@ -21,8 +21,11 @@ export const SETORES = {
   marrom: { nome: "Marrom", mesas: [16, 30], cadeira: "Cadeiras Tiffany marrons",  local: "área intermediária" },
   royal:  { nome: "Royal",  mesas: [31, 40], cadeira: "Cadeiras Royal douradas",   local: "área posterior do salão" },
   green:  { nome: "Green",  mesas: [41, 70], cadeira: "Mesas sob tendas",          local: "área externa, às margens do Rio Balsas", so_associados: false }, // 27/12: aberto também a não associados
+  // 29/12: mais 10 mesas na área Green, numeradas de 71 a 80 (ids internos 74 a 83, porque 71 a 73 já são 20B, 4B e 21B).
+  // R$ 500 a mesa (6 passes), R$ 80 a cadeira adicional e pagamento só no Pix.
+  green2: { nome: "Green (71 a 80)", mesas: [74, 83], cadeira: "Mesas sob tendas", local: "área externa, às margens do Rio Balsas", so_associados: false,
+            preco_cadeira: 80, pagamentos: ["pix"], deslocamento_rotulo: -3 },
 };
-const TOTAL_MESAS = Math.max(...Object.values(SETORES).map((s) => s.mesas[1]));
 // Mesas extras fora da numeração contínua: id interno numérico, rótulo exibido.
 const EXTRAS = {
   71: { rotulo: "20B", setor: "marrom", seed: "mesa20b_semeada" },
@@ -34,13 +37,19 @@ const CORTESIAS = {
   64: { nome: "Henrique de Sousa Paulo", seed: "mesa64_cortesia" },
 };
 // Setores vendidos pelo site (26/12: Green reaberto). Os demais aparecem como esgotados (vendidos) e só o painel vende.
-const SETORES_SITE = new Set(["green"]);
+const SETORES_SITE = new Set(["green", "green2"]);
 // 21/12: vendas de barracas encerradas no site (o painel continua podendo registrar).
 const BARRACAS_ENCERRADAS = true;
 // Mesas retiradas da venda: no site aparecem como vendidas; no painel, como "expirada". Não podem ser vendidas.
 const REMOVIDAS = new Set([24]); // 17/12: mesa 24 (Setor Marrom) teve o prazo expirado e não volta à venda
-const MESAS_IDS = [...Array.from({ length: TOTAL_MESAS }, (_, i) => i + 1), ...Object.keys(EXTRAS).map(Number)];
-export function rotuloMesa(n) { return EXTRAS[n] ? EXTRAS[n].rotulo : String(n).padStart(2, "0"); }
+// Ids em ordem contínua (1, 2, 3...): o site acha cada mesa pela posição (id - 1).
+const MESAS_IDS = [...new Set([...Object.values(SETORES).flatMap((s) => Array.from({ length: s.mesas[1] - s.mesas[0] + 1 }, (_, i) => s.mesas[0] + i)), ...Object.keys(EXTRAS).map(Number)])].sort((a, b) => a - b);
+export function rotuloMesa(n) {
+  if (EXTRAS[n]) return EXTRAS[n].rotulo;
+  const s = SETORES[setorDaMesa(n)];
+  return String(n + ((s && s.deslocamento_rotulo) || 0)).padStart(2, "0");
+}
+function precoCadeira(e, setor) { return SETORES[setor] && SETORES[setor].preco_cadeira != null ? SETORES[setor].preco_cadeira : e.config.preco_cadeira; }
 
 const CONFIG_PADRAO = {
   precos: {
@@ -48,9 +57,10 @@ const CONFIG_PADRAO = {
     marrom: { associado: 460, nao_associado: 700 },
     royal:  { associado: 420, nao_associado: 600 },
     green:  { associado: 450, nao_associado: 450 },
+    green2: { associado: 500, nao_associado: 500 },
   },
   preco_cadeira: 70,
-  estoque_cadeiras: { gold: 30, marrom: 30, royal: 10, green: 60 },
+  estoque_cadeiras: { gold: 30, marrom: 30, royal: 10, green: 60, green2: 20 },
   max_cadeiras_por_mesa: 2,
   lugares_por_mesa: 6,
   prazo_pagamento_horas: 24,
@@ -279,7 +289,7 @@ export class Mesas extends DurableObject {
   cadeirasUsadas(e, setor, agora, ignorar) {
     return e.reservas.filter((r) => r.setor === setor && this.ativa(r, agora) && r.codigo !== ignorar).reduce((t, r) => t + r.extras, 0);
   }
-  valor(e, setor, tipo, extras) { return e.config.precos[setor][tipo] + extras * e.config.preco_cadeira; }
+  valor(e, setor, tipo, extras) { return e.config.precos[setor][tipo] + extras * precoCadeira(e, setor); }
 
   // interno=true só no painel; no site, "aguardando pagamento" aparece como reservada.
   publico(e, agora, interno) {
@@ -297,7 +307,7 @@ export class Mesas extends DurableObject {
       const usadas = this.cadeirasUsadas(e, k, agora);
       setores[k] = {
         nome: s.nome, mesas: s.mesas, cadeira: s.cadeira, local: s.local, so_associados: !!s.so_associados,
-        precos: e.config.precos[k],
+        precos: e.config.precos[k], preco_cadeira: precoCadeira(e, k), pagamentos: s.pagamentos || Object.keys(PAGAMENTOS).filter((p) => p !== "cortesia"),
         cadeiras_total: e.config.estoque_cadeiras[k],
         cadeiras_restantes: Math.max(0, e.config.estoque_cadeiras[k] - usadas),
       };
@@ -423,7 +433,8 @@ export class Mesas extends DurableObject {
     const cpf = String(d.cpf || "").replace(/\D/g, "");
     if (tipo === "associado" && !cpfValido(cpf)) return erro("Informe um CPF válido. A secretaria usa o nome e o CPF para confirmar a associação.");
     const pagamento = PAGAMENTOS[d.pagamento] ? d.pagamento : null;
-    if (!pagamento) return erro("Escolha a forma de pagamento.");
+    if (!pagamento || pagamento === "cortesia") return erro("Escolha a forma de pagamento.");
+    if (SETORES[setor].pagamentos && !SETORES[setor].pagamentos.includes(pagamento)) return erro("As mesas do Setor " + SETORES[setor].nome + " são pagas só no Pix.");
     if (d.consentimento !== true) return erro("É preciso concordar com o uso dos dados para a reserva.");
 
     if (e.bloqueadas.includes(mesa)) return erro("Esta mesa não está disponível.", 409);
@@ -516,7 +527,7 @@ export class Mesas extends DurableObject {
       case "confirmar": {
         if (r.status === "cancelada") return erro("Reserva cancelada não pode ser confirmada.");
         const outra = this.reservaDaMesa(e, r.mesa, agora);
-        if (outra && outra.codigo !== r.codigo) return erro(`A mesa ${r.mesa} já está com a reserva ${outra.codigo}.`, 409);
+        if (outra && outra.codigo !== r.codigo) return erro(`A mesa ${rotuloMesa(r.mesa)} já está com a reserva ${outra.codigo}.`, 409);
         const rest = e.config.estoque_cadeiras[r.setor] - this.cadeirasUsadas(e, r.setor, agora, r.codigo);
         if (r.extras > rest) return erro("Não há cadeiras adicionais suficientes no setor para confirmar esta reserva.", 409);
         r.status = "vendida"; break;
@@ -609,9 +620,9 @@ export class Mesas extends DurableObject {
     const pagamento = PAGAMENTOS[d.pagamento] ? d.pagamento : null;
     if (!pagamento) return erro("Escolha a forma de pagamento.");
     if (d.consentimento !== true) return erro("Confirme que o cliente autorizou o uso dos dados para a reserva.");
-    if (e.bloqueadas.includes(mesa)) return erro(`A mesa ${mesa} está bloqueada. Desbloqueie antes de vender.`, 409);
+    if (e.bloqueadas.includes(mesa)) return erro(`A mesa ${rotuloMesa(mesa)} está bloqueada. Desbloqueie antes de vender.`, 409);
     const outra = this.reservaDaMesa(e, mesa, agora);
-    if (outra) return erro(`A mesa ${mesa} acabou de ser reservada (${outra.codigo}). Escolha outra.`, 409);
+    if (outra) return erro(`A mesa ${rotuloMesa(mesa)} acabou de ser reservada (${outra.codigo}). Escolha outra.`, 409);
     const restantes = e.config.estoque_cadeiras[setor] - this.cadeirasUsadas(e, setor, agora);
     if (extras > restantes) return erro(restantes > 0 ? `Restam apenas ${restantes} cadeira(s) adicional(is) neste setor.` : "As cadeiras adicionais deste setor esgotaram.", 409);
     const pago = d.pago === true;
