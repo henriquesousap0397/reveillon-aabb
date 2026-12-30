@@ -580,7 +580,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
     Array.prototype.forEach.call($("dv-ex").options, function (o) { o.disabled = Number(o.value) > max; });
     if (Number($("dv-ex").value) > max) $("dv-ex").value = String(max);
     $("dv-est").textContent = s ? "Setor " + s.nome + ": restam " + s.cadeiras_restantes + " cadeiras adicionais." : "";
-    var tot = s && t ? (m.preco != null ? m.preco : s.precos[t.value]) + Number($("dv-ex").value) * (s.preco_cadeira != null ? s.preco_cadeira : D.preco_cadeira) : 0;
+    var tot = s && t ? (m.preco != null ? m.preco : s.precos[t.value]) + Number($("dv-ex").value) * (m.preco_cadeira != null ? m.preco_cadeira : s.preco_cadeira != null ? s.preco_cadeira : D.preco_cadeira) : 0;
     $("dv-tot").textContent = brl(tot);
   }
   $("f-venda").addEventListener("change", calcVenda);

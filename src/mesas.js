@@ -40,7 +40,7 @@ const CORTESIAS = {
 const SETORES_SITE = new Set(["green", "green2"]);
 // Mesas avulsas reabertas no site com preço e pagamento próprios (valem para associado e não associado).
 const MESAS_AVULSAS = {
-  4: { preco: 600, pagamentos: ["pix"] }, // 30/12: mesa 04 (Gold) reaberta, R$ 600, só Pix
+  4: { preco: 600, preco_cadeira: 100, pagamentos: ["pix"] }, // 30/12: mesa 04 (Gold) reaberta, R$ 600, cadeira R$ 100, só Pix
 };
 // 21/12: vendas de barracas encerradas no site (o painel continua podendo registrar).
 const BARRACAS_ENCERRADAS = true;
@@ -293,7 +293,7 @@ export class Mesas extends DurableObject {
   cadeirasUsadas(e, setor, agora, ignorar) {
     return e.reservas.filter((r) => r.setor === setor && this.ativa(r, agora) && r.codigo !== ignorar).reduce((t, r) => t + r.extras, 0);
   }
-  valor(e, setor, tipo, extras, mesa) { const av = MESAS_AVULSAS[mesa]; return (av ? av.preco : e.config.precos[setor][tipo]) + extras * precoCadeira(e, setor); }
+  valor(e, setor, tipo, extras, mesa) { const av = MESAS_AVULSAS[mesa]; return (av ? av.preco : e.config.precos[setor][tipo]) + extras * (av && av.preco_cadeira != null ? av.preco_cadeira : precoCadeira(e, setor)); }
 
   // interno=true só no painel; no site, "aguardando pagamento" aparece como reservada.
   publico(e, agora, interno) {
@@ -303,7 +303,7 @@ export class Mesas extends DurableObject {
       const setor = setorDaMesa(n);
       mesas.push({
         n, rotulo: rotuloMesa(n), setor, fileira: fileira(n), fileira_setor: fileiraNoSetor(n),
-        ...(MESAS_AVULSAS[n] ? { preco: MESAS_AVULSAS[n].preco, pagamentos: MESAS_AVULSAS[n].pagamentos } : {}),
+        ...(MESAS_AVULSAS[n] ? { preco: MESAS_AVULSAS[n].preco, preco_cadeira: MESAS_AVULSAS[n].preco_cadeira, pagamentos: MESAS_AVULSAS[n].pagamentos } : {}),
         status: REMOVIDAS.has(n) ? (interno ? "expirada" : "vendida") : (!interno && !SETORES_SITE.has(setor) && !MESAS_AVULSAS[n]) ? "vendida" : e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
       });
     }
