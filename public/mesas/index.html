@@ -312,7 +312,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
         <div class="from">
           <div><b class="metal" id="h-assoc">R$ 450</b><span>mesas 41 a 70</span></div>
           <div><b class="metal" id="h-g2">R$ 500</b><span>mesas 71 a 80 · só Pix</span></div>
-          <div><b class="metal">Esgotado</b><span>salão · Gold, Marrom e Royal</span></div>
+          <div><b class="metal">R$ 600</b><span>mesa 04 · Gold · só Pix</span></div>
         </div>
         <p class="save">Setor Green aberto a associados e não associados, pelo mesmo valor. Dúvidas? <a href="https://wa.me/5599988282644?text=Ol%C3%A1%2C%20Marcos!%20Quero%20comprar%20uma%20mesa%20do%20Setor%20Green%20no%20R%C3%A9veillon%20AABB%2050%20anos." target="_blank" rel="noopener">Fale com Marcos Xavier</a>.</p>
         <div><a class="btn solid" href="#mapa">Comprar minha mesa</a></div>
@@ -495,7 +495,7 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       <div class="terms">
         <div><b>Pagamento</b><span>Pix, cartão de crédito em até 3x ou outras condições com Marcos Xavier, pelo WhatsApp (99) 98828-2644. A compra só é confirmada depois que o pagamento é validado.</span></div>
         <div><b>Cadeiras adicionais</b><span>Até 2 por mesa, R$ 70 cada, conforme disponibilidade.</span></div>
-        <div><b>Salão principal</b><span>As mesas dos setores Gold, Marrom e Royal estão esgotadas.</span></div>
+        <div><b>Salão principal</b><span>As mesas dos setores Gold, Marrom e Royal estão esgotadas, menos a mesa 04 do Setor Gold, reaberta por R$ 600, com pagamento só no Pix.</span></div>
         <div><b>Pulseira</b><span>Quem tem mesa recebe a pulseira clara, de acesso à área de shows.</span></div>
       </div>
     </div>
@@ -603,7 +603,9 @@ footer small { font-size: .78rem; color: var(--night-muted); }
       d.querySelector(".sw").style.background = COR[k];
       d.querySelector("h3").textContent = s.nome;
       d.querySelector(".where").textContent = s.local.charAt(0).toUpperCase() + s.local.slice(1);
-      if (!esgotado) d.querySelector("[data-a]").textContent = brl(s.precos.associado) + (s.so_associados ? " · associado" : "");
+      var livresM = D.mesas.filter(function (m) { return m.setor === k && m.status === "disponivel"; });
+      var avulsa = livresM.length && livresM.every(function (m) { return m.preco != null; });
+      if (!esgotado) d.querySelector("[data-a]").textContent = avulsa ? brl(livresM[0].preco) + " · mesa " + livresM.map(function (m) { return m.rotulo; }).join(", ") : brl(s.precos.associado) + (s.so_associados ? " · associado" : "");
       var doSetor = D.mesas.filter(function (m) { return m.setor === k; });
       var base = doSetor.filter(function (m) { return m.n >= s.mesas[0] && m.n <= s.mesas[1]; });
       var extra = doSetor.filter(function (m) { return m.n < s.mesas[0] || m.n > s.mesas[1]; }).map(function (m) { return m.rotulo; });
@@ -688,16 +690,18 @@ footer small { font-size: .78rem; color: var(--night-muted); }
     $("s-mesa").textContent = m ? rot(mesa) : "—";
     $("s-setor").textContent = s ? s.nome : "—";
     $("s-tipo").textContent = t ? TIPO[t] : "—";
-    var base = s && t ? s.precos[t] : null;
+    var base = s && t ? (m.preco != null ? m.preco : s.precos[t]) : null;
     $("s-base").textContent = base != null ? brl(base) : "—";
     $("s-ex").textContent = extras + " × " + brl(pcad(s));
     $("s-lug").textContent = (D.lugares_por_mesa + extras) + " pessoas";
     $("s-total").textContent = brl(base != null ? base + extras * pcad(s) : 0);
     ["cartao", "secretaria", "pix"].forEach(function (p) {
-      var ok = !s || s.pagamentos.indexOf(p) >= 0, inp = document.querySelector("input[name=pagamento][value=" + p + "]");
+      var pgs = m && m.pagamentos ? m.pagamentos : s && s.pagamentos;
+      var ok = !s || pgs.indexOf(p) >= 0, inp = document.querySelector("input[name=pagamento][value=" + p + "]");
       inp.closest("label").hidden = !ok; if (!ok && inp.checked) inp.checked = false;
     });
-    $("pg-aviso").hidden = !(s && s.pagamentos.length === 1);
+    $("pg-aviso").hidden = !(s && (m.pagamentos || s.pagamentos).length === 1);
+    $("pg-aviso").textContent = m && m.pagamentos ? "A mesa " + m.rotulo + " é paga só no Pix." : "As mesas 71 a 80 são pagas só no Pix.";
     var eco = $("s-eco");
     if (s && t === "associado" && s.precos.nao_associado > s.precos.associado) { eco.hidden = false; eco.textContent = "Você economiza " + brl(s.precos.nao_associado - s.precos.associado) + " como associado."; }
     else eco.hidden = true;

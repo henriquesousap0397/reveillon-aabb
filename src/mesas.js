@@ -38,6 +38,10 @@ const CORTESIAS = {
 };
 // Setores vendidos pelo site (26/12: Green reaberto). Os demais aparecem como esgotados (vendidos) e só o painel vende.
 const SETORES_SITE = new Set(["green", "green2"]);
+// Mesas avulsas reabertas no site com preço e pagamento próprios (valem para associado e não associado).
+const MESAS_AVULSAS = {
+  4: { preco: 600, pagamentos: ["pix"] }, // 30/12: mesa 04 (Gold) reaberta, R$ 600, só Pix
+};
 // 21/12: vendas de barracas encerradas no site (o painel continua podendo registrar).
 const BARRACAS_ENCERRADAS = true;
 // Mesas retiradas da venda: no site aparecem como vendidas; no painel, como "expirada". Não podem ser vendidas.
@@ -289,7 +293,7 @@ export class Mesas extends DurableObject {
   cadeirasUsadas(e, setor, agora, ignorar) {
     return e.reservas.filter((r) => r.setor === setor && this.ativa(r, agora) && r.codigo !== ignorar).reduce((t, r) => t + r.extras, 0);
   }
-  valor(e, setor, tipo, extras) { return e.config.precos[setor][tipo] + extras * precoCadeira(e, setor); }
+  valor(e, setor, tipo, extras, mesa) { const av = MESAS_AVULSAS[mesa]; return (av ? av.preco : e.config.precos[setor][tipo]) + extras * precoCadeira(e, setor); }
 
   // interno=true só no painel; no site, "aguardando pagamento" aparece como reservada.
   publico(e, agora, interno) {
@@ -299,7 +303,8 @@ export class Mesas extends DurableObject {
       const setor = setorDaMesa(n);
       mesas.push({
         n, rotulo: rotuloMesa(n), setor, fileira: fileira(n), fileira_setor: fileiraNoSetor(n),
-        status: REMOVIDAS.has(n) ? (interno ? "expirada" : "vendida") : (!interno && !SETORES_SITE.has(setor)) ? "vendida" : e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
+        ...(MESAS_AVULSAS[n] ? { preco: MESAS_AVULSAS[n].preco, pagamentos: MESAS_AVULSAS[n].pagamentos } : {}),
+        status: REMOVIDAS.has(n) ? (interno ? "expirada" : "vendida") : (!interno && !SETORES_SITE.has(setor) && !MESAS_AVULSAS[n]) ? "vendida" : e.bloqueadas.includes(n) ? "indisponivel" : r ? (r.status === "vendida" || r.status === "cortesia" || !interno ? "vendida" : "aguardando") : "disponivel",
       });
     }
     const setores = {};
@@ -418,7 +423,7 @@ export class Mesas extends DurableObject {
     const mesa = Number(d.mesa);
     const setor = setorDaMesa(mesa);
     if (!Number.isInteger(mesa) || !setor || REMOVIDAS.has(mesa)) return erro("Mesa inválida.");
-    if (!SETORES_SITE.has(setor)) return erro("As mesas do salão estão esgotadas. Escolha uma mesa do Setor Green.", 409);
+    if (!SETORES_SITE.has(setor) && !MESAS_AVULSAS[mesa]) return erro("As mesas do salão estão esgotadas. Escolha uma mesa do Setor Green.", 409);
     const tipo = d.tipo === "associado" ? "associado" : d.tipo === "nao_associado" ? "nao_associado" : null;
     if (!tipo) return erro("Informe se você é associado ou não associado.");
     if (SETORES[setor].so_associados && tipo !== "associado") return erro("O Setor " + SETORES[setor].nome + " é exclusivo para associados. Escolha uma mesa do salão.");
@@ -434,7 +439,8 @@ export class Mesas extends DurableObject {
     if (tipo === "associado" && !cpfValido(cpf)) return erro("Informe um CPF válido. A secretaria usa o nome e o CPF para confirmar a associação.");
     const pagamento = PAGAMENTOS[d.pagamento] ? d.pagamento : null;
     if (!pagamento || pagamento === "cortesia") return erro("Escolha a forma de pagamento.");
-    if (SETORES[setor].pagamentos && !SETORES[setor].pagamentos.includes(pagamento)) return erro("As mesas do Setor " + SETORES[setor].nome + " são pagas só no Pix.");
+    const pgs = (MESAS_AVULSAS[mesa] && MESAS_AVULSAS[mesa].pagamentos) || SETORES[setor].pagamentos;
+    if (pgs && !pgs.includes(pagamento)) return erro(MESAS_AVULSAS[mesa] ? "A mesa " + rotuloMesa(mesa) + " é paga só no Pix." : "As mesas do Setor " + SETORES[setor].nome + " são pagas só no Pix.");
     if (d.consentimento !== true) return erro("É preciso concordar com o uso dos dados para a reserva.");
 
     if (e.bloqueadas.includes(mesa)) return erro("Esta mesa não está disponível.", 409);
@@ -444,7 +450,7 @@ export class Mesas extends DurableObject {
 
     const r = {
       codigo: codigo(mesa), mesa, setor, tipo, extras,
-      valor: this.valor(e, setor, tipo, extras),
+      valor: this.valor(e, setor, tipo, extras, mesa),
       nome, whatsapp, email, cpf: tipo === "associado" ? cpf : "",
       associado_validado: false,
       pagamento, status: "aguardando",
@@ -545,14 +551,14 @@ export class Mesas extends DurableObject {
       case "mudar_tipo": {
         const tipo = d.valor === "associado" ? "associado" : "nao_associado";
         if (SETORES[r.setor].so_associados && tipo !== "associado") return erro("O Setor " + SETORES[r.setor].nome + " é exclusivo para associados.");
-        r.tipo = tipo; r.valor = r.status === "cortesia" ? 0 : this.valor(e, r.setor, tipo, r.extras); if (tipo !== "associado") r.associado_validado = false; break;
+        r.tipo = tipo; r.valor = r.status === "cortesia" ? 0 : this.valor(e, r.setor, tipo, r.extras, r.mesa); if (tipo !== "associado") r.associado_validado = false; break;
       }
       case "cadeiras": {
         const extras = Number(d.valor);
         if (!Number.isInteger(extras) || extras < 0 || extras > e.config.max_cadeiras_por_mesa) return erro("Quantidade inválida.");
         const rest = e.config.estoque_cadeiras[r.setor] - this.cadeirasUsadas(e, r.setor, agora, r.codigo);
         if (extras > rest) return erro(`Restam ${rest} cadeira(s) adicional(is) no setor.`, 409);
-        r.extras = extras; r.valor = r.status === "cortesia" ? 0 : this.valor(e, r.setor, r.tipo, extras); break;
+        r.extras = extras; r.valor = r.status === "cortesia" ? 0 : this.valor(e, r.setor, r.tipo, extras, r.mesa); break;
       }
       case "obs": r.obs = limpa(d.valor, 300); break;
       case "editar": {
@@ -628,7 +634,7 @@ export class Mesas extends DurableObject {
     const pago = d.pago === true;
     const r = {
       codigo: codigo(mesa), mesa, setor, tipo, extras,
-      valor: this.valor(e, setor, tipo, extras),
+      valor: this.valor(e, setor, tipo, extras, mesa),
       nome, whatsapp, email, cpf: tipo === "associado" ? cpf : "",
       associado_validado: tipo === "associado" && d.associado_conferido === true,
       pagamento, status: pago ? "vendida" : "aguardando",
