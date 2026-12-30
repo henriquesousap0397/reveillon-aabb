@@ -40,7 +40,7 @@ const CORTESIAS = {
 const SETORES_SITE = new Set(["green", "green2"]);
 // Mesas avulsas reabertas no site com preço e pagamento próprios (valem para associado e não associado).
 const MESAS_AVULSAS = {
-  4: { preco: 600, preco_cadeira: 100, pagamentos: ["pix"] }, // 30/12: mesa 04 (Gold) reaberta, R$ 600, cadeira R$ 100, só Pix
+  // 30/12: mesa 04 (Gold) ficou aberta no site por R$ 600 (cadeira R$ 100, só Pix); retirada no mesmo dia.
 };
 // 21/12: vendas de barracas encerradas no site (o painel continua podendo registrar).
 const BARRACAS_ENCERRADAS = true;
