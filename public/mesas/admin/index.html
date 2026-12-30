@@ -174,6 +174,7 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
       <button type="button" id="b-minha" hidden>Trocar minha senha</button>
       <button type="button" class="pri" id="b-venda">+ Nova venda</button>
       <button type="button" id="b-csv">Exportar planilha (CSV)</button>
+      <button type="button" id="b-cad">Cadeiras por mesa (PDF)</button>
       <button type="button" id="b-ref">Atualizar</button>
       <button type="button" id="b-sair">Sair</button>
     </div>
@@ -865,6 +866,63 @@ dialog#dv::backdrop { background: rgba(15,19,34,.6); }
   $("b-ref").addEventListener("click", carregar);
   $("busca").addEventListener("input", function () { hl = null; lista(); mini(); });
   $("f-status").addEventListener("change", lista);
+  // Relatório de montagem: quantas cadeiras vão em cada mesa (6 + adicionais), por setor, para imprimir ou salvar em PDF.
+  function relCadeiras() {
+    if (!D) return;
+    var base = D.config.lugares_por_mesa || 6, ativos = { vendida: 1, cortesia: 1, aguardando: 1 }, porMesa = {};
+    D.reservas.forEach(function (r) { if (ativos[r.status_efetivo] && !porMesa[r.mesa]) porMesa[r.mesa] = r; });
+    var SIT = { vendida: "vendida", cortesia: "cortesia", aguardando: "aguardando pagamento" };
+    var ordem = ["gold", "marrom", "royal", "green", "green2"], tot = { mesas: 0, cad: 0, c: {} }, corpo = "";
+    function chave(m) { var x = /^(\d+)(B?)$/.exec(m.rotulo || String(m.n)) || [0, m.n, ""]; return (x[2] ? 1000 : 0) + Number(x[1]); }
+    ordem.forEach(function (k) {
+      var ms = D.mesas.filter(function (m) { return m.setor === k; }).sort(function (a, b) { return chave(a) - chave(b); });
+      if (!ms.length) return;
+      var linhas = "", st = { mesas: 0, cad: 0, c: {}, livres: 0 };
+      ms.forEach(function (m) {
+        var r = porMesa[m.n], rot = escT(m.rotulo || m.n);
+        if (!r) {
+          var motivo = m.status === "expirada" ? "fora de uso" : m.status === "indisponivel" ? "bloqueada" : "livre";
+          if (motivo === "livre") st.livres++;
+          linhas += '<tr class="off"><td class="m">' + rot + '</td><td class="q">—</td><td colspan="2">' + motivo + '</td><td></td></tr>';
+          return;
+        }
+        var q = base + (r.extras || 0);
+        st.mesas++; st.cad += q; st.c[q] = (st.c[q] || 0) + 1;
+        linhas += '<tr class="c' + q + '"><td class="m">' + rot + '</td><td class="q"><b>' + q + '</b></td><td>' + escT(r.nome) + '</td><td class="s">' + SIT[r.status_efetivo] +
+          '</td><td class="o">' + escT((r.obs || "").split(" | ").filter(function (x) { return !/^Prazo especial/.test(x); }).join(" | ")) + '</td></tr>';
+      });
+      tot.mesas += st.mesas; tot.cad += st.cad; Object.keys(st.c).forEach(function (q) { tot.c[q] = (tot.c[q] || 0) + st.c[q]; });
+      var res = Object.keys(st.c).sort().map(function (q) { return st.c[q] + " com " + q; }).join(" · ");
+      corpo += '<section><h2>Setor ' + escT(NOMES_S[k] || k) + '</h2><p class="res"><b>' + st.mesas + ' mesas ocupadas · ' + st.cad + ' cadeiras</b>' + (res ? " (" + res + ")" : "") +
+        (st.livres ? " · " + st.livres + " livre(s)" : "") + '</p><table><colgroup><col style="width:13mm"><col style="width:20mm"><col><col style="width:27mm"><col style="width:50mm"></colgroup><thead><tr><th>Mesa</th><th>Cadeiras</th><th>Titular</th><th>Situação</th><th>Observação</th></tr></thead><tbody>' + linhas + '</tbody></table></section>';
+    });
+    var resT = Object.keys(tot.c).sort().map(function (q) { return '<div><b>' + tot.c[q] + '</b><span>mesas com ' + q + ' cadeiras</span></div>'; }).join("");
+    var agora = new Date().toLocaleString("pt-BR", { timeZone: "America/Fortaleza", dateStyle: "short", timeStyle: "short" });
+    var html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cadeiras por mesa · Réveillon AABB 2027</title>' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Figtree:wght@400;600;700&display=swap">' +
+      '<style>@page{size:A4;margin:12mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#EDE8DE;font:12.5px/1.4 Figtree,Arial,sans-serif;color:#2B2418}' +
+      '.folha{background:#fff;max-width:190mm;margin:16px auto;padding:12mm;box-shadow:0 6px 24px rgba(0,0,0,.12)}' +
+      '.cab{display:flex;align-items:center;gap:14px;border-bottom:2px solid #A8822F;padding-bottom:10px;margin-bottom:12px}.cab img{height:34px}.cab p{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6F624E}.cab b{color:#2B2418}' +
+      'h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;margin:0 0 2px}.gerado{color:#6F624E;margin:0 0 12px}' +
+      '.tot{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tot div{border:1px solid #CDBF9F;border-radius:8px;padding:6px 12px;background:#F6F1E7}.tot b{font-size:18px;margin-right:6px}.tot span{color:#6F624E}' +
+      'section{margin:0 0 14px}h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;margin:0;border-bottom:1px solid #CDBF9F}.res{margin:4px 0 6px;color:#4a4032}' +
+      'table{width:100%;border-collapse:collapse;table-layout:fixed}td{overflow-wrap:anywhere}th,td{border:1px solid #DCD0B4;padding:4px 7px;text-align:left;vertical-align:top}th{background:#F6F1E7;font-size:11px;text-transform:uppercase;letter-spacing:.04em}' +
+      'tr{break-inside:avoid}td.m{font-weight:700;text-align:center}td.q{text-align:center;font-size:15px}td.s{font-size:11px;color:#6F624E}td.o{font-size:11px;color:#7C5C1B}' +
+      'tr.c7 td.q{background:#FBEFD0}tr.c8 td.q{background:#F3D9A0}tr.off td{color:#9a8f7c;background:#FAF8F3}' +
+      '.leg{font-size:11px;color:#6F624E;margin:-8px 0 14px}.leg i{display:inline-block;width:12px;height:10px;vertical-align:middle;margin:0 3px 0 8px;border:1px solid #DCD0B4}' +
+      '.barra{max-width:190mm;margin:12px auto 0;display:flex;gap:10px;justify-content:flex-end}.barra button{font:600 14px Figtree,Arial;padding:10px 18px;border-radius:8px;border:1px solid #A8822F;background:#A8822F;color:#fff;cursor:pointer}' +
+      '.barra button.sec{background:#fff;color:#7C5C1B}@media print{body{background:#fff}.folha{box-shadow:none;margin:0;max-width:none;padding:0}.barra{display:none}}</style></head><body>' +
+      '<div class="barra"><button class="sec" onclick="window.close()">Fechar</button><button onclick="window.print()">Imprimir / salvar PDF</button></div>' +
+      '<div class="folha"><div class="cab"><img src="' + location.origin + '/assets/logo-aabb-azul.png" alt="AABB Balsas"><p><b>Associação Atlética Banco do Brasil – Balsas/MA</b><br>Réveillon AABB 2027 · 50 anos da nossa história</p></div>' +
+      '<h1>Cadeiras por mesa</h1><p class="gerado">Gerado em ' + agora + ' · cada mesa tem ' + base + ' cadeiras + as adicionais compradas. Confira as observações: algumas registram cadeiras extras combinadas à parte.</p>' +
+      '<div class="tot"><div><b>' + tot.mesas + '</b><span>mesas ocupadas</span></div><div><b>' + tot.cad + '</b><span>cadeiras no total</span></div>' + resT + '</div>' +
+      '<p class="leg">Destaque:<i style="background:#FBEFD0"></i>7 cadeiras<i style="background:#F3D9A0"></i>8 cadeiras<i style="background:#FAF8F3"></i>sem titular</p>' +
+      corpo + '</div></body></html>';
+    var w = window.open("", "_blank");
+    if (!w) { toast("O navegador bloqueou a janela do relatório. Permita pop-ups para este site."); return; }
+    w.document.open(); w.document.write(html); w.document.close();
+  }
+  $("b-cad").addEventListener("click", relCadeiras);
   $("b-csv").addEventListener("click", function () {
     fetch("/api/admin/mesas.csv", { headers: { "x-admin-token": TOKEN }, cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Falha ao exportar"); return r.blob(); })
       .then(function (b) { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "reservas-mesas-reveillon-aabb.csv"; document.body.appendChild(a); a.click(); a.remove(); })
